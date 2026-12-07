@@ -93,11 +93,12 @@ a{color:var(--cin)}
 .chant.editing .ch{cursor:pointer;border-radius:3px;outline:1px dotted var(--rule)}
 .chant.vertical{width:100%;writing-mode:vertical-rl;height:min(58svh,30rem);overflow-x:auto;overflow-y:hidden;
   padding:.2rem .6rem;border-block:1px solid var(--rule)}
-.chant.vertical .ch{flex-direction:column-reverse;align-items:center;inline-size:2.2em;margin:0}
+.chant.vertical .ch{flex-direction:column-reverse;align-items:center;inline-size:1.7em;margin:0}
 .chant.vertical .zy{writing-mode:horizontal-tb;margin:0}
 .chant.vertical.zy{line-height:1.9}
 .chant.vertical.zy .ju{margin-bottom:0}
-.chant.vertical .ju{margin:0 0 0 1.3em;padding:0;text-indent:0}
+.chant.vertical .zy{font-size:12px}
+.chant.vertical .ju{margin:0 0 0 1em;padding:0;text-indent:0}
 .chant.vertical .ju sup{display:none}
 .chant.vertical .note{display:inline-block;padding:0;margin:0 0 0 .6em;writing-mode:vertical-rl}
 .bar{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 0 4px;background:var(--paper);border-top:1px solid var(--rule)}
@@ -266,7 +267,7 @@ function readView() {
     <div class="rail" aria-hidden="true">${rail}</div>
     <div class="tools sans"><button class="chip" id="vt" aria-pressed="${S.set.vertical}">直書</button>
       <button class="chip" id="mk" aria-pressed="${mask}">遮字背誦</button>
-      <button class="chip" id="nm" aria-pressed="${S.set.nums}">句號</button>
+      ${S.set.vertical ? "" : `<button class="chip" id="nm" aria-pressed="${S.set.nums}">句號</button>`}
       <button class="chip" id="zyb" aria-pressed="${S.set.zy}">注音</button>
       ${S.set.zy ? `<button class="chip" id="edb" aria-pressed="${editZy}">改音</button>` : ""}</div>
     <p class="zynote sans">CBETA 底本，尚未與法鼓山課誦本核對。${S.set.zy ? "注音暫用，多音字可能不對。" : ""}<button data-go="settings">說明</button></p>
@@ -295,7 +296,7 @@ function bindRead() {
   $("seg").onchange = e => { curSeg = +e.target.value; render(); };
   $("vt").onclick = () => { S.set.vertical = !S.set.vertical; save(); render(); };
   $("mk").onclick = () => { mask = !mask; render(); };
-  $("nm").onclick = () => { S.set.nums = !S.set.nums; save(); render(); };
+  $("nm") && ($("nm").onclick = () => { S.set.nums = !S.set.nums; save(); render(); });
   $("zyb").onclick = () => { S.set.zy = !S.set.zy; editZy = false; sel = null; save(); render(); };
   $("edb") && ($("edb").onclick = () => { editZy = !editZy; sel = null; render(); });
   $("prev").onclick = () => { curSeg--; render(); window.scrollTo(0, 0); };
