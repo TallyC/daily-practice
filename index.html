@@ -4,16 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f3eee2">
-<title>楞嚴咒・早課</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="楞嚴咒">
+<title>楞嚴咒・定課</title>
 <style>
 :root{
-  --paper:#f3eee2; --card:#faf6ec; --ink:#2b2a26; --muted:#6f6a5d; --rule:#d9d2c0;
-  --cin:#9b3a2c; --blue:#2e5266; --wash:#cfdbe0;
+  --paper:#f3eee2; --card:#faf6ec; --ink:#2b2a26; --muted:#5f5a4e; --rule:#d9d2c0;
+  --cin:#9b3a2c; --blue:#2e5266; --btn:#9b3a2c; --btnink:#fffaf2;
   --rare:"Noto Serif TC","Source Han Serif TC","Hanazono Mincho B","HanaMinB","MingLiU-ExtB","PMingLiU-ExtB","SimSun-ExtB","Songti TC",serif;
 }
 html[data-tone="night"]{
-  --paper:#161b26; --card:#1d2330; --ink:#e8e2d0; --muted:#9aa0ad; --rule:#343c4d;
-  --cin:#e0907a; --blue:#9bb8c9; --wash:#26364a;
+  --paper:#161b26; --card:#1d2330; --ink:#e8e2d0; --muted:#a3a9b6; --rule:#343c4d;
+  --cin:#e0907a; --blue:#9bb8c9; --btn:#7a2e24; --btnink:#f6e9df;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--paper);color:var(--ink)}
@@ -25,16 +27,14 @@ a{color:var(--cin)}
 .sans{font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif}
 .muted{color:var(--muted)}
 .btn{min-height:52px;padding:.5rem 1.1rem;border:1px solid var(--rule);background:var(--card);border-radius:6px}
-.btn.main{background:var(--cin);border-color:var(--cin);color:#fffaf2;letter-spacing:.3em;font-size:1.15rem}
-html[data-tone="night"] .btn.main{color:#1b1410}
+.btn.main{background:var(--btn);border-color:var(--btn);color:var(--btnink);letter-spacing:.3em;font-size:1.15rem}
 .btn:disabled{opacity:.45}
-.link{background:none;border:0;min-height:48px;padding:.4rem .9rem;color:var(--muted);letter-spacing:.2em}
+.link{background:none;border:0;min-height:48px;padding:.4rem .9rem;color:var(--muted);letter-spacing:.2em;white-space:nowrap}
 .link:hover{color:var(--ink)}
 
 /* 封面 */
 .cover{flex:1;display:flex;flex-direction:column;justify-content:space-between}
-.mast{position:relative;flex:1;min-height:340px;margin:6px 0 10px;overflow:hidden;border-bottom:1px solid var(--rule);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mast{position:relative;flex:1;min-height:340px;margin:6px 0 8px;overflow:hidden;border-bottom:1px solid var(--rule)}
 .mast svg{position:absolute;inset:0;width:100%;height:100%}
 .stack{display:flex;flex-direction:column;align-items:center}
 .stack span{display:block;line-height:1.25}
@@ -42,16 +42,17 @@ html[data-tone="night"] .btn.main{color:#1b1410}
 .mast h1 span{margin-block:.1em}
 .mast .sub{position:absolute;right:calc(13% + clamp(3.6rem,17vw,5.4rem));top:14%;font-size:.95rem;color:var(--muted)}
 .mast .sub span{margin-block:.12em}
-.mast .seal{position:absolute;left:12%;bottom:12%}
-.when{text-align:center;color:var(--muted);font-size:.9rem;letter-spacing:.15em;margin:4px 0 12px}
-.nav{display:flex;justify-content:center;gap:2px;margin-top:6px;flex-wrap:wrap}
+.mast .prog{position:absolute;left:14%;bottom:12%;font-size:.9rem;color:var(--muted);letter-spacing:.15em}
+.when{display:block;width:100%;text-align:center;color:var(--muted);font-size:.9rem;letter-spacing:.12em;margin:2px 0 0;min-height:44px;background:none;border:0}
+.honest{display:block;width:100%;text-align:center;color:var(--cin);font-size:.8rem;letter-spacing:.04em;background:none;border:0;min-height:36px;margin:0 0 6px}
+.nav{display:flex;justify-content:center;gap:2px;margin-top:4px}
 .seal{display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--cin);color:var(--cin);
   border-radius:5px;padding:.15em .35em;font-weight:700;transform:rotate(-4deg);line-height:1.1;
   font-family:"Kaiti TC","STKaiti","Songti TC",serif;background:rgba(155,58,44,.06)}
 .seal.lg{font-size:1.6rem;padding:.3em .45em}
 .seal.sm{font-size:.95rem}
 
-/* 頂列 */
+/* 頂列、開關 */
 .top{display:flex;align-items:center;gap:6px;padding-bottom:6px;border-bottom:1px solid var(--rule);margin-bottom:10px}
 .top .t{flex:1;text-align:center;letter-spacing:.12em}
 .top select{max-width:12.5rem;min-height:44px;font:inherit;background:var(--card);color:var(--ink);
@@ -59,33 +60,43 @@ html[data-tone="night"] .btn.main{color:#1b1410}
 .rail{display:flex;gap:3px;margin:2px 0 10px}
 .rail i{flex:1;height:4px;background:var(--rule);border-radius:2px}
 .rail i.done{background:var(--ink)} .rail i.cur{background:var(--cin)}
-.tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-.chip{min-height:40px;padding:0 .8rem;border:1px solid var(--rule);background:transparent;border-radius:6px;color:var(--muted);font-size:.9rem}
-.chip[aria-pressed=true]{color:var(--ink);border-color:var(--cin)}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.chip{min-height:44px;padding:0 .85rem;border:1px solid var(--rule);background:transparent;border-radius:6px;color:var(--muted);font-size:.95rem}
+.chip[aria-pressed=true]{color:var(--ink);border-color:var(--cin);background:rgba(155,58,44,.12);font-weight:600}
+.chip[aria-pressed=true]::before{content:"✓ "}
+.zynote{margin:0 0 6px;font-size:.82rem;color:var(--cin)}
+.zynote button{background:none;border:0;color:inherit;text-decoration:underline;padding:0 .3em;min-height:36px}
 
-/* 經文 */
+/* 經文：一句一行 */
 .sheet{flex:1;min-height:0;padding:6px 2px 14px}
-.chant{font-size:var(--fs,26px);line-height:var(--lh,2.1);letter-spacing:.06em;word-break:break-all}
-.ju{display:inline;cursor:pointer;margin-inline-end:.7em;border-radius:2px}
-.ju sup{font:.5em/1 system-ui,sans-serif;color:var(--muted);margin-inline-end:.25em;letter-spacing:0;opacity:.75}
-.ju.cur{text-decoration:underline;text-decoration-color:var(--cin);text-decoration-thickness:2px;text-underline-offset:.3em}
+.chant{font-size:var(--fs,26px);line-height:var(--lh,2.1);letter-spacing:.05em}
+.chant.zy{line-height:calc(var(--lh,2.1) * 1.3)}
+.ju{display:block;margin:0 0 .4em;padding-inline-start:1.5em;text-indent:-1.5em;cursor:pointer;border-radius:2px;word-break:break-all}
+.ju sup{display:inline-block;width:3em;text-indent:0;text-align:right;padding-inline-end:.5em;font:.5em/1 system-ui,sans-serif;color:var(--muted);letter-spacing:0}
+.ju.cur{background:rgba(155,58,44,.1)}
 .hide-num .ju sup{display:none}
+.hide-num .ju{padding-inline-start:0;text-indent:0}
 .chant.mask .ju:not(.show) .tx{filter:blur(9px);opacity:.6}
-.note{font:.55em/1.5 system-ui,sans-serif;color:var(--cin);letter-spacing:0;margin-inline-end:.7em;white-space:normal}
+.note{display:block;padding-inline-start:1.5em;margin:0 0 .5em;font:.55em/1.5 system-ui,sans-serif;color:var(--cin);letter-spacing:0}
 .rare{font-family:var(--rare)}
-.chant.vertical{writing-mode:vertical-rl;height:min(58svh,30rem);overflow-x:auto;overflow-y:hidden;
-  padding:.2rem .6rem;border-block:1px solid var(--rule);text-orientation:mixed}
-.chant.vertical .ju{margin-inline-end:0;margin-block-end:.9em;display:inline}
-.chant.vertical .note{display:inline-block;writing-mode:vertical-rl;margin-block-end:.6em}
-.bar{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 0 2px;background:linear-gradient(transparent,var(--paper) 30%)}
+.chant ruby{ruby-position:over;ruby-align:center}
+.chant rt{font:.52em/1.1 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:var(--blue);letter-spacing:0;font-weight:500}
+.chant .fx rt{color:var(--cin)}
+.chant.editing .ch{cursor:pointer;border-radius:3px;outline:1px dotted var(--rule)}
+.chant.vertical{width:100%;writing-mode:vertical-rl;height:min(58svh,30rem);overflow-x:auto;overflow-y:hidden;
+  padding:.2rem .6rem;border-block:1px solid var(--rule)}
+.chant.vertical .ju{margin:0 0 0 .8em;padding:0;text-indent:0}
+.chant.vertical .ju sup{display:none}
+.chant.vertical .note{display:inline-block;padding:0;margin:0 0 0 .6em;writing-mode:vertical-rl}
+.bar{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 0 4px;background:var(--paper);border-top:1px solid var(--rule)}
 .bar .btn{flex:1;padding:.5rem .4rem;white-space:nowrap;font-size:.95rem}
 .bar .btn.main{flex:1.7;letter-spacing:.12em;font-size:1.05rem}
 
-/* 記 */
+/* 記、紀錄、設定 */
 .card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px;margin:8px 0}
 .q{font-size:1.5rem;letter-spacing:.1em;line-height:2;text-align:center;min-height:9rem;display:flex;flex-direction:column;justify-content:center;gap:.4rem}
 .q .cue{font-size:1rem;color:var(--muted)}
-.q .blank{letter-spacing:.35em;color:var(--rule)}
+.q .blank{font-size:2rem;color:var(--muted)}
 .grid2{display:flex;gap:8px}.grid2 .btn{flex:1}
 .stamps{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
 .stamps div{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
@@ -97,47 +108,64 @@ table.src{width:100%;border-collapse:collapse;font-size:.92rem}
 table.src td{padding:7px 6px;border-top:1px solid var(--rule);vertical-align:top}
 table.src td:first-child{white-space:nowrap;color:var(--muted);width:6.5em}
 .warn{color:var(--cin)}
-label.row{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 0}
-input[type=range]{flex:1;accent-color:var(--cin)}
+label.row{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:6px 0;min-height:48px}
+input[type=range]{flex:1;accent-color:var(--cin);height:44px}
+select.f{min-height:48px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:0 .5rem}
 textarea{width:100%;min-height:6rem;font:12px/1.4 ui-monospace,monospace;background:var(--card);color:var(--ink);
   border:1px solid var(--rule);border-radius:6px;padding:8px}
+details.adv summary{min-height:44px;display:flex;align-items:center;color:var(--muted);cursor:pointer}
 h2{font-size:1.05rem;font-weight:500;letter-spacing:.2em;margin:18px 0 6px}
-.toast{position:fixed;left:50%;bottom:max(86px,env(safe-area-inset-bottom));transform:translateX(-50%);
-  background:var(--ink);color:var(--paper);padding:.5rem 1rem;border-radius:20px;font:.9rem system-ui,sans-serif;z-index:5}
+.toast{position:fixed;left:18px;right:18px;top:max(12px,env(safe-area-inset-top));margin:0 auto;max-width:360px;text-align:center;
+  background:var(--ink);color:var(--paper);padding:.6rem 1rem;border-radius:4px;font:.95rem system-ui,sans-serif;z-index:6}
 .toast[hidden]{display:none}
+.esheet{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--rule);
+  padding:14px 18px max(16px,env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.14)}
+.esheet .wrap{max-width:560px;margin:0 auto}
+.esheet .big{font-size:1.4rem;margin-right:.4em}
+.esheet .cands{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.esheet .cands button{min-height:44px;min-width:56px;padding:0 .7rem;border:1px solid var(--rule);background:var(--paper);border-radius:6px}
+.esheet input{width:100%;min-height:48px;font:1.1rem system-ui,sans-serif;background:var(--paper);color:var(--ink);
+  border:1px solid var(--rule);border-radius:6px;padding:0 .6rem;margin-bottom:8px}
 @media (prefers-reduced-motion:no-preference){.seal.pop{animation:pop .5s ease-out}}
 @keyframes pop{from{transform:scale(1.6) rotate(-10deg);opacity:0}to{transform:rotate(-4deg);opacity:1}}
 </style>
 </head>
 <body>
 <div class="app" id="app"></div>
-<div class="toast sans" id="toast" hidden></div>
-<script type="application/json" id="data">{"source":{"title":"大佛頂如來密因修證了義諸菩薩萬行首楞嚴經 卷七（楞嚴咒）","edition":"CBETA 電子佛典，大正新脩大藏經 T19 No.945，p.139a14 起","file":"T19n0945.xml","sha256":"281d089bce47cda74745712607e048fe591f36af8e9304cf18c7264de9bd7660","retrieved":"2026-12-07","url":"https://raw.githubusercontent.com/cbeta-org/xml-p5/master/T/T19/T19n0945.xml","license":"CC BY-NC-SA 4.0（限非營利用途）"},"counts":{"ju":427,"chars":2620},"ju":["南無薩怛他蘇伽多耶阿羅訶帝三藐三菩陀寫","薩怛他佛陀俱胝瑟尼釤","南無薩婆勃陀勃地薩跢鞞弊","南無薩多南三藐三菩陀俱知南","娑舍囉婆迦僧伽喃","南無盧雞阿羅漢跢喃","南無蘇盧多波那喃","南無娑羯唎陀伽彌喃","南無盧雞三藐伽跢喃","三藐伽波囉底波多那喃","南無提婆離瑟𧹞","南無悉陀耶毘地耶陀囉離瑟𧹞","舍波奴揭囉訶娑訶娑囉摩他喃","南無跋囉訶摩泥","南無因陀囉耶","南無婆伽婆帝","嚧陀囉耶","烏摩般帝","娑醯夜耶","南無婆伽婆帝","那囉野拏耶","槃遮摩訶三慕陀囉","南無悉羯唎多耶","南無婆伽婆帝","摩訶迦羅耶","地唎般剌那伽囉","毘陀囉波拏迦囉耶","阿地目帝","尸摩舍那泥婆悉泥","摩怛唎伽拏","南無悉羯唎多耶","南無婆伽婆帝","多他伽跢俱囉耶","南無般頭摩俱囉耶","南無跋闍羅俱囉耶","南無摩尼俱囉耶","南無伽闍俱囉耶","南無婆伽婆帝","帝唎茶輸囉西那","波囉訶囉拏囉闍耶","跢他伽多耶","南無婆伽婆帝","南無阿彌多婆耶","跢他伽多耶","阿囉訶帝","三藐三菩陀耶","南無婆伽婆帝","阿芻鞞耶","跢他伽多耶","阿囉訶帝","三藐三菩陀耶","南無婆伽婆帝","鞞沙闍耶俱盧吠柱唎耶","般囉婆囉闍耶","跢他伽多耶","南無婆伽婆帝","三補師毖多","薩憐捺囉剌闍耶","跢他伽多耶","阿囉訶帝","三藐三菩陀耶","南無婆伽婆帝","舍雞野母那曳","跢他伽多耶","阿囉訶帝","三藐三菩陀耶","南無婆伽婆帝","剌怛那雞都囉闍耶","跢他伽多耶","阿囉訶帝","三藐三菩陀耶","帝瓢南無薩羯唎多","翳曇婆伽婆多","薩怛他伽都瑟尼釤","薩怛多般怛㘕","南無阿婆囉視躭","般囉帝揚岐囉","薩囉婆部多揭囉訶","尼羯囉訶揭迦囉訶尼","跋囉毖地耶叱陀儞","阿迦囉蜜唎柱","般唎怛囉耶儜揭唎","薩囉婆槃陀那目叉尼","薩囉婆突瑟吒","突悉乏般那儞伐囉尼","赭都囉失帝南","羯囉訶娑訶薩囉若闍","毘多崩娑那羯唎","阿瑟吒氷舍帝南","那叉剎怛囉若闍","波囉薩陀那羯唎","阿瑟吒南","摩訶揭囉訶若闍","毘多崩薩那羯唎","薩婆舍都嚧儞婆囉若闍","呼藍突悉乏難遮那舍尼","毖沙舍悉怛囉","阿吉尼烏陀迦囉若闍","阿般囉視多具囉","摩訶般囉戰持","摩訶疊多","摩訶帝闍","摩訶稅多闍婆囉","摩訶跋囉槃陀囉婆悉儞","阿唎耶多囉","毘唎俱知","誓婆毘闍耶","跋闍囉摩禮底","毘舍嚧多","勃騰罔迦","跋闍囉制喝那阿遮","摩囉制婆般囉質多","跋闍囉擅持","毘舍囉遮","扇多舍鞞提婆補視多","蘇摩嚧波","摩訶稅多","阿唎耶多囉","摩訶婆囉阿般囉","跋闍囉啇羯囉制婆","跋闍囉俱摩唎","俱藍陀唎","跋闍囉喝薩多遮","毘地耶乾遮那摩唎迦","啒蘇母婆羯囉跢那","鞞嚧遮那俱唎耶","夜囉菟瑟尼釤","毘折藍婆摩尼遮","跋闍囉迦那迦波囉婆","嚧闍那跋闍囉頓稚遮","稅多遮迦摩囉","剎奢尸波囉婆","翳帝夷帝","母陀囉羯拏","娑鞞囉懺","掘梵都","印兔那麼麼寫","烏𤙖","唎瑟揭拏","般剌舍悉多","薩怛他伽都瑟尼釤","虎汼","都嚧雍","瞻婆那","虎𤙖","都嚧雍","悉耽婆那","虎𤙖","都嚧雍","波羅瑟地耶三般叉拏羯囉","虎𤙖","都嚧雍","薩婆藥叉喝囉剎娑","揭囉訶若闍","毘騰崩薩那羯囉","虎𤙖","都嚧雍","者都囉尸底南","揭囉訶娑訶薩囉南","毘騰崩薩那囉","虎𤙖","都嚧雍","囉叉","婆伽梵","薩怛他伽都瑟尼釤","波囉點闍吉唎","摩訶娑訶薩囉","勃樹娑訶薩囉室唎沙","俱知娑訶薩泥帝㘑","阿弊提視婆唎多","吒吒甖迦","摩訶跋闍嚧陀囉","帝唎菩婆那","曼茶囉","烏𤙖","莎悉帝薄婆都","麼麼","印兔那麼麼寫","囉闍婆夜","主囉跋夜","阿祇尼婆夜","烏陀迦婆夜","毘沙婆夜","舍薩多囉婆夜","婆囉斫羯囉婆夜","突瑟叉婆夜","阿舍儞婆夜","阿迦囉蜜唎柱婆夜","陀囉尼部彌劍波伽波陀婆夜","烏囉迦婆多婆夜","剌闍壇茶婆夜","那伽婆夜","毘條怛婆夜","蘇波囉拏婆夜","藥叉揭囉訶","囉叉私揭囉訶","畢唎多揭囉訶","毘舍遮揭囉訶","部多揭囉訶","鳩槃茶揭囉訶","補丹那揭囉訶","迦吒補丹那揭囉訶","悉乾度揭囉訶","阿播悉摩囉揭囉訶","烏檀摩陀揭囉訶","車夜揭囉訶","醯唎婆帝揭囉訶","社多訶唎南","揭婆訶唎南","嚧地囉訶唎南","忙娑訶唎南","謎陀訶唎南","摩闍訶唎南","闍多訶唎女","視比多訶唎南","毘多訶唎南","婆多訶唎南","阿輸遮訶唎女","質多訶唎女","帝釤薩鞞釤","薩婆揭囉訶南","毘陀耶闍瞋陀夜彌","雞囉夜彌","波唎跋囉者迦訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","茶演尼訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","摩訶般輸般怛夜","嚧陀囉訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","那囉夜拏訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","怛埵伽嚧茶西訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","摩訶迦囉摩怛唎伽拏訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","迦波唎迦訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","闍耶羯囉摩度羯囉","薩婆囉他娑達那訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","赭咄囉婆耆儞訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","毘唎羊訖唎知","難陀雞沙囉伽拏般帝","索醯夜訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","那揭那舍囉婆拏訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","阿羅漢訖唎擔毘陀夜闍瞋陀夜彌","雞囉夜彌","毘多囉伽訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌跋闍囉波儞","具醯夜具醯夜","迦地般帝訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","囉叉罔","婆伽梵","印兔那麼麼寫","婆伽梵","薩怛多般怛囉","南無粹都帝","阿悉多那囉剌迦","波囉婆悉普吒","毘迦薩怛多鉢帝唎","什佛囉什佛囉","陀囉陀囉","頻陀囉頻陀囉瞋陀瞋陀","虎𤙖","虎𤙖","泮吒","泮吒泮吒泮吒泮吒","娑訶","醯醯泮","阿牟迦耶泮","阿波囉提訶多泮","婆囉波囉陀泮","阿素囉毘陀囉波迦泮","薩婆提鞞弊泮","薩婆那伽弊泮","薩婆藥叉弊泮","薩婆乾闥婆弊泮","薩婆補丹那弊泮","迦吒補丹那弊泮","薩婆突狼枳帝弊泮","薩婆突澁比𠼐訖瑟帝弊泮","薩婆什婆唎弊泮","薩婆阿播悉摩𠼐弊泮","薩婆舍囉婆拏弊泮","薩婆地帝雞弊泮","薩婆怛摩陀繼弊泮","薩婆毘陀耶囉誓遮𠼐弊泮","闍夜羯囉摩度羯囉","薩婆羅他娑陀雞弊泮","毘地夜遮唎弊泮","者都囉縛耆儞弊泮","跋闍囉俱摩唎","毘陀夜囉誓弊泮","摩訶波囉丁羊乂耆唎弊泮","跋闍囉商羯囉夜","波囉丈耆囉闍耶泮","摩訶迦囉夜","摩訶末怛唎迦拏","南無娑羯唎多夜泮","毖瑟拏婢曳泮","勃囉訶牟尼曳泮","阿耆尼曳泮","摩訶羯唎曳泮","羯囉檀遲曳泮","蔑怛唎曳泮","嘮怛唎曳泮","遮文茶曳泮","羯邏囉怛唎曳泮","迦般唎曳泮","阿地目質多迦尸摩舍那","婆私儞曳泮","演吉質","薩埵婆寫","麼麼印兔那麼麼寫","突瑟吒質多","阿末怛唎質多","烏闍訶囉","伽婆訶囉","嚧地囉訶囉","婆娑訶囉","摩闍訶囉","闍多訶囉","視毖多訶囉","跋略夜訶囉","乾陀訶囉","布史波訶囉","頗囉訶囉","婆寫訶囉","般波質多","突瑟吒質多","嘮陀囉質多","藥叉揭囉訶","囉剎娑揭囉訶","閉㘑多揭囉訶","毘舍遮揭囉訶","部多揭囉訶","鳩槃茶揭囉訶","悉乾陀揭囉訶","烏怛摩陀揭囉訶","車夜揭囉訶","阿播薩摩囉揭囉訶","宅袪革茶耆尼揭囉訶","唎佛帝揭囉訶","闍彌迦揭囉訶","舍俱尼揭囉訶","姥陀囉難地迦揭囉訶","阿藍婆揭囉訶","乾度波尼揭囉訶","什伐囉堙迦醯迦","墜帝藥迦","怛隷帝藥迦","者突託迦","昵提什伐囉毖釤摩什伐囉","薄底迦","鼻底迦","室隷瑟蜜迦","娑儞般帝迦","薩婆什伐囉","室嚧吉帝","末陀鞞達嚧制劍","阿綺嚧鉗","目佉嚧鉗","羯唎突嚧鉗","揭囉訶輸藍","羯拏輸藍","憚多輸藍","迄唎夜輸藍","末麼輸藍","跋唎室婆輸藍","毖栗瑟吒輸藍","烏陀囉輸藍","羯知輸藍","跋悉帝輸藍","鄔嚧輸藍","常伽輸藍","喝悉多輸藍","跋陀輸藍","娑房盎伽般囉丈伽輸藍","部多毖跢茶","茶耆尼什婆囉","陀突嚧迦建咄嚧吉知婆路多毘","薩般嚧訶凌伽","輸沙怛囉娑那羯囉","毘沙喻迦","阿耆尼烏陀迦","末囉鞞囉建跢囉","阿迦囉蜜唎咄怛斂部迦","地栗剌吒","毖唎瑟質迦","薩婆那俱囉","肆引伽弊揭囉唎藥叉怛囉芻","末囉視吠帝釤娑鞞釤","悉怛多鉢怛囉","摩訶跋闍嚧瑟尼釤","摩訶般賴丈耆藍","夜波突陀舍喻闍那","辮怛隷拏","毘陀耶槃曇迦嚧彌","帝殊槃曇迦嚧彌","般囉毘陀槃曇迦嚧彌","跢姪他","唵","阿那隷","毘舍提","鞞囉跋闍囉陀唎","槃陀槃陀儞","跋闍囉謗尼泮","虎𤙖都嚧甕泮","莎婆訶"],"notes":[{"after":3,"text":"毘迦切"},{"after":137,"text":"誦呪者至此句稱弟子某甲受持"},{"after":178,"text":"至此句準前稱名，若俗人稱弟子某甲"},{"after":272,"text":"至此依前稱弟子名"},{"after":332,"text":"至此句依前稱弟子某人"}]}</script>
+<div class="toast sans" id="toast" hidden role="status"></div>
+<script type="application/json" id="data">{"source":{"title":"大佛頂如來密因修證了義諸菩薩萬行首楞嚴經 卷七（楞嚴咒）","edition":"CBETA 電子佛典，大正新脩大藏經 T19 No.945，p.139a14 起","file":"T19n0945.xml","sha256":"281d089bce47cda74745712607e048fe591f36af8e9304cf18c7264de9bd7660","retrieved":"2026-12-07","url":"https://raw.githubusercontent.com/cbeta-org/xml-p5/master/T/T19/T19n0945.xml","license":"CC BY-NC-SA 4.0（限非營利用途）","zhuyin":{"name":"pinyin-data（Unicode Unihan 字典音，轉為注音）","version":"0.16.1","url":"https://github.com/mozillazg/pinyin-data","retrieved":"2026-12-07","status":"暫用，未與法鼓山課誦本核對"}},"counts":{"ju":427,"chars":2620},"ju":["南無薩怛他蘇伽多耶阿羅訶帝三藐三菩陀寫","薩怛他佛陀俱胝瑟尼釤","南無薩婆勃陀勃地薩跢鞞弊","南無薩多南三藐三菩陀俱知南","娑舍囉婆迦僧伽喃","南無盧雞阿羅漢跢喃","南無蘇盧多波那喃","南無娑羯唎陀伽彌喃","南無盧雞三藐伽跢喃","三藐伽波囉底波多那喃","南無提婆離瑟𧹞","南無悉陀耶毘地耶陀囉離瑟𧹞","舍波奴揭囉訶娑訶娑囉摩他喃","南無跋囉訶摩泥","南無因陀囉耶","南無婆伽婆帝","嚧陀囉耶","烏摩般帝","娑醯夜耶","南無婆伽婆帝","那囉野拏耶","槃遮摩訶三慕陀囉","南無悉羯唎多耶","南無婆伽婆帝","摩訶迦羅耶","地唎般剌那伽囉","毘陀囉波拏迦囉耶","阿地目帝","尸摩舍那泥婆悉泥","摩怛唎伽拏","南無悉羯唎多耶","南無婆伽婆帝","多他伽跢俱囉耶","南無般頭摩俱囉耶","南無跋闍羅俱囉耶","南無摩尼俱囉耶","南無伽闍俱囉耶","南無婆伽婆帝","帝唎茶輸囉西那","波囉訶囉拏囉闍耶","跢他伽多耶","南無婆伽婆帝","南無阿彌多婆耶","跢他伽多耶","阿囉訶帝","三藐三菩陀耶","南無婆伽婆帝","阿芻鞞耶","跢他伽多耶","阿囉訶帝","三藐三菩陀耶","南無婆伽婆帝","鞞沙闍耶俱盧吠柱唎耶","般囉婆囉闍耶","跢他伽多耶","南無婆伽婆帝","三補師毖多","薩憐捺囉剌闍耶","跢他伽多耶","阿囉訶帝","三藐三菩陀耶","南無婆伽婆帝","舍雞野母那曳","跢他伽多耶","阿囉訶帝","三藐三菩陀耶","南無婆伽婆帝","剌怛那雞都囉闍耶","跢他伽多耶","阿囉訶帝","三藐三菩陀耶","帝瓢南無薩羯唎多","翳曇婆伽婆多","薩怛他伽都瑟尼釤","薩怛多般怛㘕","南無阿婆囉視躭","般囉帝揚岐囉","薩囉婆部多揭囉訶","尼羯囉訶揭迦囉訶尼","跋囉毖地耶叱陀儞","阿迦囉蜜唎柱","般唎怛囉耶儜揭唎","薩囉婆槃陀那目叉尼","薩囉婆突瑟吒","突悉乏般那儞伐囉尼","赭都囉失帝南","羯囉訶娑訶薩囉若闍","毘多崩娑那羯唎","阿瑟吒氷舍帝南","那叉剎怛囉若闍","波囉薩陀那羯唎","阿瑟吒南","摩訶揭囉訶若闍","毘多崩薩那羯唎","薩婆舍都嚧儞婆囉若闍","呼藍突悉乏難遮那舍尼","毖沙舍悉怛囉","阿吉尼烏陀迦囉若闍","阿般囉視多具囉","摩訶般囉戰持","摩訶疊多","摩訶帝闍","摩訶稅多闍婆囉","摩訶跋囉槃陀囉婆悉儞","阿唎耶多囉","毘唎俱知","誓婆毘闍耶","跋闍囉摩禮底","毘舍嚧多","勃騰罔迦","跋闍囉制喝那阿遮","摩囉制婆般囉質多","跋闍囉擅持","毘舍囉遮","扇多舍鞞提婆補視多","蘇摩嚧波","摩訶稅多","阿唎耶多囉","摩訶婆囉阿般囉","跋闍囉啇羯囉制婆","跋闍囉俱摩唎","俱藍陀唎","跋闍囉喝薩多遮","毘地耶乾遮那摩唎迦","啒蘇母婆羯囉跢那","鞞嚧遮那俱唎耶","夜囉菟瑟尼釤","毘折藍婆摩尼遮","跋闍囉迦那迦波囉婆","嚧闍那跋闍囉頓稚遮","稅多遮迦摩囉","剎奢尸波囉婆","翳帝夷帝","母陀囉羯拏","娑鞞囉懺","掘梵都","印兔那麼麼寫","烏𤙖","唎瑟揭拏","般剌舍悉多","薩怛他伽都瑟尼釤","虎汼","都嚧雍","瞻婆那","虎𤙖","都嚧雍","悉耽婆那","虎𤙖","都嚧雍","波羅瑟地耶三般叉拏羯囉","虎𤙖","都嚧雍","薩婆藥叉喝囉剎娑","揭囉訶若闍","毘騰崩薩那羯囉","虎𤙖","都嚧雍","者都囉尸底南","揭囉訶娑訶薩囉南","毘騰崩薩那囉","虎𤙖","都嚧雍","囉叉","婆伽梵","薩怛他伽都瑟尼釤","波囉點闍吉唎","摩訶娑訶薩囉","勃樹娑訶薩囉室唎沙","俱知娑訶薩泥帝㘑","阿弊提視婆唎多","吒吒甖迦","摩訶跋闍嚧陀囉","帝唎菩婆那","曼茶囉","烏𤙖","莎悉帝薄婆都","麼麼","印兔那麼麼寫","囉闍婆夜","主囉跋夜","阿祇尼婆夜","烏陀迦婆夜","毘沙婆夜","舍薩多囉婆夜","婆囉斫羯囉婆夜","突瑟叉婆夜","阿舍儞婆夜","阿迦囉蜜唎柱婆夜","陀囉尼部彌劍波伽波陀婆夜","烏囉迦婆多婆夜","剌闍壇茶婆夜","那伽婆夜","毘條怛婆夜","蘇波囉拏婆夜","藥叉揭囉訶","囉叉私揭囉訶","畢唎多揭囉訶","毘舍遮揭囉訶","部多揭囉訶","鳩槃茶揭囉訶","補丹那揭囉訶","迦吒補丹那揭囉訶","悉乾度揭囉訶","阿播悉摩囉揭囉訶","烏檀摩陀揭囉訶","車夜揭囉訶","醯唎婆帝揭囉訶","社多訶唎南","揭婆訶唎南","嚧地囉訶唎南","忙娑訶唎南","謎陀訶唎南","摩闍訶唎南","闍多訶唎女","視比多訶唎南","毘多訶唎南","婆多訶唎南","阿輸遮訶唎女","質多訶唎女","帝釤薩鞞釤","薩婆揭囉訶南","毘陀耶闍瞋陀夜彌","雞囉夜彌","波唎跋囉者迦訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","茶演尼訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","摩訶般輸般怛夜","嚧陀囉訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","那囉夜拏訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","怛埵伽嚧茶西訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","摩訶迦囉摩怛唎伽拏訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","迦波唎迦訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","闍耶羯囉摩度羯囉","薩婆囉他娑達那訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","赭咄囉婆耆儞訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","毘唎羊訖唎知","難陀雞沙囉伽拏般帝","索醯夜訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","那揭那舍囉婆拏訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","阿羅漢訖唎擔毘陀夜闍瞋陀夜彌","雞囉夜彌","毘多囉伽訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌跋闍囉波儞","具醯夜具醯夜","迦地般帝訖唎擔","毘陀夜闍瞋陀夜彌","雞囉夜彌","囉叉罔","婆伽梵","印兔那麼麼寫","婆伽梵","薩怛多般怛囉","南無粹都帝","阿悉多那囉剌迦","波囉婆悉普吒","毘迦薩怛多鉢帝唎","什佛囉什佛囉","陀囉陀囉","頻陀囉頻陀囉瞋陀瞋陀","虎𤙖","虎𤙖","泮吒","泮吒泮吒泮吒泮吒","娑訶","醯醯泮","阿牟迦耶泮","阿波囉提訶多泮","婆囉波囉陀泮","阿素囉毘陀囉波迦泮","薩婆提鞞弊泮","薩婆那伽弊泮","薩婆藥叉弊泮","薩婆乾闥婆弊泮","薩婆補丹那弊泮","迦吒補丹那弊泮","薩婆突狼枳帝弊泮","薩婆突澁比𠼐訖瑟帝弊泮","薩婆什婆唎弊泮","薩婆阿播悉摩𠼐弊泮","薩婆舍囉婆拏弊泮","薩婆地帝雞弊泮","薩婆怛摩陀繼弊泮","薩婆毘陀耶囉誓遮𠼐弊泮","闍夜羯囉摩度羯囉","薩婆羅他娑陀雞弊泮","毘地夜遮唎弊泮","者都囉縛耆儞弊泮","跋闍囉俱摩唎","毘陀夜囉誓弊泮","摩訶波囉丁羊乂耆唎弊泮","跋闍囉商羯囉夜","波囉丈耆囉闍耶泮","摩訶迦囉夜","摩訶末怛唎迦拏","南無娑羯唎多夜泮","毖瑟拏婢曳泮","勃囉訶牟尼曳泮","阿耆尼曳泮","摩訶羯唎曳泮","羯囉檀遲曳泮","蔑怛唎曳泮","嘮怛唎曳泮","遮文茶曳泮","羯邏囉怛唎曳泮","迦般唎曳泮","阿地目質多迦尸摩舍那","婆私儞曳泮","演吉質","薩埵婆寫","麼麼印兔那麼麼寫","突瑟吒質多","阿末怛唎質多","烏闍訶囉","伽婆訶囉","嚧地囉訶囉","婆娑訶囉","摩闍訶囉","闍多訶囉","視毖多訶囉","跋略夜訶囉","乾陀訶囉","布史波訶囉","頗囉訶囉","婆寫訶囉","般波質多","突瑟吒質多","嘮陀囉質多","藥叉揭囉訶","囉剎娑揭囉訶","閉㘑多揭囉訶","毘舍遮揭囉訶","部多揭囉訶","鳩槃茶揭囉訶","悉乾陀揭囉訶","烏怛摩陀揭囉訶","車夜揭囉訶","阿播薩摩囉揭囉訶","宅袪革茶耆尼揭囉訶","唎佛帝揭囉訶","闍彌迦揭囉訶","舍俱尼揭囉訶","姥陀囉難地迦揭囉訶","阿藍婆揭囉訶","乾度波尼揭囉訶","什伐囉堙迦醯迦","墜帝藥迦","怛隷帝藥迦","者突託迦","昵提什伐囉毖釤摩什伐囉","薄底迦","鼻底迦","室隷瑟蜜迦","娑儞般帝迦","薩婆什伐囉","室嚧吉帝","末陀鞞達嚧制劍","阿綺嚧鉗","目佉嚧鉗","羯唎突嚧鉗","揭囉訶輸藍","羯拏輸藍","憚多輸藍","迄唎夜輸藍","末麼輸藍","跋唎室婆輸藍","毖栗瑟吒輸藍","烏陀囉輸藍","羯知輸藍","跋悉帝輸藍","鄔嚧輸藍","常伽輸藍","喝悉多輸藍","跋陀輸藍","娑房盎伽般囉丈伽輸藍","部多毖跢茶","茶耆尼什婆囉","陀突嚧迦建咄嚧吉知婆路多毘","薩般嚧訶凌伽","輸沙怛囉娑那羯囉","毘沙喻迦","阿耆尼烏陀迦","末囉鞞囉建跢囉","阿迦囉蜜唎咄怛斂部迦","地栗剌吒","毖唎瑟質迦","薩婆那俱囉","肆引伽弊揭囉唎藥叉怛囉芻","末囉視吠帝釤娑鞞釤","悉怛多鉢怛囉","摩訶跋闍嚧瑟尼釤","摩訶般賴丈耆藍","夜波突陀舍喻闍那","辮怛隷拏","毘陀耶槃曇迦嚧彌","帝殊槃曇迦嚧彌","般囉毘陀槃曇迦嚧彌","跢姪他","唵","阿那隷","毘舍提","鞞囉跋闍囉陀唎","槃陀槃陀儞","跋闍囉謗尼泮","虎𤙖都嚧甕泮","莎婆訶"],"notes":[{"after":3,"text":"毘迦切"},{"after":137,"text":"誦呪者至此句稱弟子某甲受持"},{"after":178,"text":"至此句準前稱名，若俗人稱弟子某甲"},{"after":272,"text":"至此依前稱弟子名"},{"after":332,"text":"至此句依前稱弟子某人"}],"zy":{"㘑":["ㄌㄧˋ"],"㘕":["ㄏㄢˇ","ㄌㄢˊ"],"丁":["ㄉㄧㄥ","ㄓㄥ"],"丈":["ㄓㄤˋ"],"三":["ㄙㄢ"],"丹":["ㄉㄢ"],"主":["ㄓㄨˇ","ㄓㄨˋ"],"乂":["ㄧˋ","ㄞˋ"],"乏":["ㄈㄚˊ"],"乾":["ㄑㄧㄢˊ","ㄍㄢ"],"什":["ㄕㄣˊ","ㄕˊ"],"他":["ㄊㄚ","ㄊㄨㄛˊ"],"伐":["ㄈㄚˊ"],"伽":["ㄍㄚ","ㄐㄧㄚ","ㄑㄧㄝˊ"],"佉":["ㄑㄩ","ㄑㄧㄚ"],"佛":["ㄈㄨˊ","ㄈㄛˊ","ㄅㄛˊ","ㄅㄧˋ"],"俱":["ㄐㄩˋ","ㄐㄩ"],"僧":["ㄙㄥ","ㄘㄥˊ"],"儜":["ㄋㄧㄥˊ"],"儞":["ㄋㄧˇ"],"兔":["ㄊㄨˋ","ㄊㄨˊ","ㄔㄢ"],"具":["ㄐㄩˋ"],"凌":["ㄌㄧㄥˊ","ㄌㄧㄥˋ"],"制":["ㄓˋ"],"剌":["ㄌㄚˊ","ㄌㄚˋ"],"剎":["ㄕㄚ"],"劍":["ㄐㄧㄢˋ"],"勃":["ㄅㄛˊ"],"南":["ㄋㄢˊ","ㄋㄚ"],"印":["ㄧㄣˋ","ㄧˋ"],"叉":["ㄔㄚ","ㄔㄚˊ","ㄔㄚˇ","ㄔㄚˋ"],"叱":["ㄔˋ","ㄏㄨㄚˋ","ㄜˊ"],"史":["ㄕˇ"],"吉":["ㄐㄧˊ"],"吒":["ㄓㄚ","ㄓㄚˋ"],"吠":["ㄈㄟˋ"],"呼":["ㄏㄨ","ㄒㄧㄠ","ㄒㄩ","ㄏㄜˋ","ㄒㄧㄚˋ"],"咄":["ㄉㄨㄛ"],"唎":["ㄌㄧˋ"],"唵":["ㄢˇ","ㄢ"],"商":["ㄕㄤ"],"啇":["ㄉㄧˋ","ㄕˋ","ㄓㄞ"],"啒":["ㄍㄨˇ"],"喃":["ㄋㄢˊ","ㄋㄢˇ"],"喝":["ㄏㄜ","ㄏㄜˋ","ㄧㄝˋ","ㄎㄞˋ"],"喻":["ㄩˋ","ㄩˊ"],"嘮":["ㄌㄠˊ","ㄔㄠ","ㄌㄠˋ","ㄒㄧㄠ"],"嚧":["ㄌㄨˊ"],"囉":["ㄌㄨㄛ","ㄌㄨㄛˊ","˙ㄌㄨㄛ"],"因":["ㄧㄣ"],"地":["ㄉㄧˋ","˙ㄉㄜ"],"埵":["ㄉㄨㄛˇ"],"堙":["ㄧㄣ"],"墜":["ㄓㄨㄟˋ"],"壇":["ㄊㄢˊ","ㄕㄢˋ","ㄉㄢˋ","ㄊㄢˇ"],"多":["ㄉㄨㄛ"],"夜":["ㄧㄝˋ"],"失":["ㄕ","ㄧˋ"],"夷":["ㄧˊ"],"奢":["ㄕㄜ"],"女":["ㄋㄩˇ","ㄋㄩˋ","ㄖㄨˇ"],"奴":["ㄋㄨˊ"],"姥":["ㄌㄠˇ","ㄇㄨˇ"],"姪":["ㄓˊ"],"娑":["ㄙㄨㄛ","ㄙㄨㄛˇ","ㄙㄨㄛˋ"],"婆":["ㄆㄛˊ"],"婢":["ㄅㄧˋ"],"宅":["ㄓㄞˊ","ㄔㄜˋ","ㄉㄨˋ"],"室":["ㄕˋ"],"寫":["ㄒㄧㄝˇ","ㄒㄧㄝˋ"],"尸":["ㄕ"],"尼":["ㄋㄧˊ","ㄋㄧˇ"],"岐":["ㄑㄧˊ"],"崩":["ㄅㄥ"],"布":["ㄅㄨˋ"],"帝":["ㄉㄧˋ"],"師":["ㄕ"],"常":["ㄔㄤˊ"],"底":["ㄉㄧˇ","˙ㄉㄜ"],"度":["ㄉㄨˋ","ㄉㄨㄛˊ","ㄓㄞˊ"],"建":["ㄐㄧㄢˋ"],"弊":["ㄅㄧˋ"],"引":["ㄧㄣˇ"],"彌":["ㄇㄧˊ","ㄇㄧˇ","ㄋㄧˊ"],"忙":["ㄇㄤˊ"],"怛":["ㄉㄚˊ","ㄉㄢˋ"],"悉":["ㄒㄧ"],"慕":["ㄇㄨˋ"],"憐":["ㄌㄧㄢˊ"],"憚":["ㄉㄢˋ","ㄉㄚˊ","ㄔㄢˇ"],"懺":["ㄔㄢˋ"],"戰":["ㄓㄢˋ"],"房":["ㄈㄤˊ","ㄆㄤˊ"],"扇":["ㄕㄢˋ","ㄕㄢ"],"折":["ㄓㄜˊ","ㄕㄜˊ","ㄓㄜ","ㄊㄧˊ"],"拏":["ㄋㄚˊ"],"持":["ㄔˊ"],"捺":["ㄋㄚˋ"],"掘":["ㄐㄩㄝˊ","ㄎㄨ"],"提":["ㄊㄧˊ","ㄉㄧ","ㄔˊ","ㄕˊ","ㄉㄧˇ"],"揚":["ㄧㄤˊ"],"揭":["ㄐㄧㄝ","ㄑㄧˋ","ㄏㄜˊ"],"摩":["ㄇㄛˊ","ㄇㄚ","ㄇㄧˊ"],"播":["ㄅㄛ","ㄅㄛˇ"],"擅":["ㄕㄢˋ"],"擔":["ㄉㄢ","ㄉㄢˋ","ㄕㄢˋ"],"斂":["ㄌㄧㄢˇ","ㄌㄧㄢˊ"],"文":["ㄨㄣˊ"],"斫":["ㄓㄨㄛˊ","ㄔㄨㄛˋ"],"昵":["ㄋㄧˋ","ㄋㄧˇ","ㄓˋ"],"普":["ㄆㄨˇ"],"曇":["ㄊㄢˊ"],"曳":["ㄧㄝˋ"],"曼":["ㄇㄢˋ"],"末":["ㄇㄛˋ","˙ㄇㄜ"],"枳":["ㄓˇ","ㄓ"],"柱":["ㄓㄨˋ","ㄓㄨˇ"],"栗":["ㄌㄧˋ","ㄌㄧㄝˋ"],"條":["ㄊㄧㄠˊ","ㄊㄧㄠ"],"梵":["ㄈㄢˋ"],"槃":["ㄆㄢˊ"],"樹":["ㄕㄨˋ"],"檀":["ㄊㄢˊ","ㄕㄢˋ"],"殊":["ㄕㄨ"],"母":["ㄇㄨˇ","ㄇㄨˊ","ㄨˇ","ㄨˊ"],"比":["ㄅㄧˇ","ㄅㄧˋ","ㄆㄧˊ","ㄆㄧˇ"],"毖":["ㄅㄧˋ"],"毘":["ㄆㄧˊ"],"氷":["ㄅㄧㄥ"],"汼":["ㄋㄧㄡˊ","ㄧㄡˊ"],"沙":["ㄕㄚ","ㄕㄚˋ","ㄙㄨㄛ"],"波":["ㄅㄛ","ㄅㄟ","ㄅㄧˋ"],"泥":["ㄋㄧˊ","ㄋㄧˋ","ㄋㄧˇ","ㄋㄧㄝˋ","ㄋㄧㄥˋ"],"泮":["ㄆㄢˋ"],"演":["ㄧㄢˇ","ㄧㄢˋ"],"漢":["ㄏㄢˋ","ㄊㄢ"],"澁":["ㄙㄜˋ"],"烏":["ㄨ","ㄧㄚ","ㄨˋ"],"無":["ㄨˊ","ㄇㄛˊ"],"牟":["ㄇㄡˊ","ㄇㄨˋ","ㄇㄠˋ"],"狼":["ㄌㄤˊ","ㄌㄤˇ","ㄌㄤˋ","ㄏㄤˇ"],"瑟":["ㄙㄜˋ"],"瓢":["ㄆㄧㄠˊ"],"甕":["ㄨㄥˋ"],"甖":["ㄧㄥ"],"畢":["ㄅㄧˋ"],"略":["ㄌㄩㄝˋ"],"疊":["ㄉㄧㄝˊ"],"盎":["ㄤˋ"],"盧":["ㄌㄨˊ","ㄌㄩˊ","ㄌㄟˊ"],"目":["ㄇㄨˋ"],"瞋":["ㄔㄣ","ㄊㄧㄢˊ","ㄊㄧㄢˋ","ㄕㄣˋ"],"瞻":["ㄓㄢ"],"知":["ㄓ","ㄓˋ"],"社":["ㄕㄜˋ"],"祇":["ㄑㄧˊ","ㄔˊ","ㄓ","ㄓˇ"],"禮":["ㄌㄧˇ"],"私":["ㄙ"],"稅":["ㄕㄨㄟˋ"],"稚":["ㄓˋ"],"突":["ㄊㄨ"],"粹":["ㄘㄨㄟˋ","ㄙㄨㄟˋ"],"素":["ㄙㄨˋ"],"索":["ㄙㄨㄛˇ"],"綺":["ㄑㄧˇ","ㄧˇ"],"縛":["ㄈㄨˋ"],"繼":["ㄐㄧˋ"],"罔":["ㄨㄤˇ","ㄨㄤˊ"],"羅":["ㄌㄨㄛˊ","ㄌㄨㄛ","˙ㄌㄨㄛ"],"羊":["ㄧㄤˊ"],"羯":["ㄐㄧㄝˊ"],"翳":["ㄧˋ"],"者":["ㄓㄜˇ"],"耆":["ㄑㄧˊ","ㄓˇ","ㄕˋ"],"耶":["ㄧㄝˊ","ㄧㄝ","ㄒㄧㄝˊ"],"耽":["ㄉㄢ"],"肆":["ㄙˋ","ㄊㄧˋ"],"胝":["ㄓ","ㄔ","ㄉㄧˋ"],"舍":["ㄕㄜˇ","ㄕㄜˋ","ㄕˋ"],"般":["ㄅㄢ","ㄆㄢˊ","ㄅㄢˇ","ㄅㄛ"],"芻":["ㄔㄨˊ","ㄗㄡ"],"若":["ㄖㄨㄛˋ","ㄖㄜˊ","ㄖㄜˋ","ㄖㄜˇ"],"茶":["ㄔㄚˊ"],"莎":["ㄕㄚ","ㄙㄨㄛ","ㄙㄨㄟ"],"菟":["ㄊㄨˊ","ㄊㄨˋ"],"菩":["ㄆㄨˊ","ㄅㄟˋ","ㄅㄛˊ"],"蔑":["ㄇㄧㄝˋ"],"薄":["ㄅㄠˊ","ㄅㄛˊ","ㄅㄛˋ","ㄅㄨˋ"],"薩":["ㄙㄚˋ"],"藍":["ㄌㄢˊ","˙ㄌㄚ"],"藐":["ㄇㄧㄠˇ","ㄇㄛˋ"],"藥":["ㄧㄠˋ","ㄕㄨㄛˋ","ㄌㄩㄝˋ"],"蘇":["ㄙㄨ"],"虎":["ㄏㄨˇ","ㄏㄨˋ"],"蜜":["ㄇㄧˋ"],"袪":["ㄑㄩ"],"補":["ㄅㄨˇ"],"西":["ㄒㄧ"],"視":["ㄕˋ"],"訖":["ㄑㄧˋ"],"託":["ㄊㄨㄛ"],"訶":["ㄏㄜ"],"誓":["ㄕˋ"],"謎":["ㄇㄧˊ"],"謗":["ㄅㄤˋ"],"質":["ㄓˋ"],"賴":["ㄌㄞˋ"],"赭":["ㄓㄜˇ"],"跋":["ㄅㄚˊ","ㄅㄟˋ"],"跢":["ㄉㄨㄛˋ","ㄉㄞˋ","ㄉㄨㄛ","ㄔˊ"],"路":["ㄌㄨˋ","ㄌㄨㄛˋ"],"躭":["ㄉㄢ"],"車":["ㄔㄜ","ㄐㄩ"],"輸":["ㄕㄨ","ㄕㄨˋ"],"辮":["ㄅㄧㄢˋ"],"迄":["ㄑㄧˋ"],"迦":["ㄐㄧㄚ","ㄒㄧㄝˋ"],"達":["ㄉㄚˊ","ㄊㄚˋ"],"遮":["ㄓㄜ"],"遲":["ㄔˊ","ㄓˋ"],"邏":["ㄌㄨㄛˊ","ㄌㄨㄛˋ"],"那":["ㄋㄚˋ","ㄋㄚ","ㄋㄨㄛˊ","ㄋㄨㄛˋ","ㄋㄟˋ","ㄋㄚˇ","ㄋㄟˇ","ㄋㄜˊ","ㄋㄞˇ","ㄋㄜˋ"],"部":["ㄅㄨˋ","ㄆㄡˇ"],"都":["ㄉㄡ","ㄉㄨ"],"鄔":["ㄨ"],"醯":["ㄒㄧ"],"野":["ㄧㄝˇ","ㄕㄨˋ"],"釤":["ㄕㄢˋ","ㄕㄢ","ㄒㄧㄢ"],"鉗":["ㄑㄧㄢˊ","ㄢ"],"鉢":["ㄅㄛ"],"閉":["ㄅㄧˋ"],"闍":["ㄉㄨ","ㄕㄜˊ"],"闥":["ㄊㄚˋ"],"阿":["ㄚ","ㄜ","ㄜˇ","ㄚˇ","ㄚˋ","˙ㄚ"],"陀":["ㄊㄨㄛˊ","ㄉㄨㄛˋ"],"隷":["ㄌㄧˋ"],"雍":["ㄩㄥ"],"雞":["ㄐㄧ"],"離":["ㄌㄧˊ","ㄌㄧˋ","ㄌㄧˇ","ㄔ","ㄍㄨˇ"],"難":["ㄋㄢˊ","ㄋㄢˋ","ㄋㄨㄛˊ"],"革":["ㄍㄜˊ","ㄐㄧˊ"],"鞞":["ㄅㄧㄥˇ","ㄅㄧˋ","ㄆㄧˊ","ㄅㄟ"],"頓":["ㄉㄨㄣˋ","ㄉㄨˊ"],"頗":["ㄆㄛ","ㄆㄛˇ","ㄆㄛˋ","ㄆㄧˊ"],"頭":["ㄊㄡˊ","˙ㄊㄡ"],"頻":["ㄆㄧㄣˊ","ㄅㄧㄣ"],"騰":["ㄊㄥˊ"],"鳩":["ㄐㄧㄡ","ㄑㄧㄡˊ","ㄓˋ"],"麼":["˙ㄇㄜ"],"點":["ㄉㄧㄢˇ","ㄓㄢ","ㄉㄨㄛˋ"],"鼻":["ㄅㄧˊ"],"𤙖":["ㄒㄧㄣ"],"𧹞":["ㄋㄢˇ","ㄋㄧㄢˇ"]},"zyo":[{"p":"南無","r":["ㄋㄚˊ","ㄇㄛˊ"],"note":"佛教念誦常見讀法，待核對"},{"p":"𤙖","r":["ㄏㄨㄥ"],"note":"咒語『虎𤙖』常見讀法，待核對"}]}</script>
 <script>
 "use strict";
 const DATA = JSON.parse(document.getElementById("data").textContent);
-const JU = DATA.ju, NOTES = DATA.notes;
+const JU = DATA.ju, NOTES = DATA.notes, ZY = DATA.zy || {};
 const KEY = "lengyan-v1";
 const YT = "https://www.youtube.com/watch?v=gHoF77sqBXw";
 
-/* ---------- 分段：每 20 句一段；咒心（第 419–427 句）自成一段 ---------- */
-const HEART_FROM = JU.indexOf("跢姪他") + 1;          // 419
+/* ---------- 分段：每 20 句一段；咒心（跢姪他起，第 419–427 句）自成一段 ---------- */
+const HEART_FROM = JU.indexOf("跢姪他") + 1;
 const SEGS = [];
 for (let s = 1; s < HEART_FROM; s += 20) SEGS.push({from: s, to: Math.min(s + 19, HEART_FROM - 1)});
 SEGS.push({from: HEART_FROM, to: JU.length, heart: true});
 SEGS.forEach((g, i) => { g.id = i + 1; g.label = g.heart ? `咒心（${g.from}–${g.to} 句）` : `第 ${g.from}–${g.to} 句`; });
-const HEART_ID = SEGS.length;
+const HEART_ID = SEGS.length, NSEG = SEGS.length;
+
+/* ---------- 預設讀法（OV）：依 DATA.zyo 樣式逐句掃描；使用者修正（S.fix）優先 ---------- */
+const OV = {};
+JU.forEach((t, idx) => (DATA.zyo || []).forEach(o => {
+  const pl = [...o.p].length; let at = 0, p;
+  while ((p = t.indexOf(o.p, at)) >= 0) { const ci = [...t.slice(0, p)].length; for (let k = 0; k < pl; k++) OV[`${idx + 1}:${ci + k}`] = o.r[k]; at = p + o.p.length; }
+}));
 
 /* ---------- 存檔 ---------- */
-const defaults = () => ({set: {vertical: false, size: 26, lead: 2.1, nums: true}, days: {}, srs: {}, pos: 1});
+const defaults = () => ({set: {vertical: false, size: 26, lead: 2.1, nums: true, zy: true, tone: "auto"}, days: {}, srs: {}, fix: {}});
 let S = (() => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.days) return {...defaults(), ...d, set: {...defaults().set, ...d.set}}; } catch (e) {} return defaults(); })();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
-/* ---------- 日期 ---------- */
+/* ---------- 日期與狀態 ---------- */
 const pad = n => String(n).padStart(2, "0");
 const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const today = () => ymd(new Date());
-const addDays = (s, n) => { const [y, m, d] = s.split("-").map(Number); const x = new Date(y, m - 1, d + n); return ymd(x); };
+const addDays = (s, n) => { const [y, m, d] = s.split("-").map(Number); return ymd(new Date(y, m - 1, d + n)); };
 const WD = "日一二三四五六";
 const day = (k = today()) => S.days[k] || (S.days[k] = {done: [], rounds: 0});
 const status = k => { const d = S.days[k]; if (!d) return ""; if (d.rounds > 0) return "full"; if (d.done.includes(HEART_ID)) return "heart"; return d.done.length ? "part" : ""; };
@@ -149,80 +177,117 @@ function streak() {
 /* ---------- 工具 ---------- */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const RARE = /[㐀-䶿\u{20000}-\u{2FFFF}]/u;
-const glyphs = t => [...t].map(c => RARE.test(c) ? `<span class="rare">${c}</span>` : esc(c)).join("");
-function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2400); }
+const defZy = (n, i, c) => OV[`${n}:${i}`] ?? (ZY[c] ? ZY[c][0] : "");
+const zyOf = (n, i, c) => S.fix[`${n}:${i}`] ?? defZy(n, i, c);
+function glyphs(t, n, withZy) {
+  return [...t].map((c, i) => {
+    const base = RARE.test(c) ? `<span class="rare">${c}</span>` : esc(c);
+    if (!withZy) return base;
+    const z = zyOf(n, i, c), fx = S.fix[`${n}:${i}`] !== undefined;
+    return `<span class="ch ${fx ? "fx" : ""}" data-n="${n}" data-i="${i}"><ruby>${base}${z ? `<rt>${esc(z)}</rt>` : ""}</ruby></span>`;
+  }).join("");
+}
+function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2200); }
 const noteAfter = n => NOTES.filter(x => x.after === n && x.text.length > 4);   // 只顯示「稱弟子某甲」類原注
-const segOf = n => SEGS.find(g => n >= g.from && n <= g.to);
+const seal = (t, cls = "") => `<span class="seal ${cls}">${t}</span>`;
+const bar = (title, back = "home") => `<div class="top sans"><button class="link" data-go="${back}" aria-label="回首頁">‹ 首頁</button><div class="t">${title}</div><span style="width:72px"></span></div>`;
 
 /* ---------- 路由 ---------- */
-let view = "home", memo = null, curSeg = 1, mask = false;
+let view = "home", memo = null, curSeg = 1, mask = false, editZy = false, sel = null;
 const go = v => { location.hash = v; };
-window.addEventListener("hashchange", () => { view = location.hash.slice(1) || "home"; render(); window.scrollTo(0, 0); });
-
-function tone() { const q = new URLSearchParams(location.search).get("tone"); const h = new Date().getHours(); document.documentElement.dataset.tone = q || ((h >= 5 && h < 17) ? "day" : "night"); }
-function applyType() {
-  const r = document.documentElement.style;
-  r.setProperty("--fs", S.set.size + "px"); r.setProperty("--lh", S.set.lead);
+window.addEventListener("hashchange", () => { view = location.hash.slice(1) || "home"; document.getElementById("toast").hidden = true; sel = null; render(); window.scrollTo(0, 0); });
+function tone() {
+  const q = new URLSearchParams(location.search).get("tone"), h = new Date().getHours();
+  const t = q || (S.set.tone !== "auto" ? S.set.tone : ((h >= 5 && h < 17) ? "day" : "night"));
+  document.documentElement.dataset.tone = t;
 }
+function applyType() { const r = document.documentElement.style; r.setProperty("--fs", S.set.size + "px"); r.setProperty("--lh", S.set.lead); }
 
-/* ---------- 畫面：封面 ---------- */
-function seal(t, cls = "") { return `<span class="seal ${cls}">${t}</span>`; }
+/* ---------- 封面 ---------- */
 function homeView() {
   const d = S.days[today()] || {done: [], rounds: 0}, st = status(today());
-  const label = st === "full" ? "今日已圓滿" : d.done.length ? `繼續定課（${d.done.length}／${SEGS.length}）` : "今日定課";
+  const p = st === "full" && d.done.length === NSEG ? 1 : d.done.length / NSEG;
+  const label = d.rounds > 0 && d.done.length === NSEG ? "再誦一遍" : d.done.length ? `繼續定課（${d.done.length}／${NSEG}）` : "今日定課";
   const dt = new Date();
   return `<div class="cover">
-    <div class="mast" aria-hidden="false">
+    <div class="mast">
       <svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs><radialGradient id="w" cx="38%" cy="58%" r="60%"><stop offset="0" stop-color="var(--wash)" stop-opacity=".95"/><stop offset=".6" stop-color="var(--wash)" stop-opacity=".45"/><stop offset="1" stop-color="var(--wash)" stop-opacity="0"/></radialGradient></defs>
-        <circle cx="150" cy="250" r="190" fill="url(#w)"/>
-        <path d="M150 90 A 150 150 0 1 0 292 205" fill="none" stroke="var(--blue)" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M150 112 A 128 128 0 1 0 270 205" fill="none" stroke="var(--blue)" stroke-opacity=".25" stroke-width="1"/>
+        <defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+          <feColorMatrix values="0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .32  0 0 0 .09 0"/></filter></defs>
+        <rect width="400" height="420" filter="url(#grain)"/>
+        <circle cx="170" cy="250" r="150" fill="none" stroke="var(--blue)" stroke-opacity=".18" stroke-width="1.4"/>
+        <circle cx="170" cy="250" r="150" fill="none" stroke="var(--blue)" stroke-opacity=".8" stroke-width="2.2" stroke-linecap="round"
+          pathLength="1" stroke-dasharray="${p.toFixed(4)} 1" transform="rotate(-90 170 250)"/>
+        <circle cx="170" cy="250" r="124" fill="none" stroke="var(--blue)" stroke-opacity=".16" stroke-width="1"/>
       </svg>
       <div class="sub sans stack" aria-hidden="true">${[..."大佛頂首楞嚴神咒"].map(c => `<span>${c}</span>`).join("")}</div>
       <h1 class="stack" aria-label="楞嚴咒">${[..."楞嚴咒"].map(c => `<span>${c}</span>`).join("")}</h1>
-      ${st ? `<span class="seal lg pop" style="position:absolute;left:12%;bottom:12%">${st === "full" ? "圓滿" : st === "heart" ? "咒心" : "早課"}</span>` : ""}
+      ${st ? `<span class="seal lg pop" style="position:absolute;left:14%;bottom:12%">${st === "full" ? "圓滿" : st === "heart" ? "咒心" : "誦"}</span>` : `<span class="prog sans">圓環隨誦念閉合</span>`}
     </div>
-    <div class="when sans">${dt.getMonth() + 1} 月 ${dt.getDate()} 日　星期${WD[dt.getDay()]}　早課</div>
+    <button class="when sans" data-go="record" aria-label="看紀錄">${dt.getMonth() + 1} 月 ${dt.getDate()} 日　星期${WD[dt.getDay()]}　‧　紀錄 ›</button>
+    <button class="honest sans" data-go="settings">CBETA 底本・尚未與法鼓山課誦本核對・注音暫用</button>
     <button class="btn main" id="start">${label}</button>
-    <div class="nav sans"><button class="link" data-go="read">念</button><button class="link" data-go="memo">記</button><button class="link" data-go="record">紀錄</button><button class="link" data-go="settings">設定</button></div>
+    <div class="nav sans"><button class="link" data-go="memo">記</button><button class="link" data-go="settings">設定</button></div>
   </div>`;
 }
 
-/* ---------- 畫面：念 ---------- */
+/* ---------- 念 ---------- */
 function jusHtml(g) {
   let h = "";
   for (let n = g.from; n <= g.to; n++) {
-    h += `<span class="ju" data-n="${n}"><sup>${n}</sup><span class="tx">${glyphs(JU[n - 1])}</span></span>`;
+    h += `<span class="ju" data-n="${n}"><sup>${n}</sup><span class="tx">${glyphs(JU[n - 1], n, S.set.zy)}</span></span>`;
     noteAfter(n).forEach(x => h += `<span class="note">〔原注：${esc(x.text)}〕</span>`);
   }
   return h;
 }
 function readView() {
   const g = SEGS[curSeg - 1], d = day(), isDone = d.done.includes(g.id);
-  const opts = SEGS.map(s => `<option value="${s.id}" ${s.id === g.id ? "selected" : ""}>${s.label}${day().done.includes(s.id) ? " ✓" : ""}</option>`).join("");
+  const opts = SEGS.map(s => `<option value="${s.id}" ${s.id === g.id ? "selected" : ""}>${s.label}${d.done.includes(s.id) ? " ✓" : ""}</option>`).join("");
   const rail = SEGS.map(s => `<i class="${d.done.includes(s.id) ? "done" : ""} ${s.id === g.id ? "cur" : ""}"></i>`).join("");
-  return `<div class="top sans"><button class="link" data-go="home" aria-label="回首頁">‹ 首頁</button><div class="t"></div>
+  return `<div class="top sans"><button class="link" data-go="home">‹ 首頁</button><div class="t"></div>
     <select id="seg" aria-label="選擇段落">${opts}</select></div>
     <div class="rail" aria-hidden="true">${rail}</div>
     <div class="tools sans"><button class="chip" id="vt" aria-pressed="${S.set.vertical}">直書</button>
       <button class="chip" id="mk" aria-pressed="${mask}">遮字背誦</button>
-      <button class="chip" id="nm" aria-pressed="${S.set.nums}">句號</button></div>
-    <div class="sheet"><div class="chant ${S.set.vertical ? "vertical" : ""} ${mask ? "mask" : ""} ${S.set.nums ? "" : "hide-num"}" id="chant" lang="zh-Hant">${jusHtml(g)}</div></div>
+      <button class="chip" id="nm" aria-pressed="${S.set.nums}">句號</button>
+      <button class="chip" id="zyb" aria-pressed="${S.set.zy}">注音</button>
+      ${S.set.zy ? `<button class="chip" id="edb" aria-pressed="${editZy}">改音</button>` : ""}</div>
+    <p class="zynote sans">CBETA 底本，尚未與法鼓山課誦本核對。${S.set.zy ? "注音暫用，多音字可能不對。" : ""}<button data-go="settings">說明</button></p>
+    <div class="sheet"><div class="chant ${S.set.vertical ? "vertical" : ""} ${mask ? "mask" : ""} ${S.set.nums ? "" : "hide-num"} ${S.set.zy ? "zy" : ""} ${editZy ? "editing" : ""}" id="chant" lang="zh-Hant">${jusHtml(g)}</div></div>
     <div class="bar sans"><button class="btn" id="prev" ${g.id === 1 ? "disabled" : ""}>‹ 上一段</button>
       <button class="btn main" id="fin">${isDone ? "已誦完 ✓" : "誦完此段"}</button>
-      <button class="btn" id="next" ${g.id === SEGS.length ? "disabled" : ""}>下一段 ›</button></div>`;
+      <button class="btn" id="next" ${g.id === NSEG ? "disabled" : ""}>下一段 ›</button></div>${sel ? editSheet() : ""}`;
+}
+function editSheet() {
+  const c = [...JU[sel.n - 1]][sel.i], cur = zyOf(sel.n, sel.i, c), key = `${sel.n}:${sel.i}`;
+  const cands = [...new Set([...(ZY[c] || []), ...(OV[key] ? [OV[key]] : [])])];
+  return `<div class="esheet sans"><div class="wrap"><div><span class="big${RARE.test(c) ? " rare" : ""}">${esc(c)}</span>第 ${sel.n} 句，第 ${sel.i + 1} 字　目前：${cur ? esc(cur) : "（無）"}${S.fix[key] !== undefined ? "（已修正）" : ""}</div>
+    <div class="cands">${cands.map(z => `<button data-z="${esc(z)}">${esc(z)}</button>`).join("")}</div>
+    <input id="zin" value="${esc(cur)}" placeholder="自己輸入注音，例如 ㄋㄚˊ" aria-label="注音">
+    <div class="grid2"><button class="btn main" id="zs" style="letter-spacing:.2em">存</button><button class="btn" id="zr" ${S.fix[key] === undefined ? "disabled" : ""}>還原</button><button class="btn" id="zc">取消</button></div></div></div>`;
+}
+function bindSheet() {
+  const $ = id => document.getElementById(id), key = `${sel.n}:${sel.i}`;
+  document.querySelectorAll(".esheet [data-z]").forEach(b => b.onclick = () => { $("zin").value = b.dataset.z; });
+  $("zs").onclick = () => { const v = $("zin").value.trim(), c = [...JU[sel.n - 1]][sel.i]; if (v === defZy(sel.n, sel.i, c)) delete S.fix[key]; else S.fix[key] = v; save(); sel = null; render(); toast("已存"); };
+  $("zr").onclick = () => { delete S.fix[key]; save(); sel = null; render(); };
+  $("zc").onclick = () => { sel = null; render(); };
 }
 function bindRead() {
   const $ = id => document.getElementById(id);
-  $("seg").onchange = e => { curSeg = +e.target.value; S.pos = SEGS[curSeg - 1].from; save(); render(); };
+  $("seg").onchange = e => { curSeg = +e.target.value; render(); };
   $("vt").onclick = () => { S.set.vertical = !S.set.vertical; save(); render(); };
   $("mk").onclick = () => { mask = !mask; render(); };
   $("nm").onclick = () => { S.set.nums = !S.set.nums; save(); render(); };
+  $("zyb").onclick = () => { S.set.zy = !S.set.zy; editZy = false; sel = null; save(); render(); };
+  $("edb") && ($("edb").onclick = () => { editZy = !editZy; sel = null; render(); });
   $("prev").onclick = () => { curSeg--; render(); window.scrollTo(0, 0); };
   $("next").onclick = () => { curSeg++; render(); window.scrollTo(0, 0); };
   $("fin").onclick = finishSeg;
+  if (sel) bindSheet();
   $("chant").addEventListener("click", e => {
+    const ch = e.target.closest(".ch");
+    if (editZy && ch) { sel = {n: +ch.dataset.n, i: +ch.dataset.i}; render(); return; }
     const j = e.target.closest(".ju"); if (!j) return;
     if (mask) j.classList.toggle("show");
     document.querySelectorAll(".ju.cur").forEach(x => x.classList.remove("cur")); j.classList.add("cur");
@@ -230,47 +295,49 @@ function bindRead() {
 }
 function finishSeg() {
   const d = day(), id = SEGS[curSeg - 1].id;
-  if (d.done.includes(id)) { d.done = d.done.filter(x => x !== id); save(); render(); return; }
-  d.done.push(id); d.done.sort((a, b) => a - b); save();
-  if (d.done.length === SEGS.length && d.rounds === 0) { d.rounds = 1; save(); toast("今日定課圓滿"); view = "home"; location.hash = "home"; render(); return; }
-  if (curSeg < SEGS.length) curSeg++;
+  if (d.done.includes(id)) {                       // 取消：若原本已圓滿，這一遍作廢
+    const wasFull = d.done.length === NSEG;
+    d.done = d.done.filter(x => x !== id); if (wasFull && d.rounds > 0) d.rounds--;
+    save(); render(); return;
+  }
+  d.done.push(id); d.done.sort((a, b) => a - b);
+  if (d.done.length === NSEG) { d.rounds++; save(); location.hash = "home"; view = "home"; render(); toast("今日定課圓滿"); return; }
+  save(); if (curSeg < NSEG) curSeg++;
   render(); window.scrollTo(0, 0);
 }
 
-/* ---------- 畫面：記（間隔複習） ---------- */
+/* ---------- 記（間隔複習） ---------- */
 const GAP = [0, 1, 2, 4, 8, 16];
 function dueList() { const t = today(); return Object.entries(S.srs).filter(([, v]) => v.d <= t).sort((a, b) => a[1].d.localeCompare(b[1].d) || a[0] - b[0]).map(([n]) => +n); }
 function memoView() {
   if (memo && memo.queue) return memoCard();
-  const due = dueList().length;
+  const due = dueList().length, learned = Object.keys(S.srs).length;
   const opts = `<option value="due">今日複習（${due} 句到期）</option>` + SEGS.map(s => `<option value="${s.id}">${s.label}</option>`).join("");
-  const learned = Object.keys(S.srs).length;
-  return `<div class="top sans"><button class="link" data-go="home">‹ 首頁</button><div class="t">記</div><span style="width:72px"></span></div>
-    <div class="card sans"><p style="margin:.2rem 0 .8rem">看前一句，默想下一句，再翻開核對。記得的間隔拉長，忘了的明天再來。</p>
-      <label class="muted" style="font-size:.85rem">範圍</label>
-      <select id="scope" style="width:100%;min-height:48px;font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:6px">${opts}</select>
-      <p class="muted" style="font-size:.85rem;margin:.8rem 0 0">已開始背 ${learned} 句，每次新句最多 10 句。</p></div>
+  return `${bar("記")}
+    <div class="card sans"><p style="margin:.2rem 0 .8rem">看前一句，默想下一句，再翻開核對。記得的，間隔拉長；忘了的，明天再來。</p>
+      <label class="muted" style="font-size:.85rem" for="scope">範圍</label>
+      <select id="scope" class="f" style="width:100%">${opts}</select>
+      <p class="muted" style="font-size:.85rem;margin:.8rem 0 0">已開始背 ${learned} 句。每次最多新增 10 句。</p></div>
     <button class="btn main sans" id="begin" style="width:100%">開始</button>`;
 }
 function startMemo(scope) {
   let q = [];
   if (scope === "due") q = dueList();
-  else { const g = SEGS[+scope - 1]; const fresh = []; for (let n = g.from; n <= g.to; n++) if (!S.srs[n]) fresh.push(n); q = [...dueList().filter(n => n >= g.from && n <= g.to), ...fresh.slice(0, 10)]; }
+  else { const g = SEGS[+scope - 1], fresh = []; for (let n = g.from; n <= g.to; n++) if (!S.srs[n]) fresh.push(n); q = [...dueList().filter(n => n >= g.from && n <= g.to), ...fresh.slice(0, 10)]; }
   if (!q.length) { toast(scope === "due" ? "今天沒有到期的句子" : "這一段都已開始背了"); return; }
-  memo = {queue: q, i: 0, total: q.length, shown: false, ok: 0};
-  render();
+  memo = {queue: q, i: 0, total: q.length, shown: false, ok: 0}; render();
 }
 function memoCard() {
   const m = memo;
-  if (m.i >= m.queue.length) return `<div class="top sans"><button class="link" data-go="home">‹ 首頁</button><div class="t">記</div><span style="width:72px"></span></div>
+  if (m.i >= m.queue.length) return `${bar("記")}
     <div class="card q sans"><div>完成 ${m.total} 句</div><div class="cue">記得 ${m.ok} 句，其餘明天再來</div></div>
     <button class="btn main sans" id="again" style="width:100%">再選一次</button>`;
-  const n = m.queue[m.i], len = JU[n - 1].length;
+  const n = m.queue[m.i];
   return `<div class="top sans"><button class="link" id="quit">‹ 結束</button><div class="t">${m.i + 1}／${m.queue.length}</div><span style="width:72px"></span></div>
     <div class="card q">
-      <div class="cue">${n > 1 ? "上一句　" + glyphs(JU[n - 2]) : "咒首"}</div>
+      <div class="cue">${n > 1 ? "上一句　" + glyphs(JU[n - 2], n - 1, false) : "咒首"}</div>
       <div class="sans muted" style="font-size:.8rem">第 ${n} 句</div>
-      ${m.shown ? `<div style="color:var(--cin)">${glyphs(JU[n - 1])}</div>` : `<div class="blank">${"▢".repeat(Math.min(len, 14))}</div>`}
+      ${m.shown ? `<div class="chant zy" style="color:var(--cin);--fs:26px;--lh:1.9;font-size:26px">${glyphs(JU[n - 1], n, S.set.zy)}</div>` : `<div class="blank">？</div>`}
     </div>
     <div class="grid2 sans">${m.shown ? `<button class="btn" id="no">忘了</button><button class="btn main" id="yes" style="letter-spacing:.1em">記得</button>` : `<button class="btn main" id="show" style="letter-spacing:.2em">翻開</button>`}</div>`;
 }
@@ -289,59 +356,76 @@ function bindMemo() {
   $("no") && ($("no").onclick = () => grade(false));
 }
 
-/* ---------- 畫面：紀錄 ---------- */
+/* ---------- 紀錄 ---------- */
 function recordView() {
+  const ks = Object.keys(S.days).filter(k => status(k));
+  if (!ks.length) return `${bar("紀錄")}<div class="card sans" style="text-align:center;padding:28px 16px"><p style="margin:0">還沒有紀錄。</p><p class="muted" style="margin:.4rem 0 0">誦完第一段，這裡會落下第一枚印。</p></div>`;
   let cells = ""; for (let i = 6; i >= 0; i--) {
     const k = addDays(today(), -i), s = status(k), dt = new Date(k.replace(/-/g, "/"));
-    cells += `<div>${s ? seal(s === "full" ? "圓" : s === "heart" ? "心" : "·", "sm") : "&nbsp;"}<span>${dt.getMonth() + 1}/${dt.getDate()}</span></div>`;
+    cells += `<div>${s ? seal(s === "full" ? "圓" : s === "heart" ? "心" : "誦", "sm") : "&nbsp;"}<span>${dt.getMonth() + 1}/${dt.getDate()}</span></div>`;
   }
-  const ks = Object.keys(S.days), full = ks.reduce((a, k) => a + (S.days[k].rounds || 0), 0), heart = ks.filter(k => status(k) === "heart").length;
-  return `<div class="top sans"><button class="link" data-go="home">‹ 首頁</button><div class="t">紀錄</div><span style="width:72px"></span></div>
+  const full = Object.values(S.days).reduce((a, v) => a + (v.rounds || 0), 0), heart = ks.filter(k => status(k) === "heart").length;
+  return `${bar("紀錄")}
     <div class="card stats sans"><div><b>${streak()}</b><span>連續天數</span></div><div><b>${full}</b><span>全咒圓滿</span></div><div><b>${heart}</b><span>只持咒心</span></div></div>
     <h2 class="sans">近七天</h2><div class="stamps sans">${cells}</div>
-    <p class="muted sans" style="font-size:.85rem;margin-top:14px">「圓」＝全咒誦完；「心」＝只持咒心。這裡只記錄你自己的修持，不比較、不統計他人。</p>`;
+    <p class="muted sans" style="font-size:.85rem;margin-top:14px">「圓」＝全咒誦完；「心」＝只持咒心；「誦」＝誦了一部分。只記錄你自己的修持，不比較。進度只存在這個瀏覽器，請到<button class="link" data-go="settings" style="min-height:36px;padding:0 .2em;color:var(--cin);letter-spacing:0">設定</button>備份。</p>`;
 }
 
-/* ---------- 畫面：設定 ---------- */
+/* ---------- 設定 ---------- */
 function mergeIn(o) {
   for (const [k, v] of Object.entries(o.days || {})) { const a = S.days[k] || (S.days[k] = {done: [], rounds: 0}); a.done = [...new Set([...a.done, ...(v.done || [])])].sort((x, y) => x - y); a.rounds = Math.max(a.rounds, v.rounds || 0); }
   for (const [n, v] of Object.entries(o.srs || {})) { const a = S.srs[n]; if (!a || v.b > a.b) S.srs[n] = v; }
+  for (const [k, v] of Object.entries(o.fix || {})) if (!(k in S.fix)) S.fix[k] = v;
   save();
 }
 function settingsView() {
-  const s = DATA.source, json = JSON.stringify({days: S.days, srs: S.srs});
-  return `<div class="top sans"><button class="link" data-go="home">‹ 首頁</button><div class="t">設定</div><span style="width:72px"></span></div>
-  <div class="sans">
+  const s = DATA.source, json = JSON.stringify({days: S.days, srs: S.srs, fix: S.fix});
+  const fixes = Object.keys(S.fix).sort((a, b) => { const [n1, i1] = a.split(":").map(Number), [n2, i2] = b.split(":").map(Number); return n1 - n2 || i1 - i2; })
+    .map(k => { const [n, i] = k.split(":").map(Number), c = [...JU[n - 1]][i]; return `第 ${n} 句第 ${i + 1} 字「${c}」：${defZy(n, i, c) || "（無）"} → ${S.fix[k]}`; }).join("\n");
+  return `${bar("設定")}<div class="sans">
+  <h2 class="warn" style="margin-top:6px">尚未核對</h2>
+  <p style="margin:.2rem 0;font-size:.95rem">經文取自 CBETA，<b>尚未與法鼓山課誦本逐字核對</b>。法鼓山楞嚴咒早課影片可供對照：<a href="${YT}">開啟影片</a>。注音是暫用的字典音，也尚未核對。</p>
   <h2>閱讀</h2>
-  <label class="row">字級<input type="range" id="fs" min="18" max="44" value="${S.set.size}"><span>${S.set.size}</span></label>
-  <label class="row">行距<input type="range" id="lh" min="1.5" max="2.8" step="0.1" value="${S.set.lead}"><span>${S.set.lead}</span></label>
-  <h2>注音</h2>
-  <p class="warn" style="margin:.2rem 0">尚未提供。</p>
-  <p class="muted" style="font-size:.9rem;margin:0">法鼓山課誦本的注音需要以書本為準，目前沒有可查證的來源，所以不放，也不用電腦自動標。取得來源後會逐字加入。</p>
+  <label class="row">字級<input type="range" id="fs" min="18" max="44" value="${S.set.size}" aria-label="字級"><span id="fsv">${S.set.size}</span></label>
+  <label class="row">行距<input type="range" id="lh" min="1.5" max="2.8" step="0.1" value="${S.set.lead}" aria-label="行距"><span id="lhv">${S.set.lead}</span></label>
+  <label class="row">色調<select id="tn" class="f"><option value="auto">自動（白天紙色／夜晚靛藍）</option><option value="day">一律白天</option><option value="night">一律夜晚</option></select></label>
+  <h2>注音（暫用）</h2>
+  <p class="muted" style="font-size:.9rem;margin:0 0 6px">這是 Unicode 字典的國語讀音，轉成注音；「南無」「𤙖」兩處改用佛教念誦常見讀法。咒語有自己的讀法，咒文用字約一半是多音字，電腦只能取字典第一音，所以一定有不對的地方。請在「念」裡點「改音」逐字修正。</p>
+  <label class="row">顯示注音<button class="chip" id="zy2" aria-pressed="${S.set.zy}">${S.set.zy ? "開" : "關"}</button></label>
+  <p class="muted" style="margin:.4rem 0 2px;font-size:.88rem">我的修正（${Object.keys(S.fix).length} 處）</p>
+  <textarea id="fixl" readonly aria-label="我的修正清單">${esc(fixes || "（還沒有修正）")}</textarea>
+  <div class="grid2" style="margin-top:8px"><button class="btn" id="cpf">複製修正清單</button></div>
   <h2>備份與還原</h2>
-  <p class="muted" style="font-size:.88rem;margin:0 0 6px">進度只存在這個瀏覽器。換手機前請複製下方文字保存；還原時貼回並按「合併」，會取聯集，不會蓋掉現有紀錄。</p>
-  <textarea id="bk" aria-label="備份內容">${esc(json)}</textarea>
-  <div class="grid2" style="margin-top:8px"><button class="btn" id="cp">複製備份</button><button class="btn" id="im">合併貼上的內容</button></div>
-  <h2>出處與核對</h2>
+  <p class="muted" style="font-size:.88rem;margin:0 0 6px">進度只存在這個瀏覽器。換手機或清除資料前請先備份；iPhone 的 Safari 久不使用可能清掉資料。</p>
+  <div class="grid2"><button class="btn" id="cp">複製備份</button><button class="btn" id="im">合併貼上的備份</button></div>
+  <details class="adv"><summary>備份文字（進階）</summary>
+    <p class="muted" style="font-size:.85rem;margin:0 0 6px">還原時，把備份文字貼進下面的框，再按上面的「合併貼上的備份」。合併取聯集，不會蓋掉現有紀錄。</p>
+    <textarea id="bk" aria-label="備份內容">${esc(json)}</textarea></details>
+  <h2>出處</h2>
   <table class="src">
    <tr><td>經文</td><td>${esc(s.title)}</td></tr>
    <tr><td>版本</td><td>${esc(s.edition)}</td></tr>
    <tr><td>取得日</td><td>${s.retrieved}　校驗碼 ${s.sha256.slice(0, 12)}…</td></tr>
    <tr><td>句與字</td><td>${DATA.counts.ju} 句、${DATA.counts.chars} 字（依 CBETA 句號分句，未改字）</td></tr>
    <tr><td>分段</td><td>每 20 句一段；咒心為第 ${HEART_FROM}–${JU.length} 句。這是方便誦念的分法，不是課誦本的分會。</td></tr>
-   <tr><td class="warn">待核對</td><td class="warn">尚未與法鼓山課誦本逐字核對。法鼓山楞嚴咒早課影片可供對照：<a href="${YT}">開啟影片</a></td></tr>
+   <tr><td>注音來源</td><td>${esc(s.zhuyin.name)} v${s.zhuyin.version}，取得 ${s.zhuyin.retrieved}。<span class="warn">${esc(s.zhuyin.status)}</span></td></tr>
    <tr><td>授權</td><td>${esc(s.license)}</td></tr>
-   <tr><td>缺字</td><td>㘑 㘕 𠼐 𤙖 𧹞 為生僻字，若在你的手機上顯示成方框，請回報機型。</td></tr>
+   <tr><td>缺字</td><td>㘑 㘕 𠼐 𤙖 𧹞 為生僻字，若在你的手機上顯示成方框，請回報機型。𠼐 查不到字典音，需手動輸入。</td></tr>
   </table>
   <p class="muted" style="font-size:.82rem;margin-top:14px">本工具由 AI 協助製作，不主張經文著作權。請自行判斷，經文以 CBETA 與法鼓山課誦本為準。</p>
   </div>`;
 }
 function bindSettings() {
   const $ = id => document.getElementById(id);
-  $("fs").oninput = e => { S.set.size = +e.target.value; e.target.nextElementSibling.textContent = S.set.size; applyType(); save(); };
-  $("lh").oninput = e => { S.set.lead = +e.target.value; e.target.nextElementSibling.textContent = S.set.lead; applyType(); save(); };
-  $("cp").onclick = async () => { const t = $("bk"); t.select(); try { await navigator.clipboard.writeText(t.value); toast("已複製"); } catch (e) { toast("請長按文字，手動複製"); } };
-  $("im").onclick = () => { try { const o = JSON.parse($("bk").value); if (!o.days && !o.srs) throw 0; mergeIn(o); toast("已合併"); render(); } catch (e) { toast("內容格式不正確"); } };
+  $("tn").value = S.set.tone;
+  $("tn").onchange = e => { S.set.tone = e.target.value; save(); render(); };
+  $("fs").oninput = e => { S.set.size = +e.target.value; $("fsv").textContent = S.set.size; applyType(); save(); };
+  $("lh").oninput = e => { S.set.lead = +e.target.value; $("lhv").textContent = S.set.lead; applyType(); save(); };
+  $("zy2").onclick = () => { S.set.zy = !S.set.zy; save(); render(); };
+  const copy = async el => { el.select(); try { await navigator.clipboard.writeText(el.value); toast("已複製"); } catch (e) { toast("請長按文字，手動複製"); } };
+  $("cpf").onclick = () => copy($("fixl"));
+  $("cp").onclick = () => { $("bk").value = JSON.stringify({days: S.days, srs: S.srs, fix: S.fix}); copy($("bk")); };
+  $("im").onclick = () => { try { const o = JSON.parse($("bk").value); if (!o.days && !o.srs && !o.fix) throw 0; mergeIn(o); toast("已合併"); render(); } catch (e) { toast("請先把備份文字貼進「備份文字」框，再按合併"); } };
 }
 
 /* ---------- 主流程 ---------- */
@@ -352,7 +436,9 @@ function render() {
   app.innerHTML = v();
   app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
   if (view === "home") document.getElementById("start").onclick = () => {
-    const d = S.days[today()]; const next = SEGS.find(g => !(d && d.done.includes(g.id)));
+    const d = S.days[today()] || {done: [], rounds: 0};
+    if (d.rounds > 0 && d.done.length === NSEG) { d.done = []; save(); }      // 再誦一遍
+    const next = SEGS.find(g => !(S.days[today()] && S.days[today()].done.includes(g.id)));
     curSeg = next ? next.id : 1; go("read");
   };
   if (view === "read") bindRead();
