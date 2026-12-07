@@ -70,18 +70,20 @@ a{color:var(--cin)}
 /* 經文：一句一行 */
 .sheet{flex:1;min-height:0;padding:6px 2px 14px}
 .chant{font-size:var(--fs,26px);line-height:var(--lh,2.1);letter-spacing:.05em}
-.chant.zy{line-height:calc(var(--lh,2.1) * 1.3)}
+
 .ju{display:block;margin:0 0 .4em;padding-inline-start:1.5em;text-indent:-1.5em;cursor:pointer;border-radius:2px;word-break:break-all}
-.ju sup{display:inline-block;width:3em;text-indent:0;text-align:right;padding-inline-end:.5em;font:.5em/1 system-ui,sans-serif;color:var(--muted);letter-spacing:0}
+.ju sup{display:inline-block;width:3em;text-indent:0;text-align:right;padding-inline-end:.5em;font:.6em/1 system-ui,sans-serif;color:var(--muted);letter-spacing:0}
 .ju.cur{background:rgba(155,58,44,.1)}
 .hide-num .ju sup{display:none}
 .hide-num .ju{padding-inline-start:0;text-indent:0}
 .chant.mask .ju:not(.show) .tx{filter:blur(9px);opacity:.6}
 .note{display:block;padding-inline-start:1.5em;margin:0 0 .5em;font:.55em/1.5 system-ui,sans-serif;color:var(--cin);letter-spacing:0}
 .rare{font-family:var(--rare)}
-.chant ruby{ruby-position:over;ruby-align:center}
-.chant rt{font:.52em/1.1 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:var(--blue);letter-spacing:0;font-weight:500}
-.chant .fx rt{color:var(--cin)}
+.chant .ch{display:inline-flex;align-items:center;vertical-align:middle;margin-inline-end:.12em;text-indent:0}
+.chant .zy{display:inline-flex;align-items:center;margin-inline-start:.04em;font:.6em/1 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:var(--blue);letter-spacing:0;font-weight:500}
+.chant .zs{writing-mode:vertical-rl;text-orientation:upright;line-height:1.05}
+.chant .zt{align-self:center;margin-inline-start:.05em;font-size:1em}
+.chant .fx .zy{color:var(--cin)}
 .chant.editing .ch{cursor:pointer;border-radius:3px;outline:1px dotted var(--rule)}
 .chant.vertical{width:100%;writing-mode:vertical-rl;height:min(58svh,30rem);overflow-x:auto;overflow-y:hidden;
   padding:.2rem .6rem;border-block:1px solid var(--rule)}
@@ -179,12 +181,16 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;",
 const RARE = /[㐀-䶿\u{20000}-\u{2FFFF}]/u;
 const defZy = (n, i, c) => OV[`${n}:${i}`] ?? (ZY[c] ? ZY[c][0] : "");
 const zyOf = (n, i, c) => S.fix[`${n}:${i}`] ?? defZy(n, i, c);
+function zyHtml(z) {   // 注音在字右側：聲母韻母直排，聲調符號在右
+  const m = z.match(/^(˙?)([^ˊˇˋ˙]*)([ˊˇˋ˙]?)$/), pre = m ? m[1] : "", sy = m ? m[2] : z, tn = m ? m[3] : "";
+  return `<span class="zy"><span class="zs">${esc(pre + sy)}</span>${tn && tn !== "˙" ? `<span class="zt">${tn}</span>` : ""}</span>`;
+}
 function glyphs(t, n, withZy) {
   return [...t].map((c, i) => {
     const base = RARE.test(c) ? `<span class="rare">${c}</span>` : esc(c);
     if (!withZy) return base;
     const z = zyOf(n, i, c), fx = S.fix[`${n}:${i}`] !== undefined;
-    return `<span class="ch ${fx ? "fx" : ""}" data-n="${n}" data-i="${i}"><ruby>${base}${z ? `<rt>${esc(z)}</rt>` : ""}</ruby></span>`;
+    return `<span class="ch ${fx ? "fx" : ""}" data-n="${n}" data-i="${i}"><span class="h">${base}</span>${z ? zyHtml(z) : ""}</span>`;
   }).join("");
 }
 function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2200); }
