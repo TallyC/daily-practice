@@ -59,6 +59,10 @@ input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8
 .muted{color:var(--sub);font-size:.85rem}
 .empty{text-align:center;color:var(--sub);padding:24px 0}
 .off{opacity:.55}
+.modal{position:fixed;inset:0;background:rgba(58,49,40,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+.modal .box{background:var(--card);border-radius:12px;padding:18px;width:100%;max-width:360px}
+.modal[hidden]{display:none}
+.modal p{margin:0 0 10px;white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -73,6 +77,11 @@ input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8
   <div id="view"></div>
 </main>
 
+<div class="modal" id="modal" hidden><div class="box"><p id="m-text"></p>
+  <input id="m-input" type="number" min="0" inputmode="numeric" hidden>
+  <div class="actions"><button class="btn primary" id="m-ok">確定</button>
+  <button class="btn" id="m-cancel">取消</button></div></div></div>
+
 <script>
 "use strict";
 const KEY = "daily-practice-v1";
@@ -86,6 +95,21 @@ const DEFAULT_ITEMS = [
   {id:"jg",    group:"金剛經",   name:"金剛經",     unit:"遍", target:1,   enabled:true},
   {id:"pm",    group:"晚課",     name:"晚課",       unit:"次", target:1,   enabled:true},
 ];
+
+/* ---------- 頁面內對話框（取代 alert / confirm / prompt） ---------- */
+function dlg(text,{input=false,value="",cancel=true}={}){
+  return new Promise(res=>{
+    const $=id=>document.getElementById(id);
+    $("m-text").textContent=text;
+    const inp=$("m-input"); inp.hidden=!input; inp.value=value;
+    $("m-cancel").hidden=!cancel;
+    $("modal").hidden=false; if(input) inp.focus();
+    const done=v=>{ $("modal").hidden=true; $("m-ok").onclick=$("m-cancel").onclick=inp.onkeydown=null; res(v); };
+    $("m-ok").onclick=()=>done(input?inp.value:true);
+    $("m-cancel").onclick=()=>done(input?null:false);
+    inp.onkeydown=e=>{ if(e.key==="Enter") $("m-ok").click(); };
+  });
+}
 
 /* ---------- 資料 ---------- */
 function load(){
@@ -186,9 +210,9 @@ function bindToday(){
   document.querySelectorAll(".count").forEach((el,idx)=>{
     el.style.cursor="pointer";
     el.title="點一下可直接輸入數字";
-    el.addEventListener("click",()=>{
+    el.addEventListener("click",async()=>{
       const it = enabledItems()[idx]; if(!it) return;
-      const v = prompt(`${it.name}：輸入今日數量（${it.unit}）`, getCount(curDate,it.id));
+      const v = await dlg(`${it.name}：輸入今日數量（${it.unit}）`,{input:true,value:getCount(curDate,it.id)});
       if(v===null) return;
       const n = Number(v);
       if(Number.isFinite(n) && n>=0){ setCount(curDate,it.id,n); render(); }
@@ -282,9 +306,9 @@ function bindManage(){
   });
   $("add").onclick=()=>{editingId="new";render();$("form")?.scrollIntoView({behavior:"smooth"});};
   $("f-cancel")&&($("f-cancel").onclick=()=>{editingId=null;render();});
-  $("f-save")&&($("f-save").onclick=()=>{
+  $("f-save")&&($("f-save").onclick=async()=>{
     const name=$("f-name").value.trim();
-    if(!name){alert("請輸入名稱");return;}
+    if(!name){await dlg("請輸入名稱",{cancel:false});return;}
     const data={name, group:$("f-group").value.trim()||"其他", unit:$("f-unit").value.trim()||"遍",
       target:Math.max(1,Math.round(Number($("f-target").value)||1)), enabled:$("f-enabled").value==="1"};
     if(editingId==="new") state.items.push({id:"u"+Date.now().toString(36), ...data});
@@ -292,8 +316,8 @@ function bindManage(){
     // 同分類的項目排在一起，今日頁的分類標題才不會重複
     save(); editingId=null; render();
   });
-  $("f-del")&&($("f-del").onclick=()=>{
-    if(!confirm("刪除後，這個項目的歷史紀錄也會一併消失。確定刪除？（若只是暫時不做，建議改為停用）")) return;
+  $("f-del")&&($("f-del").onclick=async()=>{
+    if(!await dlg("刪除後，這個項目的歷史紀錄也會一併消失。確定刪除？（若只是暫時不做，建議改為停用）")) return;
     state.items = state.items.filter(i=>i.id!==editingId);
     for(const day of Object.values(state.logs)) delete day[editingId];
     for(const k of Object.keys(state.logs)) if(!Object.keys(state.logs[k]).length) delete state.logs[k];
@@ -310,9 +334,9 @@ function bindManage(){
     try{
       const d=JSON.parse(await f.text());
       if(!Array.isArray(d.items)||typeof d.logs!=="object"||!d.logs) throw 0;
-      if(!confirm("匯入會覆蓋目前所有資料，確定？")) return;
+      if(!await dlg("匯入會覆蓋目前所有資料，確定？")) return;
       state={items:d.items,logs:d.logs}; save(); render();
-    }catch(_){ alert("檔案格式不正確"); }
+    }catch(_){ await dlg("檔案格式不正確",{cancel:false}); }
   };
 }
 
