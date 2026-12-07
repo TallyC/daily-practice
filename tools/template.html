@@ -151,7 +151,7 @@ h2{font-size:1.05rem;font-weight:500;letter-spacing:.2em;margin:18px 0 6px}
 <script>
 "use strict";
 const DATA = JSON.parse(document.getElementById("data").textContent);
-const PRE = DATA.pre || [], JU = DATA.ju, NOTES = DATA.notes, ZY = DATA.zy || {}, ZX = DATA.zx || {};
+const PRE = DATA.pre || [], JU = DATA.ju, NOTES = DATA.notes, ZY = DATA.zy || {}, ZX = DATA.zx || {}, ZC = DATA.zc || {};
 const KEY = "lengyan-v1";
 const YT = "https://www.youtube.com/watch?v=gHoF77sqBXw";
 
@@ -195,8 +195,9 @@ function streak() {
 /* ---------- 工具 ---------- */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const RARE = /[㐀-䶿\u{20000}-\u{2FFFF}]/u;
-const defZy = (n, i, c) => OV[`${n}:${i}`] ?? (ZX[`${n}:${i}`] ? ZX[`${n}:${i}`][0] : (ZY[c] ? ZY[c][0] : ""));
-const guess = (n, i) => !(`${n}:${i}` in S.fix) && !OV[`${n}:${i}`] && (!ZX[`${n}:${i}`] || ZX[`${n}:${i}`][1] === "g");
+const zcOk = k => ZC[k] && ZC[k][1] === 1;                        // 宣化版與慈悲寺版音節一致
+const defZy = (n, i, c) => { const k = `${n}:${i}`; return OV[k] ?? (/^p/.test(k) ? ZX[k]?.[0] : null) ?? (zcOk(k) ? ZC[k][0] : null) ?? ZX[k]?.[0] ?? (ZY[c] ? ZY[c][0] : ""); };
+const guess = (n, i) => { const k = `${n}:${i}`; return !(k in S.fix) && !OV[k] && !(/^p/.test(k) && ZX[k]?.[1] === "m") && !zcOk(k); };
 const zyOf = (n, i, c) => S.fix[`${n}:${i}`] ?? defZy(n, i, c);
 function zyHtml(z) {   // 注音在字右側：符號逐個上下排，聲調在右側
   const m = z.match(/^(˙?)([^ˊˇˋ˙]*)([ˊˇˋ]?)$/), pre = m ? m[1] : "", sy = m ? m[2] : z, tn = m ? m[3] : "";
@@ -277,7 +278,7 @@ function readView() {
       ${S.set.vertical ? "" : `<button class="chip" id="nm" aria-pressed="${S.set.nums}">句號</button>`}
       <button class="chip" id="zyb" aria-pressed="${S.set.zy}">注音</button>
       ${S.set.zy ? `<button class="chip" id="edb" aria-pressed="${editZy}">改音</button>` : ""}</div>
-    <p class="zynote sans">CBETA 底本，尚未與法鼓山課誦本核對。${S.set.zy ? "注音暫用：音節取自宣化上人版，非法鼓山念法；淡色字＝不確定。" : ""}<button data-go="settings">說明</button></p>
+    <p class="zynote sans">CBETA 底本，尚未與法鼓山課誦本核對。${S.set.zy ? "注音暫用：取自宣化上人版與慈悲寺版（非法鼓山念法）；淡色字＝兩版不一致或只有一版，最不確定。" : ""}<button data-go="settings">說明</button></p>
     <div class="sheet"><div class="chant ${S.set.vertical ? "vertical" : ""} ${mask ? "mask" : ""} ${S.set.nums ? "" : "hide-num"} ${S.set.zy ? "zy" : ""} ${editZy ? "editing" : ""}" id="chant" lang="zh-Hant">${jusHtml(g)}</div></div>
     <div class="bar sans"><button class="btn" id="prev" ${g.id === 0 ? "disabled" : ""}>‹ 上一段</button>
       <button class="btn main" id="fin">${isDone ? "已誦完 ✓" : g.pre ? "誦完前段" : "誦完此段"}</button>
@@ -285,7 +286,7 @@ function readView() {
 }
 function editSheet() {
   const c = [...textOf(sel.n)][sel.i], cur = zyOf(sel.n, sel.i, c), key = `${sel.n}:${sel.i}`;
-  const cands = [...new Set([...(ZY[c] || []), ...(OV[key] ? [OV[key]] : [])])];
+  const cands = [...new Set([...(ZC[key] ? [ZC[key][0]] : []), ...(ZX[key] ? [ZX[key][0]] : []), ...(ZY[c] || []), ...(OV[key] ? [OV[key]] : [])])];
   return `<div class="esheet sans"><div class="wrap"><div><span class="big${RARE.test(c) ? " rare" : ""}">${esc(c)}</span>${typeof sel.n === "string" ? "前段第 " + sel.n.slice(1) + " 行" : "第 " + sel.n + " 句"}，第 ${sel.i + 1} 字　目前：${cur ? esc(cur) : "（無）"}${S.fix[key] !== undefined ? "（已修正）" : ""}</div>
     <div class="cands">${cands.map(z => `<button data-z="${esc(z)}">${esc(z)}</button>`).join("")}</div>
     <input id="zin" value="${esc(cur)}" placeholder="自己輸入注音，例如 ㄋㄚˊ" aria-label="注音">
@@ -435,7 +436,7 @@ function settingsView() {
    <tr><td>取得日</td><td>${s.retrieved}　校驗碼 ${s.sha256.slice(0, 12)}…</td></tr>
    <tr><td>句與字</td><td>${DATA.counts.ju} 句、${DATA.counts.chars} 字（依 CBETA 句號分句，未改字）</td></tr>
    <tr><td>分段</td><td>每 20 句一段；咒心為第 ${HEART_FROM}–${JU.length} 句。這是方便誦念的分法，不是課誦本的分會。</td></tr>
-   <tr><td>注音來源</td><td>音節：<a href="${s.xuanhua.url}">${esc(s.xuanhua.name)}</a>，取得 ${s.xuanhua.retrieved}。<span class="warn">${esc(s.xuanhua.status)}</span><br>聲調與無法對上者：${esc(s.zhuyin.name)} v${s.zhuyin.version}（字典音）。淡色字＝宣化版與字典音不合或找不到對應，最不確定。</td></tr>
+   <tr><td>注音來源</td><td>音節：<a href="${s.xuanhua.url}">${esc(s.xuanhua.name)}</a>，取得 ${s.xuanhua.retrieved}。<span class="warn">${esc(s.xuanhua.status)}</span><br>聲調：<a href="${s.cibei.url}">${esc(s.cibei.name)}</a>（與宣化版音節相符的字採其聲調，約 98%）；其餘用${esc(s.zhuyin.name)} v${s.zhuyin.version}（字典音）。淡色字＝兩版不一致或只有一版，最不確定；兩版並非完全獨立，一致不等於正確。</td></tr>
    <tr><td>前段</td><td>${esc(s.pre.text)}。<span class="warn">${esc(s.pre.status)}</span></td></tr>
    <tr><td>授權</td><td>${esc(s.license)}</td></tr>
    <tr><td>缺字</td><td>㘑 㘕 𠼐 𤙖 𧹞 為生僻字，若在你的手機上顯示成方框，請回報機型。𠼐 查不到字典音，需手動輸入。</td></tr>
