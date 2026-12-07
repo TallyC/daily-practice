@@ -89,6 +89,7 @@ a{color:var(--cin)}
 .chant .zs b{display:block;font-weight:500;line-height:1.05}
 .chant .zt,.chant .zq{font-style:normal;line-height:1;font-size:14px;margin-inline-start:1px}
 .chant .zq{margin:0 1px 0 0}
+.chant .gs .zy{opacity:.62}
 .chant .fx .zy{color:var(--cin)}
 .chant.editing .ch{cursor:pointer;border-radius:3px;outline:1px dotted var(--rule)}
 .chant.vertical{width:100%;writing-mode:vertical-rl;height:min(58svh,30rem);overflow-x:auto;overflow-y:hidden;
@@ -150,7 +151,7 @@ h2{font-size:1.05rem;font-weight:500;letter-spacing:.2em;margin:18px 0 6px}
 <script>
 "use strict";
 const DATA = JSON.parse(document.getElementById("data").textContent);
-const JU = DATA.ju, NOTES = DATA.notes, ZY = DATA.zy || {};
+const JU = DATA.ju, NOTES = DATA.notes, ZY = DATA.zy || {}, ZX = DATA.zx || {};
 const KEY = "lengyan-v1";
 const YT = "https://www.youtube.com/watch?v=gHoF77sqBXw";
 
@@ -190,7 +191,8 @@ function streak() {
 /* ---------- 工具 ---------- */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const RARE = /[㐀-䶿\u{20000}-\u{2FFFF}]/u;
-const defZy = (n, i, c) => OV[`${n}:${i}`] ?? (ZY[c] ? ZY[c][0] : "");
+const defZy = (n, i, c) => OV[`${n}:${i}`] ?? (ZX[`${n}:${i}`] ? ZX[`${n}:${i}`][0] : (ZY[c] ? ZY[c][0] : ""));
+const guess = (n, i) => !(`${n}:${i}` in S.fix) && !OV[`${n}:${i}`] && (!ZX[`${n}:${i}`] || ZX[`${n}:${i}`][1] === "g");
 const zyOf = (n, i, c) => S.fix[`${n}:${i}`] ?? defZy(n, i, c);
 function zyHtml(z) {   // 注音在字右側：符號逐個上下排，聲調在右側
   const m = z.match(/^(˙?)([^ˊˇˋ˙]*)([ˊˇˋ]?)$/), pre = m ? m[1] : "", sy = m ? m[2] : z, tn = m ? m[3] : "";
@@ -202,7 +204,7 @@ function glyphs(t, n, withZy) {
     const base = RARE.test(c) ? `<span class="rare">${c}</span>` : esc(c);
     if (!withZy) return base;
     const z = zyOf(n, i, c), fx = S.fix[`${n}:${i}`] !== undefined;
-    return `<span class="ch ${fx ? "fx" : ""}" data-n="${n}" data-i="${i}"><span class="h">${base}</span>${z ? zyHtml(z) : ""}</span>`;
+    return `<span class="ch ${fx ? "fx" : guess(n, i) ? "gs" : ""}" data-n="${n}" data-i="${i}"><span class="h">${base}</span>${z ? zyHtml(z) : ""}</span>`;
   }).join("");
 }
 function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2200); }
@@ -270,7 +272,7 @@ function readView() {
       ${S.set.vertical ? "" : `<button class="chip" id="nm" aria-pressed="${S.set.nums}">句號</button>`}
       <button class="chip" id="zyb" aria-pressed="${S.set.zy}">注音</button>
       ${S.set.zy ? `<button class="chip" id="edb" aria-pressed="${editZy}">改音</button>` : ""}</div>
-    <p class="zynote sans">CBETA 底本，尚未與法鼓山課誦本核對。${S.set.zy ? "注音暫用，多音字可能不對。" : ""}<button data-go="settings">說明</button></p>
+    <p class="zynote sans">CBETA 底本，尚未與法鼓山課誦本核對。${S.set.zy ? "注音暫用：音節取自宣化上人版，非法鼓山念法；淡色字＝不確定。" : ""}<button data-go="settings">說明</button></p>
     <div class="sheet"><div class="chant ${S.set.vertical ? "vertical" : ""} ${mask ? "mask" : ""} ${S.set.nums ? "" : "hide-num"} ${S.set.zy ? "zy" : ""} ${editZy ? "editing" : ""}" id="chant" lang="zh-Hant">${jusHtml(g)}</div></div>
     <div class="bar sans"><button class="btn" id="prev" ${g.id === 1 ? "disabled" : ""}>‹ 上一段</button>
       <button class="btn main" id="fin">${isDone ? "已誦完 ✓" : "誦完此段"}</button>
@@ -402,7 +404,7 @@ function settingsView() {
     .map(k => { const [n, i] = k.split(":").map(Number), c = [...JU[n - 1]][i]; return `第 ${n} 句第 ${i + 1} 字「${c}」：${defZy(n, i, c) || "（無）"} → ${S.fix[k]}`; }).join("\n");
   return `${bar("設定")}<div class="sans">
   <h2 class="warn" style="margin-top:6px">尚未核對</h2>
-  <p style="margin:.2rem 0;font-size:.95rem">經文取自 CBETA，<b>尚未與法鼓山課誦本逐字核對</b>。法鼓山楞嚴咒早課影片可供對照：<a href="${YT}">開啟影片</a>。注音是暫用的字典音，也尚未核對。</p>
+  <p style="margin:.2rem 0;font-size:.95rem">經文取自 CBETA，<b>尚未與法鼓山課誦本逐字核對</b>。法鼓山楞嚴咒早課影片可供對照：<a href="${YT}">開啟影片</a>。注音音節取自宣化上人版（非法鼓山念法），聲調借字典，也尚未核對。</p>
   <h2>閱讀</h2>
   <label class="row">字級<input type="range" id="fs" min="18" max="44" value="${S.set.size}" aria-label="字級"><span id="fsv">${S.set.size}</span></label>
   <label class="row">行距<input type="range" id="lh" min="1.5" max="2.8" step="0.1" value="${S.set.lead}" aria-label="行距"><span id="lhv">${S.set.lead}</span></label>
@@ -426,7 +428,7 @@ function settingsView() {
    <tr><td>取得日</td><td>${s.retrieved}　校驗碼 ${s.sha256.slice(0, 12)}…</td></tr>
    <tr><td>句與字</td><td>${DATA.counts.ju} 句、${DATA.counts.chars} 字（依 CBETA 句號分句，未改字）</td></tr>
    <tr><td>分段</td><td>每 20 句一段；咒心為第 ${HEART_FROM}–${JU.length} 句。這是方便誦念的分法，不是課誦本的分會。</td></tr>
-   <tr><td>注音來源</td><td>${esc(s.zhuyin.name)} v${s.zhuyin.version}，取得 ${s.zhuyin.retrieved}。<span class="warn">${esc(s.zhuyin.status)}</span></td></tr>
+   <tr><td>注音來源</td><td>音節：<a href="${s.xuanhua.url}">${esc(s.xuanhua.name)}</a>，取得 ${s.xuanhua.retrieved}。<span class="warn">${esc(s.xuanhua.status)}</span><br>聲調與無法對上者：${esc(s.zhuyin.name)} v${s.zhuyin.version}（字典音）。淡色字＝宣化版與字典音不合或找不到對應，最不確定。</td></tr>
    <tr><td>授權</td><td>${esc(s.license)}</td></tr>
    <tr><td>缺字</td><td>㘑 㘕 𠼐 𤙖 𧹞 為生僻字，若在你的手機上顯示成方框，請回報機型。𠼐 查不到字典音，需手動輸入。</td></tr>
   </table>

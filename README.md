@@ -23,3 +23,6 @@ python3 tools/build.py                                            # 嵌入 tools
 ```
 
 舊版（通用習慣追蹤）在提交 `7a2fca1`。
+
+## 注音（宣化上人版，暫用）
+音節取自法界佛教總會（宣化上人）楞嚴咒拼音 PDF（無聲調），經 `tools/align_xuanhua.py` 與 CBETA 2620 字逐字對齊（吻合 2256、不合 295 標淡色、66 字找不到對應用字典音）。聲調借字典。**不是法鼓山念法**，待與課誦本核對。原始音節：`data/src/xuanhua_pinyin.json`。
