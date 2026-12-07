@@ -151,7 +151,7 @@ h2{font-size:1.05rem;font-weight:500;letter-spacing:.2em;margin:18px 0 6px}
 <script>
 "use strict";
 const DATA = JSON.parse(document.getElementById("data").textContent);
-const JU = DATA.ju, NOTES = DATA.notes, ZY = DATA.zy || {}, ZX = DATA.zx || {};
+const PRE = DATA.pre || [], JU = DATA.ju, NOTES = DATA.notes, ZY = DATA.zy || {}, ZX = DATA.zx || {};
 const KEY = "lengyan-v1";
 const YT = "https://www.youtube.com/watch?v=gHoF77sqBXw";
 
@@ -162,6 +162,10 @@ for (let s = 1; s < HEART_FROM; s += 20) SEGS.push({from: s, to: Math.min(s + 19
 SEGS.push({from: HEART_FROM, to: JU.length, heart: true});
 SEGS.forEach((g, i) => { g.id = i + 1; g.label = g.heart ? `咒心（${g.from}–${g.to} 句）` : `第 ${g.from}–${g.to} 句`; });
 const HEART_ID = SEGS.length, NSEG = SEGS.length;
+const PRE_SEG = {id: 0, pre: true, label: "前段（儀文・楞嚴偈・序）"};
+const textOf = n => typeof n === "string" ? PRE[+n.slice(1) - 1] : JU[n - 1];
+const nk = s => /^p/.test(s) ? s : +s;
+const segOf = i => i === 0 ? PRE_SEG : SEGS[i - 1];
 
 /* ---------- 預設讀法（OV）：依 DATA.zyo 樣式逐句掃描；使用者修正（S.fix）優先 ---------- */
 const OV = {};
@@ -254,6 +258,7 @@ function homeView() {
 /* ---------- 念 ---------- */
 function jusHtml(g) {
   let h = "";
+  if (g.pre) return PRE.map((t, k) => `<span class="ju" data-n="p${k + 1}"><sup></sup><span class="tx">${glyphs(t, "p" + (k + 1), S.set.zy)}</span></span>`).join("");
   for (let n = g.from; n <= g.to; n++) {
     h += `<span class="ju" data-n="${n}"><sup>${n}</sup><span class="tx">${glyphs(JU[n - 1], n, S.set.zy)}</span></span>`;
     noteAfter(n).forEach(x => h += `<span class="note">〔原注：${esc(x.text)}〕</span>`);
@@ -261,8 +266,8 @@ function jusHtml(g) {
   return h;
 }
 function readView() {
-  const g = SEGS[curSeg - 1], d = day(), isDone = d.done.includes(g.id);
-  const opts = SEGS.map(s => `<option value="${s.id}" ${s.id === g.id ? "selected" : ""}>${s.label}${d.done.includes(s.id) ? " ✓" : ""}</option>`).join("");
+  const g = segOf(curSeg), d = day(), isDone = g.pre ? !!d.pre : d.done.includes(g.id);
+  const opts = [PRE_SEG, ...SEGS].map(s => `<option value="${s.id}" ${s.id === g.id ? "selected" : ""}>${s.label}${(s.pre ? d.pre : d.done.includes(s.id)) ? " ✓" : ""}</option>`).join("");
   const rail = SEGS.map(s => `<i class="${d.done.includes(s.id) ? "done" : ""} ${s.id === g.id ? "cur" : ""}"></i>`).join("");
   return `<div class="top sans"><button class="link" data-go="home">‹ 首頁</button><div class="t"></div>
     <select id="seg" aria-label="選擇段落">${opts}</select></div>
@@ -274,14 +279,14 @@ function readView() {
       ${S.set.zy ? `<button class="chip" id="edb" aria-pressed="${editZy}">改音</button>` : ""}</div>
     <p class="zynote sans">CBETA 底本，尚未與法鼓山課誦本核對。${S.set.zy ? "注音暫用：音節取自宣化上人版，非法鼓山念法；淡色字＝不確定。" : ""}<button data-go="settings">說明</button></p>
     <div class="sheet"><div class="chant ${S.set.vertical ? "vertical" : ""} ${mask ? "mask" : ""} ${S.set.nums ? "" : "hide-num"} ${S.set.zy ? "zy" : ""} ${editZy ? "editing" : ""}" id="chant" lang="zh-Hant">${jusHtml(g)}</div></div>
-    <div class="bar sans"><button class="btn" id="prev" ${g.id === 1 ? "disabled" : ""}>‹ 上一段</button>
-      <button class="btn main" id="fin">${isDone ? "已誦完 ✓" : "誦完此段"}</button>
+    <div class="bar sans"><button class="btn" id="prev" ${g.id === 0 ? "disabled" : ""}>‹ 上一段</button>
+      <button class="btn main" id="fin">${isDone ? "已誦完 ✓" : g.pre ? "誦完前段" : "誦完此段"}</button>
       <button class="btn" id="next" ${g.id === NSEG ? "disabled" : ""}>下一段 ›</button></div>${sel ? editSheet() : ""}`;
 }
 function editSheet() {
-  const c = [...JU[sel.n - 1]][sel.i], cur = zyOf(sel.n, sel.i, c), key = `${sel.n}:${sel.i}`;
+  const c = [...textOf(sel.n)][sel.i], cur = zyOf(sel.n, sel.i, c), key = `${sel.n}:${sel.i}`;
   const cands = [...new Set([...(ZY[c] || []), ...(OV[key] ? [OV[key]] : [])])];
-  return `<div class="esheet sans"><div class="wrap"><div><span class="big${RARE.test(c) ? " rare" : ""}">${esc(c)}</span>第 ${sel.n} 句，第 ${sel.i + 1} 字　目前：${cur ? esc(cur) : "（無）"}${S.fix[key] !== undefined ? "（已修正）" : ""}</div>
+  return `<div class="esheet sans"><div class="wrap"><div><span class="big${RARE.test(c) ? " rare" : ""}">${esc(c)}</span>${typeof sel.n === "string" ? "前段第 " + sel.n.slice(1) + " 行" : "第 " + sel.n + " 句"}，第 ${sel.i + 1} 字　目前：${cur ? esc(cur) : "（無）"}${S.fix[key] !== undefined ? "（已修正）" : ""}</div>
     <div class="cands">${cands.map(z => `<button data-z="${esc(z)}">${esc(z)}</button>`).join("")}</div>
     <input id="zin" value="${esc(cur)}" placeholder="自己輸入注音，例如 ㄋㄚˊ" aria-label="注音">
     <div class="grid2"><button class="btn main" id="zs" style="letter-spacing:.2em">存</button><button class="btn" id="zr" ${S.fix[key] === undefined ? "disabled" : ""}>還原</button><button class="btn" id="zc">取消</button></div></div></div>`;
@@ -289,7 +294,7 @@ function editSheet() {
 function bindSheet() {
   const $ = id => document.getElementById(id), key = `${sel.n}:${sel.i}`;
   document.querySelectorAll(".esheet [data-z]").forEach(b => b.onclick = () => { $("zin").value = b.dataset.z; });
-  $("zs").onclick = () => { const v = $("zin").value.trim(), c = [...JU[sel.n - 1]][sel.i]; if (v === defZy(sel.n, sel.i, c)) delete S.fix[key]; else S.fix[key] = v; save(); sel = null; render(); toast("已存"); };
+  $("zs").onclick = () => { const v = $("zin").value.trim(), c = [...textOf(sel.n)][sel.i]; if (v === defZy(sel.n, sel.i, c)) delete S.fix[key]; else S.fix[key] = v; save(); sel = null; render(); toast("已存"); };
   $("zr").onclick = () => { delete S.fix[key]; save(); sel = null; render(); };
   $("zc").onclick = () => { sel = null; render(); };
 }
@@ -307,14 +312,16 @@ function bindRead() {
   if (sel) bindSheet();
   $("chant").addEventListener("click", e => {
     const ch = e.target.closest(".ch");
-    if (editZy && ch) { sel = {n: +ch.dataset.n, i: +ch.dataset.i}; render(); return; }
+    if (editZy && ch) { sel = {n: nk(ch.dataset.n), i: +ch.dataset.i}; render(); return; }
     const j = e.target.closest(".ju"); if (!j) return;
     if (mask) j.classList.toggle("show");
     document.querySelectorAll(".ju.cur").forEach(x => x.classList.remove("cur")); j.classList.add("cur");
   });
 }
 function finishSeg() {
-  const d = day(), id = SEGS[curSeg - 1].id;
+  const d = day();
+  if (curSeg === 0) { d.pre = !d.pre; save(); if (d.pre) curSeg = 1; render(); window.scrollTo(0, 0); return; }
+  const id = SEGS[curSeg - 1].id;
   if (d.done.includes(id)) {                       // 取消：若原本已圓滿，這一遍作廢
     const wasFull = d.done.length === NSEG;
     d.done = d.done.filter(x => x !== id); if (wasFull && d.rounds > 0) d.rounds--;
@@ -393,15 +400,15 @@ function recordView() {
 
 /* ---------- 設定 ---------- */
 function mergeIn(o) {
-  for (const [k, v] of Object.entries(o.days || {})) { const a = S.days[k] || (S.days[k] = {done: [], rounds: 0}); a.done = [...new Set([...a.done, ...(v.done || [])])].sort((x, y) => x - y); a.rounds = Math.max(a.rounds, v.rounds || 0); }
+  for (const [k, v] of Object.entries(o.days || {})) { const a = S.days[k] || (S.days[k] = {done: [], rounds: 0}); a.done = [...new Set([...a.done, ...(v.done || [])])].sort((x, y) => x - y); a.rounds = Math.max(a.rounds, v.rounds || 0); a.pre = a.pre || v.pre; }
   for (const [n, v] of Object.entries(o.srs || {})) { const a = S.srs[n]; if (!a || v.b > a.b) S.srs[n] = v; }
   for (const [k, v] of Object.entries(o.fix || {})) if (!(k in S.fix)) S.fix[k] = v;
   save();
 }
 function settingsView() {
   const s = DATA.source, json = JSON.stringify({days: S.days, srs: S.srs, fix: S.fix});
-  const fixes = Object.keys(S.fix).sort((a, b) => { const [n1, i1] = a.split(":").map(Number), [n2, i2] = b.split(":").map(Number); return n1 - n2 || i1 - i2; })
-    .map(k => { const [n, i] = k.split(":").map(Number), c = [...JU[n - 1]][i]; return `第 ${n} 句第 ${i + 1} 字「${c}」：${defZy(n, i, c) || "（無）"} → ${S.fix[k]}`; }).join("\n");
+  const fixes = Object.keys(S.fix).sort((a, b) => { const p = k => { const [n, i] = k.split(":"); return [/^p/.test(n) ? -1000 + +n.slice(1) : +n, +i]; }, x = p(a), y = p(b); return x[0] - y[0] || x[1] - y[1]; })
+    .map(k => { const [ns, is] = k.split(":"), n = nk(ns), i = +is, c = [...textOf(n)][i]; return `${typeof n === "string" ? "前段第 " + n.slice(1) + " 行" : "第 " + n + " 句"}第 ${i + 1} 字「${c}」：${defZy(n, i, c) || "（無）"} → ${S.fix[k]}`; }).join("\n");
   return `${bar("設定")}<div class="sans">
   <h2 class="warn" style="margin-top:6px">尚未核對</h2>
   <p style="margin:.2rem 0;font-size:.95rem">經文取自 CBETA，<b>尚未與法鼓山課誦本逐字核對</b>。法鼓山楞嚴咒早課影片可供對照：<a href="${YT}">開啟影片</a>。注音音節取自宣化上人版（非法鼓山念法），聲調借字典，也尚未核對。</p>
@@ -429,6 +436,7 @@ function settingsView() {
    <tr><td>句與字</td><td>${DATA.counts.ju} 句、${DATA.counts.chars} 字（依 CBETA 句號分句，未改字）</td></tr>
    <tr><td>分段</td><td>每 20 句一段；咒心為第 ${HEART_FROM}–${JU.length} 句。這是方便誦念的分法，不是課誦本的分會。</td></tr>
    <tr><td>注音來源</td><td>音節：<a href="${s.xuanhua.url}">${esc(s.xuanhua.name)}</a>，取得 ${s.xuanhua.retrieved}。<span class="warn">${esc(s.xuanhua.status)}</span><br>聲調與無法對上者：${esc(s.zhuyin.name)} v${s.zhuyin.version}（字典音）。淡色字＝宣化版與字典音不合或找不到對應，最不確定。</td></tr>
+   <tr><td>前段</td><td>${esc(s.pre.text)}。<span class="warn">${esc(s.pre.status)}</span></td></tr>
    <tr><td>授權</td><td>${esc(s.license)}</td></tr>
    <tr><td>缺字</td><td>㘑 㘕 𠼐 𤙖 𧹞 為生僻字，若在你的手機上顯示成方框，請回報機型。𠼐 查不到字典音，需手動輸入。</td></tr>
   </table>
@@ -457,9 +465,9 @@ function render() {
   app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
   if (view === "home") document.getElementById("start").onclick = () => {
     const d = S.days[today()] || {done: [], rounds: 0};
-    if (d.rounds > 0 && d.done.length === NSEG) { d.done = []; save(); }      // 再誦一遍
+    if (d.rounds > 0 && d.done.length === NSEG) { d.done = []; d.pre = false; S.days[today()] = d; save(); }      // 再誦一遍
     const next = SEGS.find(g => !(S.days[today()] && S.days[today()].done.includes(g.id)));
-    curSeg = next ? next.id : 1; go("read");
+    curSeg = !(S.days[today()] && S.days[today()].pre) && PRE.length ? 0 : (next ? next.id : 1); go("read");
   };
   if (view === "read") bindRead();
   if (view === "memo") bindMemo();

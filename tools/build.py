@@ -6,7 +6,9 @@ d = json.load(open(root / "data" / "lengyan.json", encoding="utf-8"))
 z = json.load(open(root / "data" / "zhuyin.json", encoding="utf-8"))
 x = json.load(open(root / "data" / "xuanhua.json", encoding="utf-8"))
 d["zy"], d["zyo"], d["source"]["zhuyin"] = z["zy"], z["zyo"], z["source"]
-d["zx"], d["source"]["xuanhua"] = x["zx"], x["source"]
+pre = json.load(open(root / "data" / "pre.json", encoding="utf-8"))
+d["zx"], d["source"]["xuanhua"] = {**x["zx"], **pre["zx"]}, x["source"]
+d["pre"], d["source"]["pre"] = pre["lines"], pre["source"]
 data = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
 assert "</script" not in data
 html = (root / "tools" / "template.html").read_text(encoding="utf-8").replace("__DATA__", data)
