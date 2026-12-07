@@ -79,10 +79,15 @@ a{color:var(--cin)}
 .chant.mask .ju:not(.show) .tx{filter:blur(9px);opacity:.6}
 .note{display:block;padding-inline-start:1.5em;margin:0 0 .5em;font:.55em/1.5 system-ui,sans-serif;color:var(--cin);letter-spacing:0}
 .rare{font-family:var(--rare)}
-.chant .ch{display:inline-flex;align-items:center;vertical-align:middle;margin-inline-end:.12em;text-indent:0}
-.chant .zy{display:inline-flex;align-items:center;margin-inline-start:.04em;font:.6em/1 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:var(--blue);letter-spacing:0;font-weight:500}
-.chant .zs{writing-mode:vertical-rl;text-orientation:upright;line-height:1.05}
-.chant .zt{align-self:center;margin-inline-start:.05em;font-size:1em}
+.chant .ch{display:inline-flex;align-items:center;margin-inline-end:.16em;text-indent:0;vertical-align:middle}
+.chant .h{line-height:1.2}
+.chant.zy{line-height:calc(var(--lh,2.1) * 1.45)}
+.chant.zy .ju{margin-bottom:.7em}
+.chant .zy{display:inline-flex;align-items:center;margin-inline-start:.1em;font:500 15px/1 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:var(--blue);letter-spacing:0}
+.chant .zs{display:flex;flex-direction:column;align-items:center}
+.chant .zs b{display:block;font-weight:500;line-height:1.05}
+.chant .zt,.chant .zq{font-style:normal;line-height:1;font-size:14px;margin-inline-start:1px}
+.chant .zq{margin:0 1px 0 0}
 .chant .fx .zy{color:var(--cin)}
 .chant.editing .ch{cursor:pointer;border-radius:3px;outline:1px dotted var(--rule)}
 .chant.vertical{width:100%;writing-mode:vertical-rl;height:min(58svh,30rem);overflow-x:auto;overflow-y:hidden;
@@ -181,9 +186,10 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;",
 const RARE = /[㐀-䶿\u{20000}-\u{2FFFF}]/u;
 const defZy = (n, i, c) => OV[`${n}:${i}`] ?? (ZY[c] ? ZY[c][0] : "");
 const zyOf = (n, i, c) => S.fix[`${n}:${i}`] ?? defZy(n, i, c);
-function zyHtml(z) {   // 注音在字右側：聲母韻母直排，聲調符號在右
-  const m = z.match(/^(˙?)([^ˊˇˋ˙]*)([ˊˇˋ˙]?)$/), pre = m ? m[1] : "", sy = m ? m[2] : z, tn = m ? m[3] : "";
-  return `<span class="zy"><span class="zs">${esc(pre + sy)}</span>${tn && tn !== "˙" ? `<span class="zt">${tn}</span>` : ""}</span>`;
+function zyHtml(z) {   // 注音在字右側：符號逐個上下排，聲調在右側
+  const m = z.match(/^(˙?)([^ˊˇˋ˙]*)([ˊˇˋ]?)$/), pre = m ? m[1] : "", sy = m ? m[2] : z, tn = m ? m[3] : "";
+  const syms = [...sy].map(s => `<b>${esc(s)}</b>`).join("");
+  return `<span class="zy">${pre ? `<i class="zq">˙</i>` : ""}<span class="zs">${syms}</span>${tn ? `<i class="zt">${tn}</i>` : ""}</span>`;
 }
 function glyphs(t, n, withZy) {
   return [...t].map((c, i) => {
