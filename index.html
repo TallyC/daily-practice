@@ -92,6 +92,10 @@ a{color:var(--cin)}
 .chant.editing .ch{cursor:pointer;border-radius:3px;outline:1px dotted var(--rule)}
 .chant.vertical{width:100%;writing-mode:vertical-rl;height:min(58svh,30rem);overflow-x:auto;overflow-y:hidden;
   padding:.2rem .6rem;border-block:1px solid var(--rule)}
+.chant.vertical .ch{flex-direction:column-reverse;margin:.28em 0}
+.chant.vertical .zy{writing-mode:horizontal-tb;margin:0 .08em 0 0}
+.chant.vertical.zy{line-height:1.9}
+.chant.vertical.zy .ju{margin-bottom:0}
 .chant.vertical .ju{margin:0 0 0 .8em;padding:0;text-indent:0}
 .chant.vertical .ju sup{display:none}
 .chant.vertical .note{display:inline-block;padding:0;margin:0 0 0 .6em;writing-mode:vertical-rl}
@@ -164,7 +168,7 @@ JU.forEach((t, idx) => (DATA.zyo || []).forEach(o => {
 }));
 
 /* ---------- 存檔 ---------- */
-const defaults = () => ({set: {vertical: false, size: 26, lead: 2.1, nums: true, zy: true, tone: "auto"}, days: {}, srs: {}, fix: {}});
+const defaults = () => ({set: {vertical: true, size: 26, lead: 2.1, nums: true, zy: true, tone: "auto"}, days: {}, srs: {}, fix: {}});
 let S = (() => { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.days) return {...defaults(), ...d, set: {...defaults().set, ...d.set}}; } catch (e) {} return defaults(); })();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
