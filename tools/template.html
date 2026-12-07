@@ -81,6 +81,7 @@ a{color:var(--cin)}
 .rare{font-family:var(--rare)}
 .chant .ch{display:inline-flex;align-items:center;margin-inline-end:.16em;text-indent:0;vertical-align:middle}
 .chant .h{line-height:1.2}
+.chant.vertical .h{inline-size:1.1em;line-height:1;word-break:normal;letter-spacing:0}
 .chant.zy{line-height:calc(var(--lh,2.1) * 1.45)}
 .chant.zy .ju{margin-bottom:.7em}
 .chant .zy{display:inline-flex;align-items:center;margin-inline-start:.1em;font:500 15px/1 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:var(--blue);letter-spacing:0}
@@ -92,11 +93,11 @@ a{color:var(--cin)}
 .chant.editing .ch{cursor:pointer;border-radius:3px;outline:1px dotted var(--rule)}
 .chant.vertical{width:100%;writing-mode:vertical-rl;height:min(58svh,30rem);overflow-x:auto;overflow-y:hidden;
   padding:.2rem .6rem;border-block:1px solid var(--rule)}
-.chant.vertical .ch{flex-direction:column-reverse;margin:.28em 0}
-.chant.vertical .zy{writing-mode:horizontal-tb;margin:0 .08em 0 0}
+.chant.vertical .ch{flex-direction:column-reverse;align-items:center;inline-size:2.2em;margin:0}
+.chant.vertical .zy{writing-mode:horizontal-tb;margin:0}
 .chant.vertical.zy{line-height:1.9}
 .chant.vertical.zy .ju{margin-bottom:0}
-.chant.vertical .ju{margin:0 0 0 .8em;padding:0;text-indent:0}
+.chant.vertical .ju{margin:0 0 0 1.3em;padding:0;text-indent:0}
 .chant.vertical .ju sup{display:none}
 .chant.vertical .note{display:inline-block;padding:0;margin:0 0 0 .6em;writing-mode:vertical-rl}
 .bar{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 0 4px;background:var(--paper);border-top:1px solid var(--rule)}
