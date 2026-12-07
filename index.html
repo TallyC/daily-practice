@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4efe6">
+<title>每日定課</title>
+<style>
+:root{
+  --bg:#f4efe6; --card:#fffdf8; --ink:#3a3128; --sub:#8a7d6b; --line:#e4dccd;
+  --accent:#9c6b3f; --accent-soft:#efe1cf; --done:#6f8f6a; --done-soft:#dfe9da;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;line-height:1.6}
+main{max-width:560px;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:1.4rem;letter-spacing:.3em;text-align:center;margin:8px 0 2px;font-weight:600}
+.sub{text-align:center;color:var(--sub);font-size:.85rem;margin-bottom:12px}
+nav.tabs{display:flex;gap:6px;margin:12px 0}
+nav.tabs button{flex:1;padding:8px;border:1px solid var(--line);background:transparent;
+  border-radius:8px;font:inherit;color:var(--sub);cursor:pointer}
+nav.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.datebar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.datebar button,.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;
+  padding:6px 12px;font:inherit;color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.danger{color:#a23b3b}
+.datebar .d{text-align:center;font-weight:600}
+.progress{height:8px;border-radius:4px;background:var(--accent-soft);overflow:hidden;margin-top:8px}
+.progress i{display:block;height:100%;background:var(--done);width:0;transition:width .3s}
+.group-title{font-size:.8rem;color:var(--sub);letter-spacing:.2em;margin:16px 4px 4px}
+.item{display:flex;align-items:center;gap:10px}
+.item .name{flex:1}
+.item .name small{display:block;color:var(--sub);font-size:.8rem}
+.item.done{background:var(--done-soft);border-color:#c3d6bd}
+.count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.round{width:44px;height:44px;border-radius:50%;border:1px solid var(--accent);background:var(--card);
+  color:var(--accent);font-size:1.2rem;cursor:pointer;font-family:inherit}
+.round.plus{background:var(--accent);color:#fff}
+.round.minus{width:34px;height:34px;font-size:1rem;border-color:var(--line);color:var(--sub)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats b{display:block;font-size:1.5rem;color:var(--accent)}
+.stats span{font-size:.8rem;color:var(--sub)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.cal div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  border-radius:6px;font-size:.8rem;background:transparent;color:var(--sub)}
+.cal .h{aspect-ratio:auto;font-size:.75rem}
+.cal .c{cursor:pointer}
+.cal .l1{background:#e9dcc6;color:var(--ink)}
+.cal .l2{background:#c9d8bf;color:var(--ink)}
+.cal .l3{background:var(--done);color:#fff}
+.cal .today{outline:2px solid var(--accent)}
+label{display:block;font-size:.85rem;color:var(--sub);margin:8px 0 2px}
+input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;
+  font:inherit;background:#fff;color:var(--ink)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.muted{color:var(--sub);font-size:.85rem}
+.empty{text-align:center;color:var(--sub);padding:24px 0}
+.off{opacity:.55}
+</style>
+</head>
+<body>
+<main>
+  <h1>每日定課</h1>
+  <div class="sub" id="sub"></div>
+  <nav class="tabs" id="tabs">
+    <button data-v="today">今日</button>
+    <button data-v="stats">紀錄</button>
+    <button data-v="manage">項目</button>
+  </nav>
+  <div id="view"></div>
+</main>
+
+<script>
+"use strict";
+const KEY = "daily-practice-v1";
+
+/* ---------- 預設項目（皆可在「項目」頁修改、停用、刪除） ---------- */
+const DEFAULT_ITEMS = [
+  {id:"am",    group:"早課",     name:"早課",       unit:"次", target:1,   enabled:true},
+  {id:"gy-name",group:"觀音定課", name:"觀世音菩薩聖號", unit:"聲", target:108, enabled:true},
+  {id:"gy-dbz", group:"觀音定課", name:"大悲咒",     unit:"遍", target:7,   enabled:true},
+  {id:"gy-xj",  group:"觀音定課", name:"心經",       unit:"遍", target:1,   enabled:true},
+  {id:"jg",    group:"金剛經",   name:"金剛經",     unit:"遍", target:1,   enabled:true},
+  {id:"pm",    group:"晚課",     name:"晚課",       unit:"次", target:1,   enabled:true},
+];
+
+/* ---------- 資料 ---------- */
+function load(){
+  try{
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if(d && Array.isArray(d.items) && d.logs) return d;
+  }catch(e){}
+  return {items: structuredClone(DEFAULT_ITEMS), logs:{}};
+}
+let state = load();
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+
+/* ---------- 日期工具（一律使用本地時間） ---------- */
+const pad = n => String(n).padStart(2,"0");
+const fmt = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
+const addDays = (s,n) => { const d=parse(s); d.setDate(d.getDate()+n); return fmt(d); };
+const WD = ["日","一","二","三","四","五","六"];
+const todayStr = () => fmt(new Date());
+
+let view = "today";
+let curDate = todayStr();
+let calMonth = curDate.slice(0,7);
+let editingId = null;
+
+/* ---------- 計算 ---------- */
+const enabledItems = () => state.items.filter(i=>i.enabled);
+const getCount = (date,id) => (state.logs[date]||{})[id] || 0;
+function setCount(date,id,n){
+  n = Math.max(0, Math.round(n));
+  state.logs[date] = state.logs[date] || {};
+  if(n===0) delete state.logs[date][id]; else state.logs[date][id]=n;
+  if(!Object.keys(state.logs[date]).length) delete state.logs[date];
+  save();
+}
+function dayRatio(date){
+  const items = enabledItems();
+  if(!items.length) return 0;
+  let sum = 0;
+  for(const i of items) sum += Math.min(1, getCount(date,i.id)/Math.max(1,i.target));
+  return sum/items.length;
+}
+const dayDone = date => enabledItems().length>0 && dayRatio(date)>=1;
+function streak(){
+  let d = todayStr();
+  if(!dayDone(d)) d = addDays(d,-1);   // 今天還沒完成不算中斷
+  let n = 0;
+  while(dayDone(d)){ n++; d = addDays(d,-1); }
+  return n;
+}
+function totals(){
+  const t = {};
+  for(const day of Object.values(state.logs))
+    for(const [id,c] of Object.entries(day)) t[id]=(t[id]||0)+c;
+  return t;
+}
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- 畫面：今日 ---------- */
+function renderToday(){
+  const d = parse(curDate), isToday = curDate===todayStr();
+  const items = enabledItems();
+  const ratio = dayRatio(curDate);
+  let h = `<div class="card"><div class="datebar">
+    <button id="prev">‹</button>
+    <div class="d">${d.getMonth()+1} 月 ${d.getDate()} 日（${WD[d.getDay()]}）${isToday?"・今天":""}</div>
+    <button id="next" ${isToday?"disabled":""}>›</button></div>
+    <div class="progress"><i style="width:${Math.round(ratio*100)}%"></i></div>
+    <div class="muted" style="margin-top:6px;text-align:center">今日完成 ${Math.round(ratio*100)}%</div>
+    ${isToday?"":`<div style="text-align:center;margin-top:6px"><button class="btn" id="goToday">回到今天</button></div>`}
+    </div>`;
+  if(!items.length) h += `<div class="empty">尚無啟用的項目，請到「項目」頁新增。</div>`;
+  let lastGroup = null;
+  for(const it of items){
+    if(it.group!==lastGroup){ h += `<div class="group-title">${esc(it.group||"其他")}</div>`; lastGroup=it.group; }
+    const c = getCount(curDate,it.id), done = c>=it.target;
+    h += `<div class="card item ${done?"done":""}">
+      <div class="name">${esc(it.name)}<small>目標 ${it.target} ${esc(it.unit)}${done?"・已圓滿":""}</small></div>
+      <button class="round minus" data-act="minus" data-id="${esc(it.id)}">−</button>
+      <div class="count"><b>${c}</b> <span class="muted">${esc(it.unit)}</span></div>
+      <button class="round plus" data-act="plus" data-id="${esc(it.id)}">＋</button>
+    </div>`;
+  }
+  return h;
+}
+function bindToday(){
+  const $ = id => document.getElementById(id);
+  $("prev")?.addEventListener("click",()=>{curDate=addDays(curDate,-1);render();});
+  $("next")?.addEventListener("click",()=>{ if(curDate<todayStr()){curDate=addDays(curDate,1);render();} });
+  $("goToday")?.addEventListener("click",()=>{curDate=todayStr();render();});
+  document.querySelectorAll("[data-act]").forEach(b=>b.addEventListener("click",()=>{
+    const it = state.items.find(i=>i.id===b.dataset.id); if(!it) return;
+    const c = getCount(curDate,it.id);
+    // 聲號類目標大，一次加 1；可長按改成直接輸入
+    setCount(curDate,it.id, c + (b.dataset.act==="plus"?1:-1));
+    render();
+  }));
+  document.querySelectorAll(".count").forEach((el,idx)=>{
+    el.style.cursor="pointer";
+    el.title="點一下可直接輸入數字";
+    el.addEventListener("click",()=>{
+      const it = enabledItems()[idx]; if(!it) return;
+      const v = prompt(`${it.name}：輸入今日數量（${it.unit}）`, getCount(curDate,it.id));
+      if(v===null) return;
+      const n = Number(v);
+      if(Number.isFinite(n) && n>=0){ setCount(curDate,it.id,n); render(); }
+    });
+  });
+}
+
+/* ---------- 畫面：紀錄 ---------- */
+function renderStats(){
+  const t = totals(), tod = todayStr();
+  const [y,m] = calMonth.split("-").map(Number);
+  const first = new Date(y,m-1,1), days = new Date(y,m,0).getDate();
+  const doneDays = Object.keys(state.logs).filter(dayDone).length;
+  let h = `<div class="card stats">
+    <div><b>${streak()}</b><span>連續圓滿天數</span></div>
+    <div><b>${doneDays}</b><span>累計圓滿天數</span></div>
+    <div><b>${Object.keys(state.logs).length}</b><span>有紀錄天數</span></div></div>`;
+  h += `<div class="card"><div class="datebar"><button id="mp">‹</button>
+    <div class="d">${y} 年 ${m} 月</div><button id="mn">›</button></div><div class="cal">`;
+  h += WD.map(w=>`<div class="h">${w}</div>`).join("");
+  for(let i=0;i<first.getDay();i++) h += `<div></div>`;
+  for(let d=1; d<=days; d++){
+    const ds = `${y}-${pad(m)}-${pad(d)}`, r = dayRatio(ds);
+    const has = !!state.logs[ds];
+    const cls = r>=1?"l3":r>=.5?"l2":has?"l1":"";
+    h += `<div class="c ${cls} ${ds===tod?"today":""}" data-d="${ds}">${d}</div>`;
+  }
+  h += `</div><div class="muted" style="margin-top:8px">深綠＝全部圓滿；淺綠＝完成一半以上；米色＝有紀錄。點日期可補登。</div></div>`;
+  h += `<div class="group-title">累計</div><div class="card">`;
+  if(!state.items.length) h += `<div class="empty">尚無項目</div>`;
+  for(const it of state.items)
+    h += `<div class="row" style="justify-content:space-between;padding:3px 0"><span>${esc(it.name)}</span>
+      <span style="text-align:right">${(t[it.id]||0).toLocaleString()} ${esc(it.unit)}</span></div>`;
+  h += `</div>`;
+  return h;
+}
+function bindStats(){
+  const shift = n=>{ const [y,m]=calMonth.split("-").map(Number); const d=new Date(y,m-1+n,1);
+    calMonth=`${d.getFullYear()}-${pad(d.getMonth()+1)}`; render(); };
+  document.getElementById("mp").onclick=()=>shift(-1);
+  document.getElementById("mn").onclick=()=>shift(1);
+  document.querySelectorAll(".cal .c").forEach(el=>el.onclick=()=>{
+    if(el.dataset.d>todayStr()) return;
+    curDate=el.dataset.d; view="today"; render();
+  });
+}
+
+/* ---------- 畫面：項目管理 ---------- */
+function renderManage(){
+  let h = `<div class="muted" style="margin:4px">可新增其他經典、修改每日目標，或暫時停用。停用不會刪除歷史紀錄。</div>`;
+  state.items.forEach((it,idx)=>{
+    h += `<div class="card ${it.enabled?"":"off"}"><div class="item">
+      <div class="name">${esc(it.name)}<small>${esc(it.group||"其他")}・每日 ${it.target} ${esc(it.unit)}${it.enabled?"":"・已停用"}</small></div>
+      <button class="btn" data-m="up" data-i="${idx}" ${idx===0?"disabled":""}>↑</button>
+      <button class="btn" data-m="down" data-i="${idx}" ${idx===state.items.length-1?"disabled":""}>↓</button>
+      <button class="btn" data-m="edit" data-i="${idx}">編輯</button></div></div>`;
+  });
+  h += `<div class="actions"><button class="btn primary" id="add">＋ 新增項目</button></div>`;
+  if(editingId!==null) h += renderForm();
+  h += `<div class="card" style="margin-top:20px"><b>備份</b>
+    <div class="muted">資料只存在這個瀏覽器。換手機或清除資料前，請先匯出備份。</div>
+    <div class="actions"><button class="btn" id="exp">匯出 JSON</button>
+    <button class="btn" id="imp">匯入 JSON</button>
+    <input type="file" id="file" accept="application/json" hidden></div></div>`;
+  return h;
+}
+function renderForm(){
+  const it = editingId==="new" ? {name:"",group:"",unit:"遍",target:1,enabled:true}
+                               : state.items.find(i=>i.id===editingId);
+  if(!it) return "";
+  const groups = [...new Set(state.items.map(i=>i.group).filter(Boolean))];
+  return `<div class="card" id="form"><b>${editingId==="new"?"新增項目":"編輯項目"}</b>
+    <label>名稱（例如：地藏經、阿彌陀經）</label><input id="f-name" value="${esc(it.name)}">
+    <label>分類（可輸入新分類）</label><input id="f-group" list="groups" value="${esc(it.group||"")}">
+    <datalist id="groups">${groups.map(g=>`<option value="${esc(g)}">`).join("")}</datalist>
+    <div class="row"><div><label>單位</label><input id="f-unit" value="${esc(it.unit)}"></div>
+    <div><label>每日目標</label><input id="f-target" type="number" min="1" value="${it.target}"></div></div>
+    <label>狀態</label><select id="f-enabled"><option value="1" ${it.enabled?"selected":""}>啟用</option>
+    <option value="0" ${it.enabled?"":"selected"}>停用</option></select>
+    <div class="actions"><button class="btn primary" id="f-save">儲存</button>
+    <button class="btn" id="f-cancel">取消</button>
+    ${editingId==="new"?"":`<button class="btn danger" id="f-del">刪除</button>`}</div></div>`;
+}
+function bindManage(){
+  const $ = id => document.getElementById(id);
+  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{
+    const i = Number(b.dataset.i), m=b.dataset.m;
+    if(m==="edit"){ editingId=state.items[i].id; }
+    else{ const j = m==="up"?i-1:i+1; [state.items[i],state.items[j]]=[state.items[j],state.items[i]]; save(); }
+    render();
+  });
+  $("add").onclick=()=>{editingId="new";render();$("form")?.scrollIntoView({behavior:"smooth"});};
+  $("f-cancel")&&($("f-cancel").onclick=()=>{editingId=null;render();});
+  $("f-save")&&($("f-save").onclick=()=>{
+    const name=$("f-name").value.trim();
+    if(!name){alert("請輸入名稱");return;}
+    const data={name, group:$("f-group").value.trim()||"其他", unit:$("f-unit").value.trim()||"遍",
+      target:Math.max(1,Math.round(Number($("f-target").value)||1)), enabled:$("f-enabled").value==="1"};
+    if(editingId==="new") state.items.push({id:"u"+Date.now().toString(36), ...data});
+    else Object.assign(state.items.find(i=>i.id===editingId), data);
+    // 同分類的項目排在一起，今日頁的分類標題才不會重複
+    save(); editingId=null; render();
+  });
+  $("f-del")&&($("f-del").onclick=()=>{
+    if(!confirm("刪除後，這個項目的歷史紀錄也會一併消失。確定刪除？（若只是暫時不做，建議改為停用）")) return;
+    state.items = state.items.filter(i=>i.id!==editingId);
+    for(const day of Object.values(state.logs)) delete day[editingId];
+    for(const k of Object.keys(state.logs)) if(!Object.keys(state.logs[k]).length) delete state.logs[k];
+    save(); editingId=null; render();
+  });
+  $("exp").onclick=()=>{
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));
+    a.download=`daily-practice-${todayStr()}.json`; a.click(); URL.revokeObjectURL(a.href);
+  };
+  $("imp").onclick=()=>$("file").click();
+  $("file").onchange=async e=>{
+    const f=e.target.files[0]; if(!f) return;
+    try{
+      const d=JSON.parse(await f.text());
+      if(!Array.isArray(d.items)||typeof d.logs!=="object"||!d.logs) throw 0;
+      if(!confirm("匯入會覆蓋目前所有資料，確定？")) return;
+      state={items:d.items,logs:d.logs}; save(); render();
+    }catch(_){ alert("檔案格式不正確"); }
+  };
+}
+
+/* ---------- 主流程 ---------- */
+// 今日頁依分類排序顯示：同分類聚在一起
+function groupedState(){
+  const order=[]; state.items.forEach(i=>{const g=i.group||"其他"; if(!order.includes(g)) order.push(g);});
+  state.items.sort((a,b)=>order.indexOf(a.group||"其他")-order.indexOf(b.group||"其他"));
+}
+function render(){
+  groupedState();
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
+  const d = new Date();
+  document.getElementById("sub").textContent = `${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`;
+  const el = document.getElementById("view");
+  if(view==="today"){ el.innerHTML=renderToday(); bindToday(); }
+  else if(view==="stats"){ el.innerHTML=renderStats(); bindStats(); }
+  else { el.innerHTML=renderManage(); bindManage(); }
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{view=b.dataset.v;editingId=null;render();});
+render();
+</script>
+</body>
+</html>
