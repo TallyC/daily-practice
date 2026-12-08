@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="定課櫃">
 <title>定課櫃・首頁</title>
-<meta name="claude:search" content="定課櫃：每日定課的首頁，仿 Google Books 的書櫃。乾淨的白底，平放的經書封面排成格子，封面是布面色塊加直書白籤和朱印，點一下進入該項定課（觀音定課、楞嚴咒定課）。右下「新增」可加書，右上「⋮」可移除。也可稱為書庫、課誦入口、launcher。">
+<meta name="claude:search" content="定課櫃：每日定課的首頁，仿 Google Books 的書櫃。乾淨的白底，立體的經書排成格子，書本微微斜立，有書脊和書頁側邊，封面是布面色塊加直書白籤和朱印，點一下進入該項定課（觀音定課、楞嚴咒定課）。右下「新增」可加書，右上「⋮」可移除。也可稱為書庫、課誦入口、launcher。">
 <style>
 :root{--bg:#fff;--ink:#202124;--sub:#5f6368;--line:#e8eaed;--chip:#f1f3f4;--acc:#9b3a2c;--accbg:#fbeae6}
 @media(prefers-color-scheme:dark){:root{--bg:#1f1f1f;--ink:#e8eaed;--sub:#9aa0a6;--line:#3c4043;--chip:#2d2e30;--acc:#f0a99b;--accbg:#3b2622}}
@@ -27,19 +27,24 @@ h2 small{font-weight:400;color:var(--sub);margin-left:.5em;font-size:.82rem}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 16px}
 @media(min-width:520px){.grid{grid-template-columns:repeat(3,1fr)}}
 .bk{position:relative;display:block;text-decoration:none;color:var(--ink);font:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
-.cover{position:relative;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:var(--c);
-  box-shadow:0 1px 3px rgba(60,64,67,.3),0 4px 10px rgba(60,64,67,.15);transition:transform .2s,box-shadow .2s}
-.bk:hover .cover{transform:translateY(-3px);box-shadow:0 2px 6px rgba(60,64,67,.35),0 10px 20px rgba(60,64,67,.2)}
-.bk:active .cover{transform:scale(.97)}
-.bk:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:8px}
-.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.12) 6%,transparent 12%),
-  repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 2px,transparent 2px 5px)}
+.stage{filter:drop-shadow(8px 10px 7px rgba(60,64,67,.28));perspective:700px;padding:6px 14px 4px 10px}
+.cover{position:relative;aspect-ratio:2/3;transform-style:preserve-3d;transform:rotateY(-26deg) rotateX(3deg);transform-origin:50% 60%;
+  transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.bk:hover .cover,.bk:focus-visible .cover{transform:rotateY(-40deg) rotateX(5deg) translateY(-5px)}
+.bk:active .cover{transform:rotateY(-8deg) rotateX(2deg) scale(1.03)}
+.cover>*{position:absolute;backface-visibility:hidden}
+.front{inset:0;background:var(--c);transform:translateZ(11px);border-radius:2px 5px 5px 2px;overflow:hidden;
+  background-image:linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.12) 6%,transparent 12%),repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 2px,transparent 2px 5px)}
+.backf{inset:0;background:var(--c2);transform:translateZ(-11px)}
+.spine{top:0;left:0;width:22px;height:100%;background:var(--c2);transform-origin:left center;transform:rotateY(-90deg);box-shadow:inset 0 0 8px rgba(0,0,0,.35)}
+.pages{top:2px;right:0;width:22px;height:calc(100% - 4px);transform-origin:right center;transform:rotateY(90deg);
+  background:repeating-linear-gradient(90deg,#f6f0e0 0 2px,#ddd3b8 2px 3px)}
 .lbl{position:absolute;right:16%;top:11%;width:34%;padding:10px 0;background:#f6f1e4;color:#2b2a26;display:flex;flex-direction:column;align-items:center;
   font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;line-height:1.2;box-shadow:0 1px 2px rgba(0,0,0,.25)}
 .lbl i{display:block;font-style:normal;font-size:clamp(16px,5.2vw,24px)}
 .seal{position:absolute;left:18%;bottom:8%;width:28px;height:28px;border:1.5px solid rgba(255,255,255,.6);color:rgba(255,255,255,.85);border-radius:3px;
   display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;font-family:"Kaiti TC","STKaiti",serif;transform:rotate(-5deg)}
-.meta{padding:10px 2px 0}
+.meta{padding:12px 2px 0;text-align:center}
 .ttl{font-size:.95rem;font-weight:500;line-height:1.35}
 .cap{font-size:.78rem;color:var(--sub);line-height:1.4}
 .del{position:absolute;right:-6px;top:-6px;z-index:3;width:32px;height:32px;border:0;border-radius:50%;background:var(--acc);color:var(--bg);font-size:.95rem;cursor:pointer;display:none;box-shadow:0 1px 4px rgba(0,0,0,.3)}
@@ -107,13 +112,13 @@ function stk(t){return Array.from(String(t)).map(function(c){return '<i>'+esc(c)
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
 function render(){
-  var C=[["#2b4558"],["#3d5a45"],["#6b3a34"],["#5b4a6b"],["#7a5c2e"]];
+  var C=[["#2b4558","#1c2f3c"],["#3d5a45","#27392c"],["#6b3a34","#472420"],["#5b4a6b","#3a2f45"],["#7a5c2e","#4f3a1a"]];
   $("#drawers").innerHTML=state.items.map(function(it,i){
     var c=it.id==='lengyan'?C[0]:it.id==='guanyin'?C[1]:C[(i+2)%C.length];
     var nm=Array.from(it.name).map(function(ch){return '<i>'+esc(ch)+'</i>'}).join('');
     return '<a class="bk" href="'+esc(it.url)+'" target="_blank" rel="noopener"'+(editing?' onclick="return false"':'')+'>'+
       '<button class="del" type="button" data-i="'+i+'" aria-label="移除'+esc(it.name)+'">✕</button>'+
-      '<div class="cover" style="--c:'+c[0]+'"><div class="lbl">'+nm+'</div><div class="seal">'+esc(Array.from(it.name)[0])+'</div></div>'+
+      '<div class="stage"><div class="cover" style="--c:'+c[0]+';--c2:'+c[1]+'"><div class="backf"></div><div class="spine"></div><div class="pages"></div><div class="front"><div class="lbl">'+nm+'</div><div class="seal">'+esc(Array.from(it.name)[0])+'</div></div></div></div>'+
       '<div class="meta"><div class="ttl">'+esc(it.name)+'</div>'+(it.sub?'<div class="cap">'+esc(it.sub)+'</div>':'')+'</div></a>';
   }).join('');
   $("#cabinet").classList.toggle("editing",editing);
