@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="定課櫃">
 <title>定課櫃・首頁</title>
-<meta name="claude:search" content="定課櫃：每日功課的首頁，畫成一座木質小櫃，每個抽屜貼一張直書白籤，點開即進入該項定課（觀音定課、楞嚴咒定課、每日定課）。可進入「整理抽屜」新增或移除抽屜。藍灰布面加米色木抽屜，像經本書皮與藥櫃。也可稱為功課目錄、佛門課誦入口、dashboard launcher。">
+<meta name="claude:search" content="定課櫃：每日定課的首頁目錄。紙色底、墨字，一列一項，每項前蓋一枚朱印字，點一下進入該項定課（觀音定課、楞嚴咒定課）。可在「整理」中新增或移除項目。也可稱為功課目錄、課誦入口、launcher。">
 <style>
 :root{--paper:#f3eee2;--card:#faf6ec;--ink:#2b2a26;--muted:#5f5a4e;--rule:#d9d2c0;--cin:#9b3a2c;--cloth:#2b4558}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -19,19 +19,21 @@ body{font:18px/1.7 "Songti TC","Noto Serif TC","PMingLiU",serif;min-height:100sv
 header{display:flex;align-items:baseline;justify-content:space-between;padding:6px 2px 10px;border-bottom:1px solid var(--rule);margin-bottom:14px}
 header h1{margin:0;font-weight:500;font-size:1.5rem;letter-spacing:.3em}
 .when{font-size:.8rem;color:var(--muted);letter-spacing:.08em}
-.drawers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.drawer{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);
-  background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px 8px 14px;min-height:150px;justify-content:center;font:inherit}
-.drawer:active{background:#efe8d6}
-.drawer:focus-visible{outline:2px solid var(--cin);outline-offset:2px}
-.mark{width:56px;height:56px;display:flex;align-items:center;justify-content:center;border:2px solid var(--cin);color:var(--cin);
-  border-radius:6px;font-size:1.9rem;font-weight:700;transform:rotate(-3deg);background:rgba(155,58,44,.06);
-  font-family:"Kaiti TC","STKaiti","Songti TC",serif}
-.nm{font-size:1.15rem;letter-spacing:.12em;margin-top:4px}
-.sb{font-size:.78rem;color:var(--muted);letter-spacing:.06em;text-align:center;line-height:1.4}
-.drawer.add{background:transparent;border:1.5px dashed var(--rule);color:var(--muted);cursor:pointer}
-.drawer.add .plus{font-size:2rem;line-height:1}
-.del{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;background:var(--cin);color:#fff;border-radius:50%;font-size:1rem;cursor:pointer;display:none}
+.drawers{display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+.drawer{position:relative;display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);
+  padding:16px 4px;min-height:72px;border-bottom:1px solid var(--rule);font:inherit;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.drawer:active{background:rgba(155,58,44,.07)}
+.drawer:focus-visible{outline:2px solid var(--cin);outline-offset:-2px}
+.mark{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--cin);color:var(--cin);
+  border-radius:4px;font-size:1.3rem;font-weight:700;transform:rotate(-3deg);font-family:"Kaiti TC","STKaiti","Songti TC",serif}
+.tx{flex:1;display:flex;flex-direction:column;line-height:1.35}
+.nm{font-size:1.2rem;letter-spacing:.14em}
+.sb{font-size:.8rem;color:var(--muted);letter-spacing:.06em}
+.go{color:var(--muted);font-size:1.3rem;padding-right:4px}
+.editing .go{display:none}
+.drawer.add{color:var(--muted);cursor:pointer;justify-content:center;border-bottom:1px dashed var(--rule)}
+.drawer.add .plus{font-size:1.6rem;line-height:1}
+.del{position:absolute;right:2px;top:18px;width:36px;height:36px;border:0;background:var(--cin);color:#fff;border-radius:50%;font-size:1rem;cursor:pointer;display:none}
 .editing .del{display:block}
 footer{margin-top:auto;padding-top:24px;text-align:center}
 .link{background:none;border:0;min-height:44px;padding:.3rem 1rem;color:var(--muted);letter-spacing:.3em;font:inherit;font-size:.95rem;cursor:pointer}
@@ -53,14 +55,14 @@ dialog .row{display:flex;gap:8px;margin-top:16px}
   <main id="cabinet" aria-label="定課"><div class="drawers" id="drawers"></div></main>
 
   <footer>
-    <button class="link" id="editBtn" type="button">整理抽屜</button>
+    <button class="link" id="editBtn" type="button">整理</button>
     <p class="note sans" id="editNote" hidden>點「✕」移除抽屜；「＋」可新增。完成後再按一次。</p>
   </footer>
 </div>
 
 <dialog id="dlg">
   <form method="dialog" id="addForm">
-    <h2>新增抽屜</h2>
+    <h2>新增項目</h2>
     <label for="fName">名稱（例：大悲咒）</label>
     <input id="fName" required maxlength="8" autocomplete="off">
     <label for="fSub">小字（選填，例：每日七遍）</label>
@@ -69,19 +71,18 @@ dialog .row{display:flex;gap:8px;margin-top:16px}
     <input id="fUrl" type="url" required inputmode="url" placeholder="https://…">
     <div class="row">
       <button class="btn" value="cancel" formnovalidate>取消</button>
-      <button class="btn main" id="fOk" value="ok">放入櫃中</button>
+      <button class="btn main" id="fOk" value="ok">加入</button>
     </div>
   </form>
 </dialog>
 
 <script>
-/* 預設抽屜。連結若改了網址，改這裡即可（或在頁面上「整理抽屜」）。 */
+/* 預設抽屜。連結若改了網址，改這裡即可（或在頁面上「整理」）。 */
 var DEFAULTS=[
   {id:"guanyin",name:"觀音定課",sub:"耳根圓通",desc:"持名・誦經・迴向",url:"https://claude.ai/artifact/Ev7JCGgCT1LFkk2uD5rQKV"},
-  {id:"lengyan",name:"楞嚴咒定課",sub:"注音・背誦",desc:"課誦・遮字背誦・紀錄",url:"https://claude.ai/artifact/WZALmk6RvRNjMAvRtH4nry"},
-  {id:"daily",name:"每日定課",sub:"通用紀錄",desc:"自訂項目・計數・月曆",url:"https://claude.ai/artifact/QQuJG8Zxm2v94n1HsD4e9A"}
+  {id:"lengyan",name:"楞嚴咒定課",sub:"注音・背誦",desc:"課誦・遮字背誦・紀錄",url:"https://claude.ai/artifact/WZALmk6RvRNjMAvRtH4nry"}
 ];
-var KEY="dq.cabinet.v1";
+var KEY="dq.cabinet.v2";
 var $=function(s){return document.querySelector(s)};
 var state=load(), editing=false;
 
@@ -97,12 +98,12 @@ function render(){
   var h=state.items.map(function(it,i){
     return '<a class="drawer" href="'+esc(it.url)+'" target="_blank" rel="noopener"'+(editing?' onclick="return false"':'')+'>'+
       '<button class="del" type="button" data-i="'+i+'" aria-label="移除'+esc(it.name)+'">✕</button>'+
-      '<span class="mark">'+esc(Array.from(it.name)[0])+'</span><span class="nm">'+esc(it.name)+'</span>'+(it.desc||it.sub?'<span class="sb sans">'+esc(it.sub||it.desc)+'</span>':'')+'</a>';
+      '<span class="mark">'+esc(Array.from(it.name)[0])+'</span><span class="tx"><span class="nm">'+esc(it.name)+'</span>'+(it.sub||it.desc?'<span class="sb sans">'+esc(it.sub||it.desc)+'</span>':'')+'</span><span class="go">›</span></a>';
   }).join('');
-  if(editing) h+='<button class="drawer add" type="button" id="addBtn"><span class="plus">＋</span><span>新增</span></button>';
+  if(editing) h+='<button class="drawer add" type="button" id="addBtn"><span class="plus">＋</span>&nbsp;新增</button>';
   $("#drawers").innerHTML=h;
   $("#cabinet").classList.toggle("editing",editing);
-  $("#editBtn").textContent=editing?"完　成":"整理抽屜";
+  $("#editBtn").textContent=editing?"完　成":"整理";
   $("#editNote").hidden=!editing;
 }
 
