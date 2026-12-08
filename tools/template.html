@@ -10,12 +10,12 @@
 <style>
 :root{
   --paper:#f3eee2; --card:#faf6ec; --ink:#2b2a26; --muted:#5f5a4e; --rule:#d9d2c0;
-  --cin:#9b3a2c; --blue:#2e5266; --btn:#9b3a2c; --btnink:#fffaf2;
+  --cloth:#2b4558; --cloth2:#223846; --cin:#9b3a2c; --blue:#2e5266; --btn:#9b3a2c; --btnink:#fffaf2;
   --rare:"Noto Serif TC","Source Han Serif TC","Hanazono Mincho B","HanaMinB","MingLiU-ExtB","PMingLiU-ExtB","SimSun-ExtB","Songti TC",serif;
 }
 html[data-tone="night"]{
   --paper:#161b26; --card:#1d2330; --ink:#e8e2d0; --muted:#a3a9b6; --rule:#343c4d;
-  --cin:#e0907a; --blue:#9bb8c9; --btn:#7a2e24; --btnink:#f6e9df;
+  --cloth:#1b2a35; --cloth2:#141f28; --cin:#e0907a; --blue:#9bb8c9; --btn:#7a2e24; --btnink:#f6e9df;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--paper);color:var(--ink)}
@@ -32,20 +32,25 @@ a{color:var(--cin)}
 .link{background:none;border:0;min-height:48px;padding:.4rem .9rem;color:var(--muted);letter-spacing:.2em;white-space:nowrap}
 .link:hover{color:var(--ink)}
 
-/* 封面 */
-.cover{flex:1;display:flex;flex-direction:column;justify-content:space-between}
-.mast{position:relative;flex:1;min-height:340px;margin:6px 0 8px;overflow:hidden;border-bottom:1px solid var(--rule)}
-.mast svg{position:absolute;inset:0;width:100%;height:100%}
+/* 封面：經本書皮 */
+body.cv,body.cv html{background:var(--cloth)}
+.app.cv{padding:0;background:var(--cloth);color:#b9c7d1}
+.cover{flex:1;display:flex;flex-direction:column;position:relative}
+.cover .spine{position:absolute;left:0;top:0;bottom:0;width:22px;background:var(--cloth2)}
+.cover .fold{position:absolute;left:46px;top:0;bottom:0;width:1px;background:rgba(255,255,255,.12)}
+.cover .body{flex:1;position:relative;min-height:420px}
+.cover .label{position:absolute;right:13%;top:max(72px,env(safe-area-inset-top));width:112px;height:300px;background:#f3eee2;color:#2b2a26;
+  display:flex;align-items:center;justify-content:center;gap:14px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.cover .label h1{margin:0;font-weight:500;font-size:46px;line-height:1.3}
+.cover .label .sub{font-size:13px;line-height:1.3;color:#6b6558}
 .stack{display:flex;flex-direction:column;align-items:center}
-.stack span{display:block;line-height:1.25}
-.mast h1{position:absolute;right:13%;top:12%;margin:0;font-weight:500;font-size:clamp(2.6rem,13vw,4.2rem);color:var(--blue)}
-.mast h1 span{margin-block:.1em}
-.mast .sub{position:absolute;right:calc(13% + clamp(3.6rem,17vw,5.4rem));top:14%;font-size:.95rem;color:var(--muted)}
-.mast .sub span{margin-block:.12em}
-.mast .prog{position:absolute;left:14%;bottom:12%;font-size:.9rem;color:var(--muted);letter-spacing:.15em}
-.when{display:block;width:100%;text-align:center;color:var(--muted);font-size:.9rem;letter-spacing:.12em;margin:2px 0 0;min-height:44px;background:none;border:0}
-.honest{display:block;width:100%;text-align:center;color:var(--cin);font-size:.8rem;letter-spacing:.04em;background:none;border:0;min-height:36px;margin:0 0 6px}
-.nav{display:flex;justify-content:center;gap:2px;margin-top:4px}
+.stack span{display:block}
+.cover .when{position:absolute;left:62px;bottom:20px;font-size:13px;letter-spacing:.14em;color:#b9c7d1}
+.cover .foot{padding:0 24px max(14px,env(safe-area-inset-bottom)) 46px;display:flex;flex-direction:column;gap:6px;position:relative}
+.cover .open{min-height:56px;width:100%;border:0;border-radius:6px;background:#f3eee2;color:#2b2a26;font-size:1.25rem;letter-spacing:.4em;padding-left:.4em}
+.cover .nav{display:flex;justify-content:center;gap:8px;margin:0}
+.cover .nav .link{min-width:72px;min-height:44px;color:#b9c7d1;letter-spacing:.3em}
+.cover .honest{display:block;text-align:center;color:#9fb0bd;font-size:11px;background:none;border:0;min-height:30px;margin:0}
 .seal{display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--cin);color:var(--cin);
   border-radius:5px;padding:.15em .35em;font-weight:700;transform:rotate(-4deg);line-height:1.1;
   font-family:"Kaiti TC","STKaiti","Songti TC",serif;background:rgba(155,58,44,.06)}
@@ -232,28 +237,22 @@ function applyType() { const r = document.documentElement.style; r.setProperty("
 /* ---------- 封面 ---------- */
 function homeView() {
   const d = S.days[today()] || {done: [], rounds: 0}, st = status(today());
-  const p = st === "full" && d.done.length === NSEG ? 1 : d.done.length / NSEG;
-  const label = d.rounds > 0 && d.done.length === NSEG ? "再誦一遍" : d.done.length ? `繼續定課（${d.done.length}／${NSEG}）` : "今日定課";
   const dt = new Date();
+  const stTxt = st === "full" ? "今日圓滿" : st === "heart" ? "今日持咒心" : `今日 ${d.done.length}／${NSEG} 段`;
   return `<div class="cover">
-    <div class="mast">
-      <svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
-          <feColorMatrix values="0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .32  0 0 0 .09 0"/></filter></defs>
-        <rect width="400" height="420" filter="url(#grain)"/>
-        <circle cx="170" cy="250" r="150" fill="none" stroke="var(--blue)" stroke-opacity=".18" stroke-width="1.4"/>
-        <circle cx="170" cy="250" r="150" fill="none" stroke="var(--blue)" stroke-opacity=".8" stroke-width="2.2" stroke-linecap="round"
-          pathLength="1" stroke-dasharray="${p.toFixed(4)} 1" transform="rotate(-90 170 250)"/>
-        <circle cx="170" cy="250" r="124" fill="none" stroke="var(--blue)" stroke-opacity=".16" stroke-width="1"/>
-      </svg>
-      <div class="sub sans stack" aria-hidden="true">${[..."大佛頂首楞嚴神咒"].map(c => `<span>${c}</span>`).join("")}</div>
-      <h1 class="stack" aria-label="楞嚴咒">${[..."楞嚴咒"].map(c => `<span>${c}</span>`).join("")}</h1>
-      ${st ? `<span class="seal lg pop" style="position:absolute;left:14%;bottom:12%">${st === "full" ? "圓滿" : st === "heart" ? "咒心" : "誦"}</span>` : `<span class="prog sans">圓環隨誦念閉合</span>`}
+    <div class="spine"></div><div class="fold"></div>
+    <div class="body">
+      <div class="label">
+        <div class="sub sans stack" aria-hidden="true">${[..."大佛頂首楞嚴神咒"].map(c => `<span>${c}</span>`).join("")}</div>
+        <h1 class="stack" aria-label="楞嚴咒">${[..."楞嚴咒"].map(c => `<span>${c}</span>`).join("")}</h1>
+      </div>
+      <div class="when sans">${dt.getMonth() + 1} 月 ${dt.getDate()} 日　‧　${stTxt}</div>
     </div>
-    <button class="when sans" data-go="record" aria-label="看紀錄">${dt.getMonth() + 1} 月 ${dt.getDate()} 日　星期${WD[dt.getDay()]}　‧　紀錄 ›</button>
-    <button class="honest sans" data-go="settings">CBETA 底本・尚未與法鼓山課誦本核對・注音暫用</button>
-    <button class="btn main" id="start">${label}</button>
-    <div class="nav sans"><button class="link" data-go="memo">記</button><button class="link" data-go="settings">設定</button></div>
+    <div class="foot">
+      <button class="open" id="start">${d.rounds > 0 && d.done.length === NSEG ? "再誦一遍" : "翻開"}</button>
+      <div class="nav sans"><button class="link" data-go="memo">記</button><button class="link" data-go="record">紀錄</button><button class="link" data-go="settings">設定</button></div>
+      <button class="honest sans" data-go="settings">注音暫用，尚未與法鼓山課誦本核對</button>
+    </div>
   </div>`;
 }
 
@@ -488,6 +487,7 @@ function render() {
   tone(); applyType();
   const app = document.getElementById("app");
   const v = {home: homeView, read: readView, memo: memoView, record: recordView, settings: settingsView, check: checkView}[view] || homeView;
+  document.body.classList.toggle("cv", view === "home"); app.classList.toggle("cv", view === "home");
   app.innerHTML = v();
   app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
   if (view === "home") document.getElementById("start").onclick = () => {
