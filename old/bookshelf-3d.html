@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3eee2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="定課櫃">
+<title>定課櫃・首頁</title>
+<meta name="claude:search" content="定課櫃：每日定課的首頁目錄。紙色底，每項是一本立體經書排在書架上，點一下進入該項定課（觀音定課、楞嚴咒定課）。可在「整理」中新增或移除項目。也可稱為功課目錄、課誦入口、launcher。">
+<style>
+:root{--paper:#f3eee2;--card:#faf6ec;--ink:#2b2a26;--muted:#5f5a4e;--rule:#d9d2c0;--cin:#9b3a2c;--cloth:#2b4558}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font:18px/1.7 "Songti TC","Noto Serif TC","PMingLiU",serif;min-height:100svh}
+.sans{font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+.app{max-width:560px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;
+  padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:baseline;justify-content:space-between;padding:6px 2px 10px;border-bottom:1px solid var(--rule);margin-bottom:14px}
+header h1{margin:0;font-weight:500;font-size:1.5rem;letter-spacing:.3em}
+.when{font-size:.8rem;color:var(--muted);letter-spacing:.08em}
+.drawers{display:grid;grid-template-columns:1fr 1fr;gap:34px 12px;padding:8px 0 4px;perspective:900px}
+.shelf{position:relative}
+.drawer{position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);font:inherit;background:none;border:0;padding:0 0 18px;cursor:pointer}
+/* 書架板 */
+.drawer::after{content:"";position:absolute;left:-6px;right:-6px;bottom:0;height:14px;border-radius:2px;
+  background:linear-gradient(180deg,#b99668,#8a6a3e);box-shadow:0 6px 8px -2px rgba(0,0,0,.28)}
+.book{position:relative;width:128px;height:178px;margin-bottom:-2px;transform-style:preserve-3d;
+  transform:rotateY(-24deg) rotateX(4deg);transition:transform .35s cubic-bezier(.2,.8,.3,1);z-index:1}
+.drawer:hover .book,.drawer:focus-visible .book{transform:rotateY(-38deg) rotateX(6deg) translateY(-6px)}
+.drawer:active .book{transform:rotateY(-6deg) rotateX(2deg) translateY(-2px) scale(1.03)}
+.drawer:focus-visible{outline:none}
+.book>*{position:absolute;backface-visibility:hidden}
+.front{inset:0;background:var(--c);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 2px,transparent 2px 5px),
+  repeating-linear-gradient(-45deg,rgba(0,0,0,.05) 0 2px,transparent 2px 5px);
+  transform:translateZ(13px);border-radius:2px 5px 5px 2px;box-shadow:inset 3px 0 6px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.08)}
+.front::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:1px;background:rgba(255,255,255,.18)}
+.back{inset:0;background:var(--c2);transform:translateZ(-13px)}
+.spine{top:0;left:0;width:26px;height:100%;background:var(--c2);transform-origin:left center;transform:rotateY(-90deg) translateZ(0);
+  left:0;box-shadow:inset 0 0 8px rgba(0,0,0,.35)}
+.pages{top:2px;right:0;width:26px;height:calc(100% - 4px);transform-origin:right center;transform:rotateY(90deg);
+  background:repeating-linear-gradient(90deg,#f6f0e0 0 2px,#ddd3b8 2px 3px)}
+.label{position:absolute;right:20px;top:20px;width:42px;min-height:96px;padding:8px 0;background:#f3eee2;color:#2b2a26;
+  display:flex;flex-direction:column;align-items:center;gap:0;box-shadow:0 1px 0 rgba(0,0,0,.25);line-height:1.18}
+.label i{display:block;font-style:normal;font-size:19px}
+.label .sbk{margin-top:6px;font-size:10px;color:#6b6558}
+.label .sbk i{font-size:10px}
+.sealc{position:absolute;left:22px;bottom:16px;width:26px;height:26px;border:1.5px solid #e9b8a8;color:#e9b8a8;border-radius:3px;
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;font-family:"Kaiti TC","STKaiti",serif;transform:rotate(-5deg)}
+.sub2{margin-top:16px;font-size:.78rem;color:var(--muted);text-align:center;letter-spacing:.06em;line-height:1.3}
+.drawer.add{justify-content:center;min-height:200px;color:var(--muted)}
+.drawer.add::after{display:none}
+.drawer.add .plus{width:96px;height:140px;border:1.5px dashed var(--rule);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:2rem}
+@media (prefers-reduced-motion:reduce){.book{transition:none}}
+.del{position:absolute;right:4px;top:-6px;z-index:3;width:36px;height:36px;border:0;background:var(--cin);color:#fff;border-radius:50%;font-size:1rem;cursor:pointer;display:none}
+.editing .del{display:block}
+footer{margin-top:auto;padding-top:24px;text-align:center}
+.link{background:none;border:0;min-height:44px;padding:.3rem 1rem;color:var(--muted);letter-spacing:.3em;font:inherit;font-size:.95rem;cursor:pointer}
+.note{font-size:.75rem;color:var(--muted);margin:2px 0 0}
+dialog{border:1px solid var(--rule);border-radius:10px;background:var(--card);color:var(--ink);padding:18px;width:min(92vw,420px)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog h2{margin:0 0 8px;font-weight:500;font-size:1.1rem;letter-spacing:.2em}
+dialog label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 2px}
+dialog input{width:100%;min-height:48px;font:1rem system-ui,sans-serif;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:0 .6rem}
+dialog .row{display:flex;gap:8px;margin-top:16px}
+.btn{flex:1;min-height:48px;border:1px solid var(--rule);background:var(--paper);border-radius:6px;font:inherit;cursor:pointer;color:var(--ink)}
+.btn.main{background:var(--cin);border-color:var(--cin);color:#fffaf2;letter-spacing:.3em}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header><h1>定課櫃</h1><span class="when sans" id="when"></span></header>
+
+  <main id="cabinet" aria-label="定課"><div class="drawers" id="drawers"></div></main>
+
+  <footer>
+    <button class="link" id="editBtn" type="button">整理</button>
+    <p class="note sans" id="editNote" hidden>點「✕」移除抽屜；「＋」可新增。完成後再按一次。</p>
+  </footer>
+</div>
+
+<dialog id="dlg">
+  <form method="dialog" id="addForm">
+    <h2>新增項目</h2>
+    <label for="fName">名稱（例：大悲咒）</label>
+    <input id="fName" required maxlength="8" autocomplete="off">
+    <label for="fSub">小字（選填，例：每日七遍）</label>
+    <input id="fSub" maxlength="10" autocomplete="off">
+    <label for="fUrl">連結（網址）</label>
+    <input id="fUrl" type="url" required inputmode="url" placeholder="https://…">
+    <div class="row">
+      <button class="btn" value="cancel" formnovalidate>取消</button>
+      <button class="btn main" id="fOk" value="ok">加入</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+/* 預設抽屜。連結若改了網址，改這裡即可（或在頁面上「整理」）。 */
+var DEFAULTS=[
+  {id:"guanyin",name:"觀音定課",sub:"耳根圓通",desc:"持名・誦經・迴向",url:"https://claude.ai/artifact/Ev7JCGgCT1LFkk2uD5rQKV"},
+  {id:"lengyan",name:"楞嚴咒定課",sub:"注音・背誦",desc:"課誦・遮字背誦・紀錄",url:"https://claude.ai/artifact/WZALmk6RvRNjMAvRtH4nry"}
+];
+var KEY="dq.cabinet.v2";
+var $=function(s){return document.querySelector(s)};
+var state=load(), editing=false;
+
+function load(){
+  try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.items))return s}catch(e){}
+  return {items:DEFAULTS.slice()};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function stk(t){return Array.from(String(t)).map(function(c){return '<i>'+esc(c)+'</i>'}).join('')}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+function render(){
+  var h=state.items.map(function(it,i){
+    var C=[["#2b4558","#1c2f3c"],["#3d5a45","#27392c"],["#6b3a34","#472420"],["#5b4a6b","#3a2f45"],["#7a5c2e","#4f3a1a"]];
+    var c=it.id==='lengyan'?C[0]:it.id==='guanyin'?C[1]:C[(i+2)%C.length], nm=Array.from(it.name).map(function(ch){return '<i>'+esc(ch)+'</i>'}).join('');
+    return '<a class="drawer" href="'+esc(it.url)+'" target="_blank" rel="noopener"'+(editing?' onclick="return false"':'')+'>'+
+      '<button class="del" type="button" data-i="'+i+'" aria-label="移除'+esc(it.name)+'">✕</button>'+
+      '<span class="book" style="--c:'+c[0]+';--c2:'+c[1]+'"><span class="back"></span><span class="spine"></span><span class="pages"></span>'+
+      '<span class="front"><span class="label">'+nm+'</span><span class="sealc">'+esc(Array.from(it.name)[0])+'</span></span></span>'+
+      (it.sub?'<span class="sub2 sans">'+esc(it.sub)+'</span>':'')+'</a>';
+  }).join('');
+  if(editing) h+='<button class="drawer add" type="button" id="addBtn"><span class="plus">＋</span></button>';
+  $("#drawers").innerHTML=h;
+  $("#cabinet").classList.toggle("editing",editing);
+  $("#editBtn").textContent=editing?"完　成":"整理";
+  $("#editNote").hidden=!editing;
+}
+
+$("#drawers").addEventListener("click",function(e){
+  var d=e.target.closest(".del");
+  if(d){e.preventDefault();var i=+d.dataset.i;
+    state.items.splice(i,1);save();render();
+    return}
+  if(e.target.closest("#addBtn")){$("#addForm").reset();$("#dlg").showModal()}
+});
+$("#editBtn").onclick=function(){editing=!editing;render()};
+$("#addForm").addEventListener("submit",function(e){
+  if(e.submitter&&e.submitter.value==="ok"){
+    state.items.push({id:"u"+Date.now(),name:$("#fName").value.trim(),sub:$("#fSub").value.trim(),desc:"",url:$("#fUrl").value.trim()});
+    save();render();
+  }
+});
+
+var w=["日","一","二","三","四","五","六"],n=new Date();
+$("#when").textContent=n.getFullYear()+" 年 "+(n.getMonth()+1)+" 月 "+n.getDate()+" 日　週"+w[n.getDay()];
+render();
+</script>
+</body>
+</html>
