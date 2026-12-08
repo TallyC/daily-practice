@@ -3,146 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="定課櫃">
+<meta name="theme-color" content="#2b4558">
 <title>定課櫃・首頁</title>
-<meta name="claude:search" content="定課櫃：每日定課的首頁，仿 Google Books 的書櫃。乾淨的白底，立體的經書排成格子，書本微微斜立，有書脊和書頁側邊，封面是布面色塊加直書白籤和朱印，點一下進入該項定課（觀音定課、楞嚴咒定課）。右下「新增」可加書，右上「⋮」可移除。也可稱為書庫、課誦入口、launcher。">
+<meta name="claude:search" content="定課櫃：每日定課的首頁，仿手機桌面。柔和漸層的背景，上方一張日期小卡，下面是圓角方形的 app 圖示，每個圖示是一項定課（觀音定課、楞嚴咒定課），點一下進入。長按或按「整理」圖示會輕輕晃動，可移除或新增圖示。也可稱為主畫面、launcher、課誦入口。">
 <style>
-:root{--bg:#fff;--ink:#202124;--sub:#5f6368;--line:#e8eaed;--chip:#f1f3f4;--acc:#9b3a2c;--accbg:#fbeae6}
-@media(prefers-color-scheme:dark){:root{--bg:#1f1f1f;--ink:#e8eaed;--sub:#9aa0a6;--line:#3c4043;--chip:#2d2e30;--acc:#f0a99b;--accbg:#3b2622}}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:16px/1.5 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;min-height:100svh}
-.app{max-width:640px;margin:0 auto;min-height:100svh;padding:0 16px max(88px,env(safe-area-inset-bottom));padding-top:env(safe-area-inset-top)}
-.bar{display:flex;align-items:center;gap:8px;height:60px}
-.appname{flex:1;font-size:1.35rem;font-weight:500;letter-spacing:.2em;padding-left:4px}
-.iconbtn{width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--sub);font-size:1.3rem;cursor:pointer}
-.iconbtn:active{background:var(--chip)}
-.chips{display:flex;gap:8px;margin:2px 0 14px;overflow-x:auto}
-.chip{height:34px;padding:0 14px;border-radius:17px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:.9rem;white-space:nowrap}
-.chip.on{background:var(--accbg);color:var(--acc);border-color:transparent;font-weight:600}
-h2{font-size:1.05rem;font-weight:600;margin:6px 0 12px}
-h2 small{font-weight:400;color:var(--sub);margin-left:.5em;font-size:.82rem}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 16px}
-@media(min-width:520px){.grid{grid-template-columns:repeat(3,1fr)}}
-.bk{position:relative;display:block;text-decoration:none;color:var(--ink);font:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
-.stage{filter:drop-shadow(8px 10px 7px rgba(60,64,67,.28));perspective:700px;padding:6px 14px 4px 10px}
-.cover{position:relative;aspect-ratio:2/3;transform-style:preserve-3d;transform:rotateY(-26deg) rotateX(3deg);transform-origin:50% 60%;
-  transition:transform .35s cubic-bezier(.2,.8,.3,1)}
-.bk:hover .cover,.bk:focus-visible .cover{transform:rotateY(-40deg) rotateX(5deg) translateY(-5px)}
-.bk:active .cover{transform:rotateY(-8deg) rotateX(2deg) scale(1.03)}
-.cover>*{position:absolute;backface-visibility:hidden}
-.front{inset:0;background:var(--c);transform:translateZ(11px);border-radius:2px 5px 5px 2px;overflow:hidden;
-  background-image:linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.12) 6%,transparent 12%),repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0 2px,transparent 2px 5px)}
-.backf{inset:0;background:var(--c2);transform:translateZ(-11px)}
-.spine{top:0;left:0;width:22px;height:100%;background:var(--c2);transform-origin:left center;transform:rotateY(-90deg);box-shadow:inset 0 0 8px rgba(0,0,0,.35)}
-.pages{top:2px;right:0;width:22px;height:calc(100% - 4px);transform-origin:right center;transform:rotateY(90deg);
-  background:repeating-linear-gradient(90deg,#f6f0e0 0 2px,#ddd3b8 2px 3px)}
-.lbl{position:absolute;right:16%;top:11%;width:34%;padding:10px 0;background:#f6f1e4;color:#2b2a26;display:flex;flex-direction:column;align-items:center;
-  font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;line-height:1.2;box-shadow:0 1px 2px rgba(0,0,0,.25)}
-.lbl i{display:block;font-style:normal;font-size:clamp(16px,5.2vw,24px)}
-.seal{position:absolute;left:18%;bottom:8%;width:28px;height:28px;border:1.5px solid rgba(255,255,255,.6);color:rgba(255,255,255,.85);border-radius:3px;
-  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;font-family:"Kaiti TC","STKaiti",serif;transform:rotate(-5deg)}
-.meta{padding:12px 2px 0;text-align:center}
-.ttl{font-size:.95rem;font-weight:500;line-height:1.35}
-.cap{font-size:.78rem;color:var(--sub);line-height:1.4}
-.del{position:absolute;right:-6px;top:-6px;z-index:3;width:32px;height:32px;border:0;border-radius:50%;background:var(--acc);color:var(--bg);font-size:.95rem;cursor:pointer;display:none;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+:root{--ink:#fff;--soft:rgba(255,255,255,.78)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html,body{margin:0}
+body{min-height:100svh;color:var(--ink);font:16px/1.4 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;
+  background:radial-gradient(120% 70% at 20% 0%,#4f7a8e 0%,transparent 60%),radial-gradient(100% 60% at 100% 100%,#8b5a4a 0%,transparent 55%),linear-gradient(180deg,#2b4558,#223846);background-attachment:fixed}
+.app{max-width:480px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding:max(22px,env(safe-area-inset-top)) 22px max(18px,env(safe-area-inset-bottom))}
+/* 日期小卡 */
+.widget{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:26px;background:rgba(255,255,255,.16);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 8px 24px rgba(0,0,0,.18);margin-bottom:30px}
+.widget .d{font-size:3.4rem;font-weight:300;line-height:1;min-width:1.7em;text-align:center}
+.widget .t{display:flex;flex-direction:column;gap:2px}
+.widget b{font-weight:500;letter-spacing:.3em;font-size:1.1rem}
+.widget span{color:var(--soft);font-size:.9rem;letter-spacing:.06em}
+/* 圖示 */
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px}
+.ic{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;color:var(--ink);background:none;border:0;padding:0;font:inherit;cursor:pointer;min-width:0}
+.tile{width:min(72px,18vw);aspect-ratio:1;border-radius:22%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,var(--a),var(--b));box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 14px rgba(0,0,0,.28);transition:transform .15s}
+.ic:active .tile{transform:scale(.9)}
+.ic:focus-visible{outline:none}.ic:focus-visible .tile{outline:3px solid #fff;outline-offset:3px}
+.tile svg{width:62%;height:62%}
+.tile .ch{font-size:1.9rem;font-family:"Kaiti TC","STKaiti","Songti TC",serif;font-weight:700}
+.nm{font-size:.78rem;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.5);max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;letter-spacing:.04em}
+.del{position:absolute;left:calc(50% - min(36px,9vw) - 8px);top:-8px;width:26px;height:26px;border:0;border-radius:50%;background:#e8e8e8;color:#333;
+  font-size:.85rem;display:none;cursor:pointer;z-index:2;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .editing .del{display:block}
-.fab{position:fixed;right:max(18px,calc(50% - 320px + 18px));bottom:max(22px,env(safe-area-inset-bottom));height:56px;padding:0 22px 0 18px;border-radius:16px;border:0;
-  background:var(--acc);color:var(--bg);font:inherit;font-weight:600;display:flex;align-items:center;gap:8px;box-shadow:0 3px 8px rgba(0,0,0,.3);cursor:pointer}
-.fab b{font-size:1.5rem;font-weight:400;line-height:1}
-.hint{color:var(--sub);font-size:.8rem;margin:14px 2px 0}
-dialog{border:0;border-radius:24px;background:var(--bg);color:var(--ink);padding:22px;width:min(92vw,400px);box-shadow:0 8px 30px rgba(0,0,0,.3)}
-dialog::backdrop{background:rgba(0,0,0,.4)}
-dialog h3{margin:0 0 6px;font-weight:500;font-size:1.3rem}
-dialog label{display:block;font-size:.8rem;color:var(--sub);margin:12px 0 4px}
-dialog input{width:100%;height:50px;font:1rem system-ui,sans-serif;background:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:0 12px}
-dialog input:focus{outline:2px solid var(--acc);border-color:transparent}
+@keyframes wig{0%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}100%{transform:rotate(-2.2deg)}}
+@media(prefers-reduced-motion:no-preference){.editing .ic:not(.add) .tile{animation:wig .26s infinite}.editing .ic:nth-child(even) .tile{animation-delay:-.13s}}
+.add .tile{background:rgba(255,255,255,.14);border:2px dashed rgba(255,255,255,.5);box-shadow:none;font-size:2rem;font-weight:300}
+.dock{margin-top:auto;display:flex;justify-content:center;padding-top:30px}
+.pill{border:0;background:rgba(255,255,255,.18);color:#fff;font:inherit;letter-spacing:.3em;padding:10px 26px;border-radius:22px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer;min-height:44px}
+dialog{border:0;border-radius:24px;background:#fff;color:#202124;padding:22px;width:min(92vw,400px);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 6px;font-weight:500;font-size:1.25rem}
+dialog label{display:block;font-size:.8rem;color:#5f6368;margin:12px 0 4px}
+dialog input{width:100%;height:50px;font:1rem system-ui,sans-serif;border:1px solid #dadce0;border-radius:10px;padding:0 12px}
 dialog .row{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
-.btn{height:42px;padding:0 20px;border:0;border-radius:21px;background:none;color:var(--acc);font:inherit;font-weight:600;cursor:pointer}
-.btn.main{background:var(--acc);color:var(--bg)}
-@media(prefers-reduced-motion:reduce){.cover{transition:none}}
+.btn{height:42px;padding:0 20px;border:0;border-radius:21px;background:none;color:#9b3a2c;font:inherit;font-weight:600;cursor:pointer}
+.btn.main{background:#9b3a2c;color:#fff}
 </style>
 </head>
 <body>
 <div class="app" id="app">
-  <div class="bar">
-    <div class="appname">定課櫃</div>
-    <button class="iconbtn" id="editBtn" type="button" aria-label="整理">⋮</button>
-  </div>
-  <h2>我的功課 <small id="when"></small></h2>
-  <main id="cabinet"><div class="grid" id="drawers"></div></main>
-  <p class="hint" id="editNote" hidden>點封面右上角「✕」可移除。完成後再按一次「⋮」。</p>
+  <section class="widget" aria-label="今天">
+    <div class="d" id="dd"></div>
+    <div class="t"><b>今日定課</b><span id="when"></span></div>
+  </section>
+  <main id="cabinet"><div class="icons" id="icons"></div></main>
+  <div class="dock"><button class="pill" id="editBtn" type="button">整理</button></div>
 </div>
-<button class="fab" id="addBtn" type="button"><b>＋</b>新增</button>
 
 <dialog id="dlg">
   <form method="dialog" id="addForm">
     <h3>新增項目</h3>
     <label for="fName">名稱（例：大悲咒）</label>
-    <input id="fName" required maxlength="8" autocomplete="off">
-    <label for="fSub">小字（選填，例：每日七遍）</label>
-    <input id="fSub" maxlength="10" autocomplete="off">
+    <input id="fName" required maxlength="6" autocomplete="off">
     <label for="fUrl">連結（網址）</label>
     <input id="fUrl" type="url" required inputmode="url" placeholder="https://…">
-    <div class="row">
-      <button class="btn" value="cancel" formnovalidate>取消</button>
-      <button class="btn main" id="fOk" value="ok">加入</button>
-    </div>
+    <div class="row"><button class="btn" value="cancel" formnovalidate>取消</button><button class="btn main" value="ok">加入</button></div>
   </form>
 </dialog>
 
 <script>
-/* 預設抽屜。連結若改了網址，改這裡即可（或在頁面上「整理」）。 */
 var DEFAULTS=[
-  {id:"guanyin",name:"觀音定課",sub:"耳根圓通",desc:"持名・誦經・迴向",url:"https://claude.ai/artifact/Ev7JCGgCT1LFkk2uD5rQKV"},
-  {id:"lengyan",name:"楞嚴咒定課",sub:"注音・背誦",desc:"課誦・遮字背誦・紀錄",url:"https://claude.ai/artifact/WZALmk6RvRNjMAvRtH4nry"}
+  {id:"guanyin",name:"觀音定課",url:"https://claude.ai/artifact/Ev7JCGgCT1LFkk2uD5rQKV"},
+  {id:"lengyan",name:"楞嚴咒定課",url:"https://claude.ai/artifact/WZALmk6RvRNjMAvRtH4nry"}
 ];
 var KEY="dq.cabinet.v2";
+var PAL=[["#d9826b","#9b3a2c"],["#5aa0b8","#2b4558"],["#7fb08a","#3d5a45"],["#a98bc4","#5b4a6b"],["#d8b36a","#7a5c2e"]];
+/* 白色線稿圖示：蓮花、咒輪 */
+var SVG={
+ guanyin:'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 12c7 8 7 22 0 30-7-8-7-22 0-30z"/><path d="M32 42c-3-12-12-18-24-17 1 13 11 21 24 17z"/><path d="M32 42c3-12 12-18 24-17-1 13-11 21-24 17z"/><path d="M10 50c14 6 30 6 44 0"/></svg>',
+ lengyan:'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="12" stroke-dasharray="1 6.3" stroke-width="4"/><circle cx="32" cy="32" r="3" fill="#fff"/><path d="M32 6v6M32 52v6M6 32h6M52 32h6"/></svg>'
+};
 var $=function(s){return document.querySelector(s)};
-var state=load(), editing=false;
-
-function load(){
-  try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.items))return s}catch(e){}
-  return {items:DEFAULTS.slice()};
-}
+var state=load(),editing=false;
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.items))return s}catch(e){}return{items:DEFAULTS.slice()}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
-function stk(t){return Array.from(String(t)).map(function(c){return '<i>'+esc(c)+'</i>'}).join('')}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-
 function render(){
-  var C=[["#2b4558","#1c2f3c"],["#3d5a45","#27392c"],["#6b3a34","#472420"],["#5b4a6b","#3a2f45"],["#7a5c2e","#4f3a1a"]];
-  $("#drawers").innerHTML=state.items.map(function(it,i){
-    var c=it.id==='lengyan'?C[0]:it.id==='guanyin'?C[1]:C[(i+2)%C.length];
-    var nm=Array.from(it.name).map(function(ch){return '<i>'+esc(ch)+'</i>'}).join('');
-    return '<a class="bk" href="'+esc(it.url)+'" target="_blank" rel="noopener"'+(editing?' onclick="return false"':'')+'>'+
+  var h=state.items.map(function(it,i){
+    var c=it.id==="guanyin"?PAL[1]:it.id==="lengyan"?PAL[0]:PAL[(i+2)%PAL.length];
+    var g=SVG[it.id]||'<span class="ch">'+esc(Array.from(it.name)[0])+'</span>';
+    return '<a class="ic" href="'+esc(it.url)+'" target="_blank" rel="noopener"'+(editing?' onclick="return false"':'')+'>'+
       '<button class="del" type="button" data-i="'+i+'" aria-label="移除'+esc(it.name)+'">✕</button>'+
-      '<div class="stage"><div class="cover" style="--c:'+c[0]+';--c2:'+c[1]+'"><div class="backf"></div><div class="spine"></div><div class="pages"></div><div class="front"><div class="lbl">'+nm+'</div><div class="seal">'+esc(Array.from(it.name)[0])+'</div></div></div></div>'+
-      '<div class="meta"><div class="ttl">'+esc(it.name)+'</div>'+(it.sub?'<div class="cap">'+esc(it.sub)+'</div>':'')+'</div></a>';
+      '<span class="tile" style="--a:'+c[0]+';--b:'+c[1]+'">'+g+'</span><span class="nm">'+esc(it.name)+'</span></a>';
   }).join('');
+  if(editing)h+='<button class="ic add" id="addBtn" type="button"><span class="tile">＋</span><span class="nm">新增</span></button>';
+  $("#icons").innerHTML=h;
   $("#cabinet").classList.toggle("editing",editing);
-  $("#editNote").hidden=!editing;
+  $("#editBtn").textContent=editing?"完　成":"整理";
 }
-
-$("#drawers").addEventListener("click",function(e){
+$("#icons").addEventListener("click",function(e){
   var d=e.target.closest(".del");
-  if(d){e.preventDefault();var i=+d.dataset.i;
-    state.items.splice(i,1);save();render();
-    return}
-  
+  if(d){e.preventDefault();state.items.splice(+d.dataset.i,1);save();render();return}
+  if(e.target.closest("#addBtn")){$("#addForm").reset();$("#dlg").showModal()}
 });
-$("#addBtn").onclick=function(){$("#addForm").reset();$("#dlg").showModal()};
+/* 長按進入整理 */
+var lp;$("#icons").addEventListener("pointerdown",function(e){if(editing||!e.target.closest(".ic"))return;lp=setTimeout(function(){editing=true;render()},550)});
+["pointerup","pointerleave","pointercancel","scroll"].forEach(function(t){$("#icons").addEventListener(t,function(){clearTimeout(lp)})});
+$("#icons").addEventListener("contextmenu",function(e){e.preventDefault()});
 $("#editBtn").onclick=function(){editing=!editing;render()};
 $("#addForm").addEventListener("submit",function(e){
-  if(e.submitter&&e.submitter.value==="ok"){
-    state.items.push({id:"u"+Date.now(),name:$("#fName").value.trim(),sub:$("#fSub").value.trim(),desc:"",url:$("#fUrl").value.trim()});
-    save();render();
-  }
+  if(e.submitter&&e.submitter.value==="ok"){state.items.push({id:"u"+Date.now(),name:$("#fName").value.trim(),url:$("#fUrl").value.trim()});save();render()}
 });
-
 var w=["日","一","二","三","四","五","六"],n=new Date();
-$("#when").textContent=(n.getMonth()+1)+" 月 "+n.getDate()+" 日　週"+w[n.getDay()];
+$("#dd").textContent=n.getDate();
+$("#when").textContent=n.getFullYear()+" 年 "+(n.getMonth()+1)+" 月・週"+w[n.getDay()];
 render();
 </script>
 </body>
