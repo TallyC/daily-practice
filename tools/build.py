@@ -14,6 +14,8 @@ d["zc"], d["source"]["cibei"] = cb["zc"], cb["source"]
 data = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
 assert "</script" not in data
 html = (root / "tools" / "template.html").read_text(encoding="utf-8").replace("__DATA__", data)
+import base64
+html = html.replace("__ICON180__", "data:image/png;base64," + base64.b64encode((root / "tools" / "icon-180.png").read_bytes()).decode())
 out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else root / "index.html"
 out.write_text(html, encoding="utf-8")
 print("built", out, len(html), "bytes")
