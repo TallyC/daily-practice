@@ -99,12 +99,13 @@ body.cv,body.cv html{background:var(--cloth)}
 .chant.editing .ch{cursor:pointer;border-radius:3px;outline:1px dotted var(--rule)}
 .chant.vertical{width:100%;writing-mode:vertical-rl;height:min(58svh,30rem);overflow-x:auto;overflow-y:hidden;
   padding:.2rem .6rem;border-block:1px solid var(--rule)}
-.chant.vertical .ch{flex-direction:column-reverse;align-items:center;inline-size:1.7em;margin:0}
+.chant.vertical .ch{flex-direction:column-reverse;align-items:center;inline-size:calc(1.25em + (var(--lh,2.1) - 1.5) * .4em);margin:0}
+.chant.vertical.zy .ch{inline-size:calc(1.05em + 12px + (var(--lh,2.1) - 1.5) * .4em)}
 .chant.vertical .zy{writing-mode:horizontal-tb;margin:0}
 .chant.vertical.zy{line-height:1.9}
 .chant.vertical.zy .ju{margin-bottom:0}
 .chant.vertical .zy{font-size:12px}
-.chant.vertical .ju{margin:0 0 0 1em;padding:0;text-indent:0}
+.chant.vertical .ju{margin:0 0 0 calc((var(--lh,2.1) - 1.2) * .5em);padding:0;text-indent:0}
 .chant.vertical .ju sup{display:none}
 .chant.vertical .note{display:inline-block;padding:0;margin:0 0 0 .6em;writing-mode:vertical-rl}
 .bar{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 0 4px;background:var(--paper);border-top:1px solid var(--rule)}
@@ -440,7 +441,7 @@ function settingsView() {
   <p style="margin:.2rem 0;font-size:.95rem">經文取自 CBETA，<b>尚未與法鼓山課誦本逐字核對</b>。法鼓山楞嚴咒早課影片可供對照：<a href="${YT}">開啟影片</a>。注音音節取自宣化上人版（非法鼓山念法），聲調借字典，也尚未核對。</p>
   <h2>閱讀</h2>
   <label class="row">字級<input type="range" id="fs" min="18" max="44" value="${S.set.size}" aria-label="字級"><span id="fsv">${S.set.size}</span></label>
-  <label class="row">行距<input type="range" id="lh" min="1.5" max="2.8" step="0.1" value="${S.set.lead}" aria-label="行距"><span id="lhv">${S.set.lead}</span></label>
+  <label class="row">行距<input type="range" id="lh" min="1.2" max="2.8" step="0.1" value="${S.set.lead}" aria-label="行距"><span id="lhv">${S.set.lead}</span></label>
   <label class="row">色調<select id="tn" class="f"><option value="auto">自動（白天紙色／夜晚靛藍）</option><option value="day">一律白天</option><option value="night">一律夜晚</option></select></label>
   <h2>注音（暫用）</h2>
   <p class="muted" style="font-size:.9rem;margin:0 0 6px">這是 Unicode 字典的國語讀音，轉成注音；「南無」「𤙖」兩處改用佛教念誦常見讀法。咒語有自己的讀法，咒文用字約一半是多音字，電腦只能取字典第一音，所以一定有不對的地方。請在「念」裡點「改音」逐字修正。</p>
