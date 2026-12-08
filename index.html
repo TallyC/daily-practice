@@ -250,7 +250,7 @@ function homeView() {
     </div>
     <div class="foot">
       <button class="open" id="start">${d.rounds > 0 && d.done.length === NSEG ? "再誦一遍" : "翻開"}</button>
-      <div class="nav sans"><button class="link" data-go="memo">記</button><button class="link" data-go="record">紀錄</button><button class="link" data-go="settings">設定</button></div>
+      <div class="nav sans"><button class="link" data-go="memo">背</button><button class="link" data-go="record">功課簿</button><button class="link" data-go="settings">設定</button></div>
       <button class="honest sans" data-go="settings">注音暫用，尚未與法鼓山課誦本核對</button>
     </div>
   </div>`;
@@ -341,7 +341,7 @@ function memoView() {
   if (memo && memo.queue) return memoCard();
   const due = dueList().length, learned = Object.keys(S.srs).length;
   const opts = `<option value="due">今日複習（${due} 句到期）</option>` + SEGS.map(s => `<option value="${s.id}">${s.label}</option>`).join("");
-  return `${bar("記")}
+  return `${bar("背誦")}
     <div class="card sans"><p style="margin:.2rem 0 .8rem">看前一句，默想下一句，再翻開核對。記得的，間隔拉長；忘了的，明天再來。</p>
       <label class="muted" style="font-size:.85rem" for="scope">範圍</label>
       <select id="scope" class="f" style="width:100%">${opts}</select>
@@ -357,7 +357,7 @@ function startMemo(scope) {
 }
 function memoCard() {
   const m = memo;
-  if (m.i >= m.queue.length) return `${bar("記")}
+  if (m.i >= m.queue.length) return `${bar("背誦")}
     <div class="card q sans"><div>完成 ${m.total} 句</div><div class="cue">記得 ${m.ok} 句，其餘明天再來</div></div>
     <button class="btn main sans" id="again" style="width:100%">再選一次</button>`;
   const n = m.queue[m.i];
@@ -412,13 +412,13 @@ function bindCheck() {
 /* ---------- 紀錄 ---------- */
 function recordView() {
   const ks = Object.keys(S.days).filter(k => status(k));
-  if (!ks.length) return `${bar("紀錄")}<div class="card sans" style="text-align:center;padding:28px 16px"><p style="margin:0">還沒有紀錄。</p><p class="muted" style="margin:.4rem 0 0">誦完第一段，這裡會落下第一枚印。</p></div>`;
+  if (!ks.length) return `${bar("功課簿")}<div class="card sans" style="text-align:center;padding:28px 16px"><p style="margin:0">功課簿還是空的。</p><p class="muted" style="margin:.4rem 0 0">誦完第一段，這裡會落下第一枚印。</p></div>`;
   let cells = ""; for (let i = 6; i >= 0; i--) {
     const k = addDays(today(), -i), s = status(k), dt = new Date(k.replace(/-/g, "/"));
     cells += `<div>${s ? seal(s === "full" ? "圓" : s === "heart" ? "心" : "誦", "sm") : "&nbsp;"}<span>${dt.getMonth() + 1}/${dt.getDate()}</span></div>`;
   }
   const full = Object.values(S.days).reduce((a, v) => a + (v.rounds || 0), 0), heart = ks.filter(k => status(k) === "heart").length;
-  return `${bar("紀錄")}
+  return `${bar("功課簿")}
     <div class="card stats sans"><div><b>${streak()}</b><span>連續天數</span></div><div><b>${full}</b><span>全咒圓滿</span></div><div><b>${heart}</b><span>只持咒心</span></div></div>
     <h2 class="sans">近七天</h2><div class="stamps sans">${cells}</div>
     <p class="muted sans" style="font-size:.85rem;margin-top:14px">「圓」＝全咒誦完；「心」＝只持咒心；「誦」＝誦了一部分。只記錄你自己的修持，不比較。進度只存在這個瀏覽器，請到<button class="link" data-go="settings" style="min-height:36px;padding:0 .2em;color:var(--cin);letter-spacing:0">設定</button>備份。</p>`;
