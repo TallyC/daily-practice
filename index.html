@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="定課櫃">
 <title>定課櫃・首頁</title>
+<meta name="claude:search" content="定課櫃：每日功課的首頁，畫成一座木質小櫃，每個抽屜貼一張直書白籤，點開即進入該項定課（觀音定課、楞嚴咒定課、每日定課）。可進入「整理抽屜」新增或移除抽屜。藍灰布面加米色木抽屜，像經本書皮與藥櫃。也可稱為功課目錄、佛門課誦入口、dashboard launcher。">
 <style>
 :root{
   --paper:#f3eee2; --card:#faf6ec; --ink:#2b2a26; --muted:#5f5a4e; --rule:#d9d2c0;
@@ -143,7 +144,7 @@ function render(){
 $("#drawers").addEventListener("click",function(e){
   var d=e.target.closest(".del");
   if(d){e.preventDefault();var i=+d.dataset.i;
-    if(confirm("把「"+state.items[i].name+"」從櫃中移除？")){state.items.splice(i,1);save();render()}
+    state.items.splice(i,1);save();render();
     return}
   if(e.target.closest("#addBtn")){$("#addForm").reset();$("#dlg").showModal()}
 });
