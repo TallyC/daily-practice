@@ -218,6 +218,7 @@ const seal = (t, cls = "") => `<span class="seal ${cls}">${t}</span>`;
 const bar = (title, back = "home") => `<div class="top sans"><button class="link" data-go="${back}" aria-label="回首頁">‹ 首頁</button><div class="t">${title}</div><span style="width:72px"></span></div>`;
 
 /* ---------- 路由 ---------- */
+let checkAt = 0;
 let view = "home", memo = null, curSeg = 1, mask = false, editZy = false, sel = null;
 const go = v => { location.hash = v; };
 window.addEventListener("hashchange", () => { view = location.hash.slice(1) || "home"; document.getElementById("toast").hidden = true; sel = null; render(); window.scrollTo(0, 0); });
@@ -278,7 +279,7 @@ function readView() {
       ${S.set.vertical ? "" : `<button class="chip" id="nm" aria-pressed="${S.set.nums}">句號</button>`}
       <button class="chip" id="zyb" aria-pressed="${S.set.zy}">注音</button>
       ${S.set.zy ? `<button class="chip" id="edb" aria-pressed="${editZy}">改音</button>` : ""}</div>
-    <p class="zynote sans">CBETA 底本，尚未與法鼓山課誦本核對。${S.set.zy ? "注音暫用：取自宣化上人版與慈悲寺版（非法鼓山念法）；淡色字＝兩版不一致或只有一版，最不確定。" : ""}<button data-go="settings">說明</button></p>
+    <p class="zynote sans">CBETA 底本，尚未與法鼓山課誦本核對。${S.set.zy ? "注音暫用：取自宣化上人版與慈悲寺版（非法鼓山念法）；淡色字＝兩版不一致或只有一版，最不確定。" : ""}<button data-go="settings">說明</button><button data-go="check">聽音核對</button></p>
     <div class="sheet"><div class="chant ${S.set.vertical ? "vertical" : ""} ${mask ? "mask" : ""} ${S.set.nums ? "" : "hide-num"} ${S.set.zy ? "zy" : ""} ${editZy ? "editing" : ""}" id="chant" lang="zh-Hant">${jusHtml(g)}</div></div>
     <div class="bar sans"><button class="btn" id="prev" ${g.id === 0 ? "disabled" : ""}>‹ 上一段</button>
       <button class="btn main" id="fin">${isDone ? "已誦完 ✓" : g.pre ? "誦完前段" : "誦完此段"}</button>
@@ -384,6 +385,31 @@ function bindMemo() {
   $("no") && ($("no").onclick = () => grade(false));
 }
 
+/* ---------- 聽音核對：只列最不確定的字，邊聽法鼓山影片邊點選 ---------- */
+function doubtList() {
+  const L = [];
+  JU.forEach((tx, ni) => [...tx].forEach((c, i) => { const n = ni + 1, k = `${n}:${i}`; if (guess(n, i)) L.push({n, i, c, k}); }));
+  return L;
+}
+function candsOf(n, i, c) { const k = `${n}:${i}`; return [...new Set([ZC[k]?.[0], ZX[k]?.[0], ...(ZY[c] || []), OV[k]].filter(Boolean))]; }
+function checkView() {
+  const L = doubtList(), at = Math.min(checkAt, Math.max(L.length - 1, 0)), it = L[at];
+  const head = `${bar("聽音核對")}<p class="sans muted" style="font-size:.9rem;margin:0 0 8px">開著<a href="${YT}">法鼓山楞嚴咒早課影片</a>聽。只列最不確定的字（${L.length} 個），聽到第幾句，就點哪個讀音。聽不出來就按「略過」。</p>`;
+  if (!it) return head + `<div class="card sans" style="text-align:center">沒有待核對的字了。</div>`;
+  const tx = [...JU[it.n - 1]].map((ch, i) => i === it.i ? `<b style="color:var(--cin);border-bottom:2px solid var(--cin)">${ch}</b>` : ch).join("");
+  return head + `<div class="card sans"><div class="muted" style="font-size:.85rem">第 ${at + 1}／${L.length} 個　‧　第 ${it.n} 句，第 ${it.i + 1} 字</div>
+    <div style="font:1.6rem/1.8 var(--rare);margin:.4rem 0;letter-spacing:.06em">${tx}</div>
+    <div class="cands" style="display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0">${candsOf(it.n, it.i, it.c).map(z => `<button class="btn" data-pick="${esc(z)}" style="font-size:1.2rem;min-width:84px">${esc(z)}</button>`).join("")}</div>
+    <div class="grid2"><button class="btn" id="ckprev" ${at === 0 ? "disabled" : ""}>‹ 上一個</button><button class="btn" id="cknext">略過 ›</button></div></div>`;
+}
+function bindCheck() {
+  const L = doubtList(), it = L[Math.min(checkAt, Math.max(L.length - 1, 0))];
+  document.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { if (!it) return; const z = b.dataset.pick; S.fix[it.k] = z; save(); render(); });
+  const nx = document.getElementById("cknext"), pv = document.getElementById("ckprev");
+  nx && (nx.onclick = () => { checkAt++; render(); });
+  pv && (pv.onclick = () => { checkAt = Math.max(0, checkAt - 1); render(); });
+}
+
 /* ---------- 紀錄 ---------- */
 function recordView() {
   const ks = Object.keys(S.days).filter(k => status(k));
@@ -461,7 +487,7 @@ function bindSettings() {
 function render() {
   tone(); applyType();
   const app = document.getElementById("app");
-  const v = {home: homeView, read: readView, memo: memoView, record: recordView, settings: settingsView}[view] || homeView;
+  const v = {home: homeView, read: readView, memo: memoView, record: recordView, settings: settingsView, check: checkView}[view] || homeView;
   app.innerHTML = v();
   app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
   if (view === "home") document.getElementById("start").onclick = () => {
@@ -473,6 +499,7 @@ function render() {
   if (view === "read") bindRead();
   if (view === "memo") bindMemo();
   if (view === "settings") bindSettings();
+  if (view === "check") bindCheck();
 }
 view = location.hash.slice(1) || "home";
 render();
