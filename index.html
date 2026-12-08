@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b2a4a">
 <title>定課櫃・首頁</title>
-<meta name="claude:search" content="定課櫃：每日定課的首頁，畫成一片會隨時辰變色的天空（清晨、白天、黃昏、夜晚）。每項定課是天上一顆發光的天體，輕輕浮動，點一下進入；今天點過的會亮起光環並蓋一枚小朱印，全部做完時地平線泛起暖光。底下有山影，可進入整理新增或移除。也可稱為天空首頁、launcher、課誦入口。">
+<meta name="claude:search" content="定課櫃：每日定課的首頁，畫成一片會隨時辰變色的天空（清晨、白天、黃昏、夜晚）。每項定課是天上一朵輕輕浮動的雲，點一下進入；今天點過的雲會泛起暖光並蓋一枚小朱印，全部做完時地平線泛起暖光。底下有山影，可進入整理新增或移除。也可稱為天空首頁、launcher、課誦入口。">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
@@ -19,37 +19,31 @@ body[data-t="night"]{--s1:#0e1735;--s2:#1c2b5a;--s3:#33467a;--hill:#0c1428;--sta
   background-image:radial-gradient(1.5px 1.5px at 12% 14%,#fff,transparent),radial-gradient(1px 1px at 30% 8%,#fff,transparent),radial-gradient(1.5px 1.5px at 62% 18%,#fff,transparent),
   radial-gradient(1px 1px at 82% 9%,#fff,transparent),radial-gradient(1px 1px at 92% 28%,#fff,transparent),radial-gradient(1.5px 1.5px at 8% 38%,#fff,transparent),radial-gradient(1px 1px at 48% 30%,#fff,transparent)}
 .app{position:relative;max-width:480px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding:max(24px,env(safe-area-inset-top)) 24px max(18px,env(safe-area-inset-bottom))}
-.hero{display:flex;flex-direction:column;align-items:center;gap:8px}
-.rings{position:relative;width:min(220px,58vw);aspect-ratio:1}
-.rings svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
-.rings .tr{fill:none;stroke:rgba(255,255,255,.2);stroke-width:9}
-.rings .pg{fill:none;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.3,.9,.3,1);filter:drop-shadow(0 0 5px var(--gl))}
-.mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.mid .d{font-size:3.2rem;font-weight:200;line-height:1}
-.mid .z{font:700 .95rem "Kaiti TC","STKaiti","Songti TC",serif;letter-spacing:.3em;min-height:1.3em;text-shadow:0 0 10px rgba(255,214,150,.9)}
-.when{font-size:.88rem;letter-spacing:.1em;text-shadow:0 1px 6px rgba(0,0,0,.3)}
-.all .rings{animation:breath 3s ease-in-out infinite}
-@keyframes breath{50%{transform:scale(1.04)}}
+.head{display:flex;align-items:baseline;gap:14px}
+.head .d{font-size:4rem;font-weight:200;line-height:1}
+.head .t{display:flex;flex-direction:column;font-size:.92rem;letter-spacing:.08em;text-shadow:0 1px 6px rgba(0,0,0,.25)}
+.head .t b{font-weight:500;letter-spacing:.3em;font-size:1.05rem}
 .sky{flex:1;display:flex;flex-direction:column;gap:6px;padding:22px 0 150px}
-.body{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:132px;color:#fff;text-decoration:none}
-.slot{position:relative;width:132px;margin-left:var(--ml)}
-.orb{position:relative;width:96px;height:96px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 34% 30%,var(--hi),var(--lo) 72%);box-shadow:0 0 28px 6px var(--glow),inset -8px -10px 18px rgba(0,0,0,.2);
-  animation:bob 5s ease-in-out infinite;animation-delay:var(--dl);transition:box-shadow .4s,transform .15s}
+.body{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:150px;color:#fff;text-decoration:none}
+.slot{position:relative;width:150px;margin-left:var(--ml)}
+.cloud{position:relative;width:150px;height:92px;margin:0 auto;display:flex;align-items:center;justify-content:center;
+  animation:bob 5s ease-in-out infinite;animation-delay:var(--dl);transition:transform .15s,filter .4s;filter:drop-shadow(0 6px 10px rgba(30,50,90,.25))}
 @keyframes bob{50%{transform:translateY(-8px)}}
-.body:active .orb{transform:scale(.92)}
-.body:focus-visible{outline:none}.body:focus-visible .orb{outline:3px solid #fff;outline-offset:6px}
-.orb .ch{font:700 2rem "Kaiti TC","STKaiti","Songti TC",serif;color:rgba(255,255,255,.92);text-shadow:0 1px 3px rgba(0,0,0,.3)}
-.done .orb{box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 50px 16px var(--glow),inset -8px -10px 18px rgba(0,0,0,.2)}
-.seal{position:absolute;right:-6px;bottom:2px;width:30px;height:30px;border:2px solid #c0392b;color:#c0392b;background:#fff3ea;border-radius:5px;transform:rotate(-8deg) scale(0);
+.cloud svg{position:absolute;inset:0;width:100%;height:100%}
+.cloud path{fill:var(--cf);transition:fill .4s}
+.body:active .cloud{transform:scale(.94)}
+.body:focus-visible{outline:none}.body:focus-visible .cloud{outline:3px solid #fff;outline-offset:6px;border-radius:30px}
+.cloud .ch{position:relative;top:6px;font:700 1.9rem "Kaiti TC","STKaiti","Songti TC",serif;color:var(--ct);letter-spacing:.05em}
+.done .cloud{filter:drop-shadow(0 0 16px var(--glow)) drop-shadow(0 6px 10px rgba(30,50,90,.2))}
+.seal{position:absolute;right:6px;bottom:4px;width:30px;height:30px;border:2px solid #c0392b;color:#c0392b;background:#fff3ea;border-radius:5px;transform:rotate(-8deg) scale(0);
   display:flex;align-items:center;justify-content:center;font:700 .95rem "Kaiti TC","STKaiti",serif;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .done .seal{transform:rotate(-8deg) scale(1)}
 .nm{font-size:.95rem;letter-spacing:.1em;text-align:center;text-shadow:0 1px 5px rgba(0,0,0,.45);overflow-wrap:anywhere;line-height:1.25}
 .del{position:absolute;left:4px;top:-6px;z-index:3;width:44px;height:44px;border:0;background:none;display:none;cursor:pointer;padding:0}
 .del::before{content:"✕";position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;background:#eee;color:#333;font-size:.85rem;line-height:28px;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .editing .del{display:block}
-.editing .orb{outline:2px dashed rgba(255,255,255,.7);outline-offset:6px}
-.addslot .orb{background:rgba(255,255,255,.12);box-shadow:none;border:2px dashed rgba(255,255,255,.6);font-size:2rem;font-weight:200;animation:none;cursor:pointer}
+.editing .cloud{outline:2px dashed rgba(255,255,255,.7);outline-offset:6px;border-radius:30px}
+.addslot .cloud{animation:none;filter:none}.addslot .cloud path{fill:rgba(255,255,255,.14);stroke:rgba(255,255,255,.7);stroke-width:2;stroke-dasharray:6 5}.addslot .ch{font-size:2rem;font-weight:200;color:#fff}
 button.body{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 /* 山影與地平線 */
 .hills{position:fixed;left:0;right:0;bottom:0;height:150px;pointer-events:none}
@@ -72,13 +66,13 @@ dialog .err{color:#b3261e;font-size:.85rem;margin:6px 0 0;min-height:1.2em}
 dialog .row{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 .btn{height:42px;padding:0 20px;border:0;border-radius:21px;background:none;color:#9b3a2c;font:inherit;font-weight:600;cursor:pointer}
 .btn.main{background:#9b3a2c;color:#fff}
-@media(prefers-reduced-motion:reduce){.orb,.all .rings{animation:none}body,.stars,.seal,.rings .pg{transition:none}}
+@media(prefers-reduced-motion:reduce){.cloud{animation:none}body,.stars,.seal{transition:none}}
 </style>
 </head>
 <body data-t="day">
 <div class="stars"></div>
 <div class="app" id="app">
-  <header class="hero"><div class="rings"><svg id="rg" viewBox="0 0 200 200" aria-hidden="true"></svg><div class="mid"><div class="d" id="dd"></div><div class="z" id="zn"></div></div></div><div class="when" id="when"></div></header>
+  <header class="head"><div class="d" id="dd"></div><div class="t"><b>今日定課</b><span id="when"></span></div></header>
   <main class="sky icons" id="sky"></main>
 </div>
 <div class="glow"></div>
@@ -104,7 +98,7 @@ var DEFAULTS=[
 ];
 var KEY="dq.cabinet.v3", DONE="dq.done.v1";
 /* 天體色：[高光, 暗部, 光暈] */
-var ORB=[["#fff4d2","#e8a23a","rgba(255,196,90,.7)"],["#f3f6ff","#8d9ad0","rgba(190,205,255,.65)"],["#ffd9d0","#d9705f","rgba(255,150,130,.65)"],["#d8f3df","#4f9a74","rgba(140,230,180,.6)"],["#e6dcff","#7a63b8","rgba(190,165,255,.65)"]];
+var ORB=[["#fff6e2","#c0771d","rgba(255,196,90,.9)"],["#f2f5ff","#4f5fa8","rgba(190,205,255,.9)"],["#fff0ee","#b5463a","rgba(255,150,130,.9)"],["#eefaf1","#2f7a55","rgba(140,230,180,.85)"],["#f4efff","#5d48a0","rgba(190,165,255,.9)"]];
 var MAP={guanyin:1,lengyan:0};
 var $=function(s){return document.querySelector(s)};
 var editing=false,state=load();
@@ -127,26 +121,16 @@ function render(){
     var ml=[0,52,18,70,30][i%5];
     return '<div class="slot" style="--ml:'+ml+'%;"><div class="'+(dn?'done':'')+'">'+
       '<a class="body" data-k="'+esc(it.id||it.url)+'" href="'+esc(it.url)+'" target="_blank" rel="noopener"'+(editing?' tabindex="-1" aria-disabled="true"':'')+'>'+
-      '<span class="orb" style="--hi:'+c[0]+';--lo:'+c[1]+';--glow:'+c[2]+';--dl:-'+(i*1.3)+'s"><span class="ch">'+esc(Array.from(it.name)[0])+'</span><span class="seal">圓</span></span>'+
+      '<span class="cloud" style="--cf:'+c[0]+';--ct:'+c[1]+';--glow:'+c[2]+';--dl:-'+(i*1.3)+'s"><svg viewBox="0 0 160 96" aria-hidden="true"><path d="M40 82C18 82 6 70 8 54c2-14 14-22 28-20C40 18 54 8 72 10c14 2 24 10 28 22 18-6 38 4 40 22 2 16-10 28-28 28z"/></svg><span class="ch">'+esc(Array.from(it.name)[0])+'</span><span class="seal">圓</span></span>'+
       '<span class="nm">'+esc(it.name)+(dn?'<span class="sr" style="position:absolute;left:-9999px">（今天已進入）</span>':'')+'</span></a>'+
       '<button class="del" type="button" data-i="'+i+'" aria-label="移除'+esc(it.name)+'"></button></div></div>';
   }).join('');
-  if(editing)h+='<div class="slot addslot" style="--ml:'+[0,52,18,70,30][state.items.length%5]+'%"><button class="body" id="addBtn" type="button"><span class="orb">＋</span><span class="nm">新增</span></button></div>';
+  if(editing)h+='<div class="slot addslot" style="--ml:'+[0,52,18,70,30][state.items.length%5]+'%"><button class="body" id="addBtn" type="button"><span class="cloud"><svg viewBox="0 0 160 96" aria-hidden="true"><path d="M40 82C18 82 6 70 8 54c2-14 14-22 28-20C40 18 54 8 72 10c14 2 24 10 28 22 18-6 38 4 40 22 2 16-10 28-28 28z"/></svg><span class="ch">＋</span></span><span class="nm">新增</span></button></div>';
   $("#sky").innerHTML=h;
-  drawRings(ds);
   $("#sky").classList.toggle("editing",editing);
   $("#editBtn").textContent=editing?"完　成":"整理";
   document.body.classList.toggle("all",all&&!editing);
   $("#msg").textContent=editing?"點 ✕ 移除，或新增":"";
-}
-function drawRings(ds){
-  var n=Math.min(state.items.length,6),g="",done=0;
-  state.items.slice(0,6).forEach(function(it,i){
-    var oi=MAP[it.id]!==undefined?MAP[it.id]:(i+2)%ORB.length,c=ORB[oi],r=92-i*(n>4?12:15),L=2*Math.PI*r,dn=ds.indexOf(it.id||it.url)>=0;if(dn)done++;
-    g+='<circle class="tr" cx="100" cy="100" r="'+r+'"/><circle class="pg" cx="100" cy="100" r="'+r+'" stroke="'+c[1]+'" style="--gl:'+c[2]+';stroke:'+c[0]+'" stroke-dasharray="'+L.toFixed(1)+'" stroke-dashoffset="'+(dn?0:L).toFixed(1)+'"/>';
-  });
-  $("#rg").innerHTML=g;
-  $("#zn").textContent=(n&&done===n&&!editing)?"圓滿":"";
 }
 $("#sky").addEventListener("click",function(e){
   var d=e.target.closest(".del");
