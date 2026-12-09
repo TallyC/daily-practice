@@ -1,3 +1,17 @@
+# daily-practice
+
+每日定課工具，各自獨立，各有各的資料夾與網址（GitHub Pages）：
+
+| 路徑 | 內容 |
+|---|---|
+| `/` | 首頁「定課櫃」：天空與雲朵，點雲進入各定課 |
+| `/lengyan/` | 楞嚴咒・定課（下方說明） |
+| `old/` | 首頁的舊版設計（3D 經書架、Google Books 風、手機桌面風） |
+
+新增工具：建一個資料夾放自己的 `index.html`，再到首頁 `index.html` 的 `DEFAULTS` 加一筆。
+
+---
+
 # 楞嚴咒・早課
 
 大佛頂首楞嚴神咒的誦念、背誦與每日定課工具（純前端，無需安裝）。
@@ -19,7 +33,7 @@
 
 ```sh
 python3 tools/extract_lengyan.py T19n0945.xml data/lengyan.json   # 從 CBETA 取經文，內建 427 句、2620 字檢查
-python3 tools/build.py                                            # 嵌入 tools/template.html，輸出 index.html
+python3 tools/build.py                                            # 嵌入 tools/template.html，輸出 lengyan/index.html
 ```
 
 舊版（通用習慣追蹤）在提交 `7a2fca1`。
