@@ -86,3 +86,34 @@ def title_of(div):
         if ln(c) == "head":
             return "".join(c.itertext()).strip()
     return ""
+
+
+def head_of(div):
+    """品名：優先取 head（含「第幾」），沒有再取 mulu。"""
+    for e in div.iter():
+        if ln(e) == "head":
+            s = re.sub(r"\s+", "", "".join(e.itertext()))
+            if s: return s
+    return title_of(div)
+
+def blocks_juan(root_body):
+    """依文件順序走一遍，回傳 [(div, [(juan, block), ...]), ...]。juan 取自 milestone unit=juan。"""
+    cur = [0]; res = []
+    def walk(el, sink):
+        for c in el:
+            n = ln(c)
+            if n == "milestone" and c.get("unit") == "juan":
+                cur[0] = int(c.get("n"))
+            elif n in ("p", "lg"):
+                tmp = []; blocks(_Wrap(c), tmp)
+                for b in tmp: sink.append((cur[0], b))
+            elif n == "div":
+                s2 = []; res.append((c, s2)); walk(c, s2)
+            elif n in ("body", "back"):
+                walk(c, sink)
+    walk(root_body, [])
+    return res
+
+class _Wrap(list):
+    """讓 blocks() 能處理單一 p / lg 元素。"""
+    def __init__(self, e): super().__init__([e])

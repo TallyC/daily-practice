@@ -25,42 +25,44 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--cin);outline-o
 .link{background:none;border:0;min-height:44px;min-width:44px;padding:0 .6em;color:var(--muted);letter-spacing:.1em}
 .btn{min-height:52px;padding:.5rem 1.1rem;border:1px solid var(--rule);background:var(--card);border-radius:6px}
 .btn.main{background:var(--btn);border-color:var(--btn);color:var(--btnink);letter-spacing:.3em;font-size:1.1rem}
-.btn:disabled{opacity:.45}
+.btn:disabled{opacity:.6;border-style:dashed}
 .small{font-size:13px;color:var(--muted)}
+.stack{display:flex;flex-direction:column;align-items:center}
+.stack span{display:block}
 /* 書皮 */
 .cover{flex:1;display:flex;flex-direction:column;position:relative}
 .cover .spine{position:absolute;left:0;top:0;bottom:0;width:22px;background:var(--cloth2)}
 .cover .fold{position:absolute;left:46px;top:0;bottom:0;width:1px;background:rgba(255,255,255,.12)}
 .cover .body{flex:1;position:relative;min-height:420px}
-.label{position:absolute;right:13%;top:max(64px,env(safe-area-inset-top));min-height:300px;max-height:440px;padding:26px 14px;background:#f3eee2;color:#2b2a26;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.label{position:absolute;right:13%;top:max(56px,env(safe-area-inset-top));padding:28px 16px;min-width:112px;background:#f3eee2;color:#2b2a26;display:flex;align-items:flex-start;justify-content:center;gap:14px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
 [data-tone=night] .label{background:#e9e2d0}
-.label h1{margin:0;font-weight:500;font-size:44px;line-height:1.28;writing-mode:vertical-rl;letter-spacing:.05em}
-.label .sub{font-size:13px;line-height:1.3;color:#6b6558;writing-mode:vertical-rl;letter-spacing:.1em}
+.label h1{margin:0;font-weight:500;line-height:1.28;font-size:var(--tf,44px)}
+.label .sub{font-size:13px;line-height:1.3;color:#6b6558;padding-top:6px}
 .cover .when{position:absolute;left:62px;right:20px;bottom:18px;font-size:13px;letter-spacing:.12em;color:var(--onc)}
 .cover .foot{padding:0 24px max(14px,env(safe-area-inset-bottom)) 46px;display:flex;flex-direction:column;gap:4px}
 .cover .open{min-height:56px;width:100%;border:0;border-radius:6px;background:#f3eee2;color:#2b2a26;font-size:1.25rem;letter-spacing:.4em;padding-left:.4em}
 [data-tone=night] .cover .open{background:#e9e2d0}
 .cover .nav{display:flex;justify-content:center;gap:4px}
 .cover .nav .link{color:var(--onc);letter-spacing:.25em}
-.cover .note{text-align:center;color:var(--onc);font-size:12px;opacity:.9;margin:0;padding-bottom:4px}
+.cover .note{text-align:center;color:var(--onc);font-size:13px;margin:0;padding-bottom:4px;line-height:1.5}
 /* 書架 */
 .shelf h1{font-weight:500;font-size:1.3rem;letter-spacing:.3em;margin:6px 0 12px}
 .shelf a.row{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 12px;margin-bottom:8px;border:1px solid var(--rule);background:var(--card);border-radius:6px;color:inherit;text-decoration:none}
 .shelf .row b{font-weight:500;font-size:1.15rem;letter-spacing:.12em}
-.shelf .row .by{display:block;font-size:12.5px;color:var(--muted)}
+.shelf .row .by{display:block;font-size:13px;color:var(--muted)}
 .shelf .row .pg{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
 /* 頂列 */
 .top{display:flex;align-items:center;gap:6px;padding-bottom:6px;border-bottom:1px solid var(--rule);margin-bottom:8px}
 .top select{flex:1;min-width:0;min-height:44px;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:0 .4rem}
 .top .t{flex:1;text-align:center;letter-spacing:.15em}
-.sheetnote{font-size:13px;color:var(--cin);margin:0 0 6px}
+details summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 /* 經文 */
 .chant{font-size:var(--fs,26px);line-height:var(--lh,2);letter-spacing:.05em;text-align:justify}
 .chant .blk{margin:0 0 .7em}
 .chant .v{padding-inline-start:1em}
 .chant .v .ju{display:block}
-.chant.vertical{width:100%;writing-mode:vertical-rl;height:min(62svh,32rem);overflow-x:auto;overflow-y:hidden;padding:.2rem .6rem;border-block:1px solid var(--rule);text-align:start}
-.chant.vertical .blk{margin:0 0 0 1.1em;text-indent:0}
+.chant.vertical{width:100%;writing-mode:vertical-rl;height:calc(100svh - 236px);min-height:300px;overflow-x:auto;overflow-y:hidden;padding:.2rem .6rem;border-block:1px solid var(--rule);text-align:start}
+.chant.vertical .blk{margin:0 0 0 .7em;text-indent:0}
 .chant.vertical .v{padding:0}
 .chant .sp{display:inline-block;inline-size:.5em}
 .chant .c{display:inline-block;white-space:nowrap;inline-size:calc(var(--n,1) * 1.02em);line-height:1.2;letter-spacing:0}
@@ -68,10 +70,11 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--cin);outline-o
 .chant.mask .ju:not(.show){color:transparent;background:var(--rule);border-radius:3px;text-shadow:none}
 .chant .ju.cur{background:rgba(155,58,44,.12)}
 .chant.mask .ju.cur:not(.show){background:var(--rule)}
-.bar{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 0 4px;background:var(--paper);border-top:1px solid var(--rule);margin-top:auto}
+.bar{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 0 4px;background:var(--paper);border-top:1px solid var(--rule);margin-top:auto;box-shadow:0 -10px 10px -8px var(--paper)}
 .bar .btn{flex:1;padding:.5rem .4rem;white-space:nowrap;font-size:.95rem}
-.bar .btn.main{flex:1.7;letter-spacing:.12em}
-.foot1{margin:8px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
+.bar .btn.main{flex:2;letter-spacing:.1em}
+.foot1{margin:6px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+.hint{margin:0 0 4px;font-size:13px;color:var(--muted);text-align:center}
 /* 選單與對話 */
 .sheet,.dlg{position:fixed;z-index:20;left:0;right:0}
 .scrim{position:fixed;inset:0;background:rgba(20,20,18,.4);z-index:19}
@@ -87,10 +90,10 @@ input[type=range]{flex:1.4;accent-color:var(--cin);height:44px}
 .dlg h3{margin:0 0 8px;font-weight:500;font-size:1.15rem;letter-spacing:.1em}
 .dlg p{margin:0 0 8px}
 h2{font-size:1.05rem;font-weight:500;letter-spacing:.2em;margin:18px 0 6px}
-textarea{width:100%;min-height:6rem;font:12px/1.4 ui-monospace,monospace;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:8px}
+textarea{width:100%;min-height:6rem;font:13px/1.4 ui-monospace,monospace;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:8px}
 .card2{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:12px 14px;margin-bottom:10px}
 .dots{display:flex;gap:6px}
-.dots span{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+.dots span{flex:1;text-align:center;font-size:13px;color:var(--muted)}
 .dots i{display:block;height:28px;margin-bottom:2px;border:1px solid var(--rule);border-radius:4px}
 .dots i.on{background:var(--cin);border-color:var(--cin)}
 .toast{position:fixed;left:18px;right:18px;top:max(12px,env(safe-area-inset-top));margin:0 auto;max-width:360px;text-align:center;background:var(--ink);color:var(--paper);padding:.6rem 1rem;border-radius:4px;font:.95rem system-ui,sans-serif;z-index:30}
@@ -106,6 +109,7 @@ textarea{width:100%;min-height:6rem;font:12px/1.4 ui-monospace,monospace;backgro
 "use strict";
 const D = JSON.parse(document.getElementById("data").textContent), SU = D.sutras, ORDER = D.order;
 const VER = "V-1.000", UPDATES = ["2026-12-09　初版：心經、金剛經、普門品、地藏經、淨行品、法句經、法華經"];
+const UNIT = id => SU[id].unit, DONE = id => ({"分": "誦完此分", "品": "誦完此品", "遍": "誦完一遍"}[SU[id].unit]);
 const KEY = "sutra-v1";
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
@@ -116,7 +120,7 @@ const defaults = () => ({set: {vertical: true, size: 26, lead: 2, tone: "auto"},
 let S;
 try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || "{}")); S.set = Object.assign(defaults().set, S.set); } catch (e) { S = defaults(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-let view = "home", sid = "heart", seg = 0, mask = false, menu = false, dlg = false;
+let view = "home", sid = "heart", seg = 0, mask = false, menu = false, ask = null;
 function doneToday(id) { const d = S.days[today()]; return (d && d[id]) || []; }
 function mark(id, i, on) {
   const d = S.days[today()] = S.days[today()] || {}, a = d[id] = d[id] || [];
@@ -160,73 +164,84 @@ function chantHtml(s) { return s.blocks.map(b => `<p class="blk${b.v ? " v" : ""
 /* 畫面 */
 function homeView() {
   const rows = ORDER.map(id => { const u = SU[id], n = u.segments.length, d = doneToday(id).length;
-    return `<a class="row sans" href="#${id}"><div><b>${u.short}</b><span class="by">${u.by}</span></div><span class="pg">${d ? `今日 ${d}／${n}` : `${n} 段`}</span></a>`; }).join("");
+    return `<a class="row sans" href="#${id}"><div><b>${u.short}</b><span class="by">${u.by_short}</span></div><span class="pg">${d ? `今日${d}／${n}${u.unit}` : (n > 1 ? `共${n}${u.unit}` : "一遍")}</span></a>`; }).join("");
   return `<div class="shelf"><div class="top sans"><span class="t" style="text-align:left;flex:1;font-size:1.1rem">經典課誦</span><button class="link" data-go="log">功課簿</button><button class="link" data-go="settings">設定</button></div>${rows}
-  <p class="foot1 sans">${footer()}</p></div>`;
+  <p class="foot1 sans">經文取自 CBETA 大正藏電子版，尚未與法鼓山課誦本核對。功課簿只存在這支手機。</p></div>`;
 }
-const footer = () => "經文取自 CBETA 大正藏電子版，尚未與法鼓山課誦本核對。紀錄只存在這支手機的瀏覽器。";
 function coverView() {
   const u = SU[sid], n = u.segments.length, d = doneToday(sid).length, dt = new Date();
-  const st = d >= n ? "今日圓滿" : `今日 ${d}／${n} 段`;
-  const t = [...u.short].length <= 4 ? u.short : u.short;
+  const st = n === 1 ? (d ? "今日已誦" : "今日未誦") : (d >= n ? "今日圓滿" : `今日${d}／${n}${u.unit}`);
+  const nm = [...(u.name.length > 8 ? u.short : u.name)], tf = nm.length <= 4 ? 46 : nm.length <= 6 ? 38 : 32;
+  const sub = [...u.by_short.replace(/\s+/g, "")];
+  const again = d >= n;
   return `<div class="cover"><div class="spine"></div><div class="fold"></div>
-  <div class="body"><div class="label"><div class="sub sans" aria-hidden="true">${esc(u.by.split("；")[0])}</div><h1 aria-label="${u.name}">${esc(u.name.length > 8 ? u.short : u.name)}</h1></div>
-  <div class="when sans">${dt.getMonth() + 1} 月 ${dt.getDate()} 日　‧　${st}</div></div>
-  <div class="foot"><button class="open" id="open">${d >= n ? "再誦一遍" : (S.last[sid] ? "接著翻開" : "翻開")}</button>
+  <div class="body"><div class="label"><div class="sub sans stack" aria-hidden="true">${sub.map(c => `<span>${esc(c)}</span>`).join("")}</div><h1 class="stack" style="--tf:${tf}px" aria-label="${esc(u.name)}">${nm.map(c => `<span>${esc(c)}</span>`).join("")}</h1></div>
+  <div class="when sans">${dt.getMonth() + 1}月${dt.getDate()}日　・　${st}</div></div>
+  <div class="foot"><button class="open" id="open">${again ? "從頭再誦" : (S.last[sid] ? "接著翻開" : "翻開")}</button>
   <div class="nav sans"><button class="link" data-go="home">書架</button><button class="link" data-go="log">功課簿</button><button class="link" data-go="settings">設定</button></div>
-  <p class="note sans">${esc(u.name)}．${esc(u.by.split("；")[0])}　‧　經文依大正藏，尚未與課誦本核對</p></div></div>`;
+  <p class="note sans">${esc(u.name)}　${esc(u.by)}<br>經文依大正藏，尚未與課誦本核對</p></div></div>`;
 }
 function readView() {
-  const u = SU[sid], s = u.segments[seg], dn = doneToday(sid), isDone = dn.includes(seg);
+  const u = SU[sid], s = u.segments[seg], dn = doneToday(sid), isDone = dn.includes(seg), n = u.segments.length;
   const opts = u.segments.map((x, i) => `<option value="${i}" ${i === seg ? "selected" : ""}>${esc(x.label)}${dn.includes(i) ? " ✓" : ""}</option>`).join("");
-  return `<div class="top sans"><button class="link" data-go="${sid}" aria-label="回封面">‹</button><select id="seg" aria-label="選擇段落">${opts}</select><button class="link" id="more" aria-label="更多設定">⋯</button></div>
-  <p class="sheetnote sans">${esc(u.name)}　${seg + 1}／${u.segments.length}　‧　尚未與課誦本核對</p>
+  return `<div class="top sans"><button class="link" data-go="${sid}" aria-label="回封面">‹</button><select id="seg" aria-label="選擇${u.unit === "遍" ? "段落" : u.unit}">${opts}</select><button class="link" id="more" aria-label="更多">⋯</button></div>
+  ${S.set.vertical ? `<p class="hint sans" id="hint">向左滑動，翻到下一欄</p>` : ""}
   <div class="chant ${S.set.vertical ? "vertical" : ""} ${mask ? "mask" : ""}" id="chant" lang="zh-Hant">${chantHtml(s)}</div>
-  <div class="bar sans"><button class="btn" id="prev" ${seg === 0 ? "disabled" : ""}>‹ 上段</button><button class="btn main" id="fin">${isDone ? "已誦完 ✓" : "誦完此段"}</button><button class="btn" id="next" ${seg === u.segments.length - 1 ? "disabled" : ""}>下段 ›</button></div>
+  <p class="foot1 sans">${esc(u.short)}　經文依大正藏，尚未與課誦本核對</p>
+  <div class="bar sans"><button class="btn" id="prev" ${seg === 0 ? "disabled" : ""}>‹ 上一${u.unit === "遍" ? "段" : u.unit}</button><button class="btn main" id="fin">${isDone ? "已誦完 ✓　再按取消" : DONE(sid)}</button><button class="btn" id="next" ${seg === n - 1 ? "disabled" : ""}>下一${u.unit === "遍" ? "段" : u.unit} ›</button></div>
   ${menu ? menuHtml() : ""}`;
 }
 function menuHtml() {
+  const u = SU[sid];
   return `<div class="scrim" id="scrim"></div><div class="sheet sans"><div class="wrap">
-  <div class="row2"><span class="l">排版</span><button class="chip" id="vt" aria-pressed="${S.set.vertical}">直書</button></div>
-  <div class="row2"><span class="l">遮字背誦（點一句翻開）</span><button class="chip" id="mk" aria-pressed="${mask}">遮字</button></div>
+  <div class="row2"><span class="l">排版</span><button class="chip" id="vt" aria-pressed="${S.set.vertical}">直書</button><button class="chip" id="ht" aria-pressed="${!S.set.vertical}">橫書</button></div>
+  <div class="row2"><span class="l">遮住經文，點一句看一句</span><button class="chip" id="mk" aria-pressed="${mask}">遮字</button></div>
   <div class="row2"><label for="fs">字大小</label><input id="fs" type="range" min="18" max="40" step="1" value="${S.set.size}"><span class="small">${S.set.size}</span></div>
-  <div class="row2"><label for="lh">${S.set.vertical ? "欄距" : "行距"}</label><input id="lh" type="range" min="1.2" max="2.8" step="0.1" value="${S.set.lead}"><span class="small">${S.set.lead}</span></div>
-  <div class="row2"><span class="l">日夜</span><button class="chip" data-tn="auto" aria-pressed="${S.set.tone === "auto"}">自動</button><button class="chip" data-tn="day" aria-pressed="${S.set.tone === "day"}">日</button><button class="chip" data-tn="night" aria-pressed="${S.set.tone === "night"}">夜</button></div>
+  <div class="row2"><label for="lh">行距</label><input id="lh" type="range" min="1.2" max="2.8" step="0.1" value="${S.set.lead}"><span class="small">${S.set.lead}</span></div>
+  <div class="row2"><span class="l">底色</span><button class="chip" data-tn="auto" aria-pressed="${S.set.tone === "auto"}">自動</button><button class="chip" data-tn="day" aria-pressed="${S.set.tone === "day"}">淺色</button><button class="chip" data-tn="night" aria-pressed="${S.set.tone === "night"}">深色</button></div>
+  <details><summary>關於這部經</summary><p class="small" style="margin:0 0 8px;line-height:1.7">${esc(u.note)}</p></details>
   <button class="btn" id="mclose" style="width:100%;margin-top:10px">收起</button></div></div>`;
 }
 function logView() {
   let h = `<div class="top sans"><button class="link" data-go="home" aria-label="回書架">‹</button><div class="t">功課簿</div><span style="width:44px"></span></div>`;
   const ds = []; for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); ds.push(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`); }
   const any = Object.keys(S.days).length;
-  if (!any) return h + `<div class="card2 sans" style="text-align:center;padding:26px 14px"><p style="margin:0">功課簿還是空的。</p><p class="small" style="margin:.4rem 0 0">誦完第一段，這裡會記上一筆。</p></div>`;
-  h += `<div class="card2 sans"><p class="small" style="margin:0 0 8px">近七日（有誦即上色）</p><div class="dots">${ds.map(k => { const d = S.days[k], on = d && Object.values(d).some(a => a.length); const dt = new Date(k.replace(/-/g, "/")); return `<span><i class="${on ? "on" : ""}"></i>${dt.getMonth() + 1}/${dt.getDate()}</span>`; }).join("")}</div></div>`;
-  h += ORDER.map(id => { const tot = ds.reduce((a, k) => a + ((S.days[k] && S.days[k][id]) || []).length, 0); return tot ? `<div class="card2 sans"><b>${SU[id].short}</b>　<span class="small">近七日誦完 ${tot} 段</span></div>` : ""; }).join("");
+  if (!any) return h + `<div class="card2 sans" style="text-align:center;padding:26px 14px"><p style="margin:0">功課簿還是空的。</p><p class="small" style="margin:.4rem 0 0">誦完第一次，這裡會記上一筆。</p></div>`;
+  h += `<div class="card2 sans"><p class="small" style="margin:0 0 8px">近七日（有誦就上色）</p><div class="dots">${ds.map(k => { const d = S.days[k], on = d && Object.values(d).some(a => a.length); const dt = new Date(k.replace(/-/g, "/")); return `<span><i class="${on ? "on" : ""}"></i>${dt.getMonth() + 1}/${dt.getDate()}</span>`; }).join("")}</div></div>`;
+  h += ORDER.map(id => { const tot = ds.reduce((a, k) => a + ((S.days[k] && S.days[k][id]) || []).length, 0); return tot ? `<div class="card2 sans"><b>${SU[id].short}</b>　<span class="small">近七日誦完${tot}${SU[id].unit}</span></div>` : ""; }).join("");
   return h + `<p class="small sans">只記錄自己的修持，不比較。</p>`;
 }
 function settingsView() {
   return `<div class="top sans"><button class="link" data-go="home" aria-label="回書架">‹</button><div class="t">設定</div><span style="width:44px"></span></div>
-  <h2>說明</h2><div class="card2 sans" style="font-size:15px;line-height:1.8"><p style="margin:0 0 6px">選一部經，按「翻開」，依段誦讀；誦完一段按「誦完此段」，就記入功課簿。</p><p style="margin:0 0 6px">右上「⋯」可改直書／橫書、字大小、欄距、日夜，並可遮字背誦。</p><p style="margin:0">經文來自 CBETA 電子佛典（大正新脩大藏經），不改字、不增刪，只去掉校勘註。尚未與法鼓山課誦本逐字核對，用字與標點可能不同。本工具不取代師長的指導。</p></div>
-  <h2>備份</h2><div class="card2 sans"><p class="small" style="margin:0 0 6px">進度只存在這個瀏覽器。換手機前請先複製備份文字。</p><textarea id="bk" aria-label="備份文字">${esc(JSON.stringify(S))}</textarea>
-  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="cp" style="flex:1">複製</button><button class="btn" id="rs" style="flex:1">貼上還原</button></div></div>
-  <h2>來源</h2><div class="card2 sans small" style="line-height:1.7">${ORDER.map(id => `${SU[id].short}：${SU[id].src.edition}（${SU[id].by}）`).join("<br>")}<br>授權：CC BY-NC-SA 4.0，限非營利使用。</div>
-  <h2>版本</h2><div class="card2 sans small">${VER}　‧　Tally.C<br>${UPDATES.join("<br>")}</div>`;
+  <h2>說明</h2><div class="card2 sans" style="font-size:15px;line-height:1.8"><p style="margin:0 0 6px">選一部經，按「翻開」，一品、一分或一遍誦完，就按「誦完」，記進功課簿。</p><p style="margin:0 0 6px">右上「⋯」可改直書或橫書、字大小、行距、底色，也能遮住經文背誦。</p><p style="margin:0 0 6px">經文取自 CBETA 電子佛典，不增不減，只拿掉學者的校註。標點是 CBETA 加的；分段依經本的卷、品、分。尚未和法鼓山課誦本逐字核對，您手邊的本子用字或標點可能不同。</p><p style="margin:0">本工具只收經文，不含開經偈、讚、迴向等儀文。不取代師長的指導。</p></div>
+  <h2>各經說明</h2>${ORDER.map(id => `<div class="card2 sans" style="font-size:14px;line-height:1.7"><b>${SU[id].short}</b>　${esc(SU[id].note)}</div>`).join("")}
+  <h2>備份</h2><div class="card2 sans"><p class="small" style="margin:0 0 6px">功課簿只存在這支手機。換手機前，按「複製備份」，存到備忘錄。還原時，把存好的文字貼進下面的框，再按「還原」。</p><textarea id="bk" aria-label="備份文字">${esc(JSON.stringify(S))}</textarea>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="cp" style="flex:1">複製備份</button><button class="btn" id="rs" style="flex:1">還原</button></div></div>
+  <h2>來源</h2><details class="card2 sans small" style="line-height:1.7"><summary>各經版本與授權</summary>${ORDER.map(id => `${SU[id].short}：${SU[id].src.edition}（${SU[id].by}）`).join("<br>")}<br>${esc(SU.diamond.fen)}<br>授權：CC BY-NC-SA 4.0，限非營利使用。</details>
+  <h2>版本</h2><div class="card2 sans small">${VER}　・　製作：Tally.C<br>${UPDATES.join("<br>")}</div>`;
 }
 function welcome() {
-  return `<div class="dlg" role="dialog" aria-modal="true" aria-label="使用說明"><div class="card sans"><h3>經典課誦</h3>
-  <p>選一部經，按「翻開」，依段誦讀。誦完一段按「誦完此段」，記入功課簿。</p>
-  <p>右上「⋯」可改直書／橫書、字大小，也能遮字背誦。</p>
-  <p>經文取自大正藏電子版，尚未與課誦本核對。紀錄只存在這支手機，不上傳。本工具不取代師長的指導。</p>
+  return `<div class="dlg" role="dialog" aria-modal="true" aria-label="使用說明"><div class="card sans" style="font-size:16px"><h3>經典課誦</h3>
+  <p>選一部經，按「翻開」，依經本的品或分誦讀。誦完按「誦完」，記進功課簿。</p>
+  <p>經文取自大正藏電子版，尚未和課誦本核對。功課簿只存在這支手機。不取代師長的指導。</p>
   <button class="btn main" id="wok" style="width:100%;margin-top:8px">知道了</button></div></div>`;
+}
+function askHtml() {
+  return `<div class="dlg" role="dialog" aria-modal="true" aria-label="確認"><div class="card sans" style="font-size:16px"><h3>${ask.title}</h3><p>${ask.body}</p>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="ano" style="flex:1">先不要</button><button class="btn main" id="ayes" style="flex:1;letter-spacing:.1em">${ask.yes}</button></div></div></div>`;
 }
 function render() {
   tone();
   document.body.classList.toggle("cv", view === "cover"); $("app").classList.toggle("cv", view === "cover");
   const v = {home: homeView, cover: coverView, read: readView, log: logView, settings: settingsView}[view];
-  $("app").innerHTML = v() + (view !== "cover" && view !== "read" ? "" : "") + (!S.seen ? welcome() : "");
+  $("app").innerHTML = v() + (view !== "cover" && view !== "read" ? "" : "") + (!S.seen ? welcome() : "") + (ask ? askHtml() : "");
   document.title = view === "read" || view === "cover" ? `${SU[sid].short}｜經典課誦` : "經典課誦";
   $("app").querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
   if (!S.seen) $("wok").onclick = () => { S.seen = true; save(); render(); };
-  if (view === "cover") $("open").onclick = () => { const u = SU[sid]; if (doneToday(sid).length >= u.segments.length) { u.segments.forEach((_, i) => mark(sid, i, false)); S.last[sid] = 0; save(); } go("read-" + sid); };
+  if (ask) { $("ano").onclick = () => { ask = null; render(); }; $("ayes").onclick = () => { const f = ask.fn; ask = null; f(); }; }
+  if (view === "cover") $("open").onclick = () => { const u = SU[sid];
+    if (doneToday(sid).length >= u.segments.length) { ask = {title: "從頭再誦", body: "今天已誦的紀錄會清掉，重新開始。要清掉嗎？", yes: "清掉重來", fn: () => { u.segments.forEach((_, i) => mark(sid, i, false)); S.last[sid] = 0; save(); go("read-" + sid); }}; render(); }
+    else go("read-" + sid); };
   if (view === "read") bindRead();
   if (view === "settings") bindSettings();
 }
@@ -241,20 +256,21 @@ function bindRead() {
     if (was) { mark(sid, seg, false); render(); return; }
     mark(sid, seg, true);
     if (doneToday(sid).length >= u.segments.length) { S.last[sid] = 0; save(); toast("今日圓滿"); go(sid); return; }
-    if (seg < u.segments.length - 1) { seg++; S.last[sid] = seg; save(); toast("已記下，接著下一段"); } else toast("已記下");
+    if (seg < u.segments.length - 1) { seg++; S.last[sid] = seg; save(); toast("已記下"); } else toast("已記下");
     render(); window.scrollTo(0, 0);
   };
   $("chant").addEventListener("click", e => { const j = e.target.closest(".ju"); if (!j) return;
     if (mask) j.classList.toggle("show"); document.querySelectorAll(".ju.cur").forEach(x => x.classList.remove("cur")); j.classList.add("cur"); });
   if (menu) {
     $("scrim").onclick = $("mclose").onclick = () => { menu = false; render(); };
-    $("vt").onclick = () => { S.set.vertical = !S.set.vertical; save(); render(); };
+    $("vt").onclick = () => { S.set.vertical = true; save(); render(); };
+    $("ht").onclick = () => { S.set.vertical = false; save(); render(); };
     $("mk").onclick = () => { mask = !mask; menu = false; render(); };
     $("fs").oninput = e => { S.set.size = +e.target.value; e.target.nextElementSibling.textContent = S.set.size; save(); tone(); };
     $("lh").oninput = e => { S.set.lead = +e.target.value; e.target.nextElementSibling.textContent = S.set.lead; save(); tone(); };
     document.querySelectorAll("[data-tn]").forEach(b => b.onclick = () => { S.set.tone = b.dataset.tn; save(); render(); });
   }
-  const c = $("chant"); if (c && S.set.vertical) c.scrollLeft = 0;
+  const c = $("chant"); if (c && S.set.vertical) { c.scrollLeft = 0; const h = $("hint"); c.addEventListener("scroll", () => { if (h) h.style.visibility = Math.abs(c.scrollLeft) < 8 ? "visible" : "hidden"; }); }
 }
 function bindSettings() {
   $("cp").onclick = () => { $("bk").select(); try { navigator.clipboard.writeText($("bk").value).then(() => toast("已複製"), () => toast("請長按文字自行複製")); } catch (e) { toast("請長按文字自行複製"); } };
