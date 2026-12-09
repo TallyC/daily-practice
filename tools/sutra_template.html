@@ -9,14 +9,14 @@
 <link rel="icon" type="image/png" href="__ICON180__">
 <link rel="apple-touch-icon" href="__ICON180__">
 <title>經典課誦</title>
-<meta name="claude:search" content="心經、金剛經、普門品、地藏經、淨行品、法句經、法華經的手機讀誦工具。直書經文，逐段誦完記下今日功課，可遮字背誦。風格如課誦本，紙色、墨字、朱紅與靛藍。經文取自大正藏電子版。">
+<meta name="claude:search" content="心經、金剛經、普門品、地藏經、淨行品、法句經、法華經的手機讀誦工具。直書經文，逐段誦完記下今日功課，可遮字背誦。風格如課誦本，紙色、墨字、朱紅與靛藍。經文取自 CBETA 電子佛典（以大正藏為底本）。">
 <style>
 :root{--paper:#f3eee2;--card:#faf6ec;--ink:#2b2a26;--muted:#5a5548;--rule:#d9d2c0;--cin:#9b3a2c;--btn:#9b3a2c;--btnink:#fffaf2;--cloth:#2b4558;--cloth2:#223846;--onc:#d3dde4}
 [data-tone=night]{--paper:#161b26;--card:#1d2330;--ink:#e8e2d0;--muted:#a9afbc;--rule:#343c4d;--cin:#e0907a;--btn:#7a2e24;--btnink:#f6e9df;--cloth:#1b2a35;--cloth2:#141f28;--onc:#b4c2cd}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--paper);color:var(--ink)}
 body.cv,body.cv html{background:var(--cloth)}
-body{font:18px/1.7 "Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU",serif;min-height:100svh}
+body{font:18px/1.7 "Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU","Noto Serif CJK TC","HanaMinB","BabelStone Han","TH-Tshyn-P1",serif;min-height:100svh}
 button,select{font:inherit;color:inherit;cursor:pointer}
 .sans{font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif}
 .app{max-width:560px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 18px max(14px,env(safe-area-inset-bottom))}
@@ -50,7 +50,9 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--cin);outline-o
 .shelf a.row{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 12px;margin-bottom:8px;border:1px solid var(--rule);background:var(--card);border-radius:6px;color:inherit;text-decoration:none}
 .shelf .row b{font-weight:500;font-size:1.15rem;letter-spacing:.12em}
 .shelf .row .by{display:block;font-size:13px;color:var(--muted)}
-.shelf .row .pg{margin-left:auto;min-width:5.5em;text-align:right;font-size:13px;color:var(--muted);white-space:nowrap}
+.shelf .row .pg{margin-left:auto;min-width:5.5em;text-align:right;font-size:13px;line-height:1.5;color:var(--muted);white-space:nowrap}
+.shelf .row .pg em{display:block;font-style:normal}
+.shelf .row .pg em.on{color:var(--cin)}
 /* 頂列 */
 .top{display:flex;align-items:center;gap:6px;padding-bottom:6px;border-bottom:1px solid var(--rule);margin-bottom:8px}
 .top select{flex:1;min-width:0;min-height:44px;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:0 .4rem}
@@ -74,8 +76,10 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 .bar .btn{flex:1;padding:.5rem .4rem;white-space:nowrap;font-size:.95rem}
 .bar .btn.main{flex:2;letter-spacing:.1em}
 .foot1{margin:6px 0 0;text-align:center;font-size:13px;color:var(--muted)}
-.hint{margin:0 0 4px;font-size:13px;color:var(--muted);text-align:center}
-.prog{height:3px;background:var(--rule);margin:0 0 6px;border-radius:2px;overflow:hidden}
+.hint{margin:8px 0 4px;font-size:13px;color:var(--muted);text-align:center}
+.prog{position:sticky;top:0;z-index:5;height:3px;background:var(--rule);margin:0 0 6px;border-radius:2px;overflow:hidden}
+.chg{margin:6px 0 0;padding-left:1.2em}
+.chg li{margin:0 0 2px}
 .prog i{display:block;height:100%;width:0;background:var(--cin)}
 .ttl{flex:1;min-width:0;text-align:center;letter-spacing:.08em;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 details summary{list-style:none}details summary::-webkit-details-marker{display:none}
@@ -169,9 +173,9 @@ function chantHtml(s) { return s.blocks.map(b => `<p class="blk${b.v ? " v" : ""
 /* 畫面 */
 function homeView() {
   const rows = ORDER.map(id => { const u = SU[id], n = u.segments.length, d = doneToday(id).length;
-    return `<a class="row sans" href="#${id}"><div><b>${u.short}</b><span class="by">${u.by_short}</span></div><span class="pg">${n === 1 ? (d ? "今日已誦" : "今日未誦") : (d ? `今日${d}／${n}${u.unit}` : `共${n}${u.unit}`)}</span></a>`; }).join("");
+    return `<a class="row sans" href="#${id}"><div><b>${u.short}</b><span class="by">${u.by_shelf || u.by_short}</span></div><span class="pg"><em>${n === 1 ? "一" + u.unit : `${n}${u.unit}`}</em><em class="${d ? "on" : ""}">${d ? (n === 1 || d >= n ? "今日已誦" : `今日誦${d}${u.unit}`) : "今日未誦"}</em></span></a>`; }).join("");
   return `<div class="shelf"><div class="top sans"><span class="t" style="text-align:left;flex:1;font-size:1.1rem">經典課誦</span><button class="link" data-go="log">功課簿</button><button class="link" data-go="settings">設定</button></div>${rows}
-  <p class="foot1 sans">經文取自 CBETA 電子佛典（以大正藏為底本），尚未與法鼓山課誦本核對。功課簿只存在這支手機。</p></div>`;
+  <p class="foot1 sans">經文取自 CBETA 電子佛典（以大正藏為底本），尚未和法鼓山課誦本核對。功課簿只存在這支手機。</p></div>`;
 }
 function coverView() {
   const u = SU[sid], n = u.segments.length, d = doneToday(sid).length, dt = new Date();
@@ -184,7 +188,7 @@ function coverView() {
   <div class="when sans">${dt.getMonth() + 1}月${dt.getDate()}日　・　${st}</div></div>
   <div class="foot"><button class="open" id="open">${again ? "從頭再誦" : (S.last[sid] ? "接著翻開" : "翻開")}</button>
   <div class="nav sans"><button class="link" data-go="home">書架</button><button class="link" data-go="log">功課簿</button><button class="link" data-go="settings">設定</button></div>
-  <p class="note sans">${esc(u.name)}　${esc(u.by)}<br>經文取自 CBETA，尚未與課誦本核對</p></div></div>`;
+  <p class="note sans">${esc(u.name)}　${esc(u.by)}<br>經文取自 CBETA，尚未和課誦本核對</p></div></div>`;
 }
 function readView() {
   const u = SU[sid], s = u.segments[seg], dn = doneToday(sid), isDone = dn.includes(seg), n = u.segments.length;
@@ -196,13 +200,18 @@ function readView() {
   return `<div class="top sans"><button class="link" data-go="${sid}" aria-label="回封面">‹</button>${n === 1 ? `<div class="ttl">${esc(s.label)}</div>` : `<select id="seg" aria-label="選擇${u.unit}">${opts}</select>`}<button class="link" id="more" aria-label="更多">⋯</button></div>
   <div class="prog" aria-hidden="true"><i id="pg"></i></div>${S.set.vertical ? `<p class="hint sans" id="hint">手指往右撥，接著讀左邊的下一欄</p>` : ""}
   <div class="chant ${S.set.vertical ? "vertical" : ""} ${mask ? "mask" : ""}" id="chant" lang="zh-Hant">${chantHtml(s)}</div>
-  <p class="foot1 sans">${esc(u.short)}　經文取自 CBETA，尚未與課誦本核對</p>
+  <p class="foot1 sans">${esc(u.short)}　經文取自 CBETA，尚未和課誦本核對</p>
   <div class="bar sans">${n > 1 ? `<button class="btn" id="prev" ${seg === 0 ? "disabled" : ""}>‹ 上一${u.unit}</button>` : ""}<button class="btn main" id="fin">${isDone ? "已誦完 ✓　再按取消" : DONE(sid)}</button>${n > 1 ? `<button class="btn" id="next" ${seg === n - 1 ? "disabled" : ""}>下一${u.unit} ›</button>` : ""}</div>
   ${menu ? menuHtml() : ""}`;
 }
-function noteHtml(u) {
+function noteHtml(u, full) {
   const c = u.changes || [];
-  return esc(u.note) + (c.length ? `<br>CBETA 校改了 ${c.length} 處，和大正藏原文不同：` + c.map(x => `${esc(x.cbeta)}（大正：${esc(x.taisho)}）`).join("、") + "。" : "");
+  let h = `<p style="margin:0 0 6px">${esc(u.note)}</p>`;
+  if (c.length) h += full
+    ? `<p style="margin:0">CBETA 校改了 ${c.length} 處，和大正藏原文不同（引號內是從校改處起的幾個字，方便找到位置）：</p><ul class="chg">` + c.map(x => `<li>${x.at ? esc(x.at) + "　" : ""}「${esc(x.ctx)}…」：CBETA 作「${esc(x.cbeta)}」，大正藏作${/^（/.test(x.taisho) ? esc(x.taisho) : "「" + esc(x.taisho) + "」"}</li>`).join("") + "</ul>"
+    : `<p style="margin:0 0 6px">CBETA 校改了 ${c.length} 處字，逐條列在「設定 › 各經說明」。</p>`;
+  if (!full) h += `<p style="margin:0">少數罕用字若顯示成方框，是手機字型沒有收這個字，不是經文缺字。</p>`;
+  return h;
 }
 function menuHtml() {
   const u = SU[sid];
@@ -212,7 +221,7 @@ function menuHtml() {
   <div class="row2"><label for="fs">字大小</label><input id="fs" type="range" min="18" max="40" step="1" value="${S.set.size}"><span class="small">${S.set.size}</span></div>
   <div class="row2"><label for="lh">行距</label><input id="lh" type="range" min="1.2" max="2.8" step="0.1" value="${S.set.lead}"><span class="small">${S.set.lead}</span></div>
   <div class="row2"><span class="l">底色</span><button class="chip" data-tn="auto" aria-pressed="${S.set.tone === "auto"}">自動</button><button class="chip" data-tn="day" aria-pressed="${S.set.tone === "day"}">淺色</button><button class="chip" data-tn="night" aria-pressed="${S.set.tone === "night"}">深色</button></div>
-  <details class="row2" style="display:block"><summary>關於這部經</summary><p class="small" style="margin:0 0 8px;line-height:1.7">${noteHtml(u)}</p></details>
+  <details class="row2" style="display:block"><summary>關於這部經</summary><div class="small" style="margin:0 0 8px;font-size:14px;line-height:1.7">${noteHtml(u)}</div></details>
   <button class="btn" id="mclose" style="width:100%;margin-top:10px">收起</button></div></div>`;
 }
 function logView() {
@@ -226,11 +235,11 @@ function logView() {
 }
 function settingsView() {
   return `<div class="top sans"><button class="link" data-go="home" aria-label="回書架">‹</button><div class="t">設定</div><span style="width:44px"></span></div>
-  <h2>說明</h2><div class="card2 sans" style="font-size:15px;line-height:1.8"><p style="margin:0 0 6px">選一部經，按「翻開」。誦完一品（或一分、一遍），按「誦完」，就記進功課簿。長的品會記住您讀到的位置，上方細線是進度。</p><p style="margin:0 0 6px">右上「⋯」可改直書或橫書、字大小、行距、底色，也能遮住經文背誦。</p><p style="margin:0 0 6px">經文取自 CBETA 電子佛典（以大正藏為底本），字句不增不減，只拿掉學者的校註；標點為 CBETA 所加；分段依經本的卷、品、分。CBETA 校改過少數字，和大正藏原文不同處列在「各經說明」。尚未和法鼓山課誦本逐字核對，您手邊的本子用字或標點可能不同。少數罕用字若顯示成方框，是手機字型沒有收這個字。</p><p style="margin:0">本工具只收經文，不含開經偈、讚、迴向等儀文。不取代師長的指導。</p></div>
-  <h2>各經說明</h2>${ORDER.map(id => `<details class="card2 sans" style="font-size:14px;line-height:1.7"><summary><b>${SU[id].short}</b></summary>${noteHtml(SU[id])}</details>`).join("")}
+  <h2>說明</h2><div class="card2 sans" style="font-size:15px;line-height:1.8"><p style="margin:0 0 6px">選一部經，按「翻開」。誦完一品（或一分、一遍），按「誦完」，就記進功課簿。長的品會記住您讀到的位置，上方細線是進度。</p><p style="margin:0 0 6px">右上「⋯」可改直書或橫書、字大小、行距、底色，也能遮住經文背誦。</p><p style="margin:0 0 6px">經文取自 CBETA 電子佛典（以大正藏為底本），字句不增不減，只拿掉學者的校註。標點是 CBETA 加的；分段依經本的卷、品、分。</p><p style="margin:0 0 6px">CBETA 校改過少數字，和大正藏原文不同的地方，逐條列在下面「各經說明」。</p><p style="margin:0 0 6px">尚未和法鼓山課誦本逐字核對，您手邊的本子用字或標點可能不同。少數罕用字若顯示成方框，是手機字型沒有收這個字。</p><p style="margin:0">本工具只收經文，不含開經偈、讚、迴向等儀文。不取代師長的指導。</p></div>
+  <h2>各經說明</h2>${ORDER.map(id => `<details class="card2 sans" style="font-size:14px;line-height:1.7"><summary><b>${SU[id].short}</b>${SU[id].changes.length ? `<span class="small">　校改 ${SU[id].changes.length} 處</span>` : ""}</summary>${noteHtml(SU[id], true)}</details>`).join("")}
   <h2>備份</h2><div class="card2 sans"><p class="small" style="margin:0 0 6px">功課簿只存在這支手機。換手機前，按「複製備份」，存到備忘錄。還原時，把存好的文字貼進下面的框，再按「還原」。</p><textarea id="bk" aria-label="備份文字">${esc(JSON.stringify(S))}</textarea>
   <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="cp" style="flex:1">複製備份</button><button class="btn" id="rs" style="flex:1">還原</button></div></div>
-  <h2>來源</h2><details class="card2 sans small" style="line-height:1.7"><summary>各經版本與授權</summary>${ORDER.map(id => `${SU[id].short}：${SU[id].src.edition}，CBETA 版本日期 ${SU[id].src.cbeta_date}（${SU[id].by}）`).join("<br>")}<br>${esc(SU.diamond.fen)}<br>CBETA 授權條款：限非營利使用，流通時須保留原檔頭（Available for non-commercial use when distributed with this header intact.）。</details>
+  <h2>來源</h2><details class="card2 sans small" style="line-height:1.7"><summary>各經版本與授權</summary>${ORDER.map(id => `${SU[id].short}：${SU[id].src.edition}，CBETA 版本日期 ${SU[id].src.cbeta_date}；譯者署名：${SU[id].by}`).join("<br>")}<br>${esc(SU.diamond.fen)}<br>CBETA 授權條款：限非營利使用，流通時須保留原檔頭（Available for non-commercial use when distributed with this header intact.）。</details>
   <h2>版本</h2><div class="card2 sans small">${VER}　・　製作：Tally.C<br>${UPDATES.join("<br>")}</div>`;
 }
 function welcome() {

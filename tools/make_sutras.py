@@ -134,17 +134,18 @@ S["dhammapada"] = {"name": "法句經", "short": "法句經", "by": "尊者法�
 
 EXTRA = {
  "heart": ("遍", "唐 玄奘 譯", "一卷，無分品。咒語 CBETA 版作「揭帝　揭帝　般羅揭帝　般羅僧揭帝　菩提　莎婆訶」（大正藏原作「菩提僧莎訶」，CBETA 依房山石經校改為「莎婆訶」）。通行課誦本作「揭諦揭諦　波羅揭諦　波羅僧揭諦　菩提薩婆訶」。誦讀請依所屬道場的課誦本。"),
- "diamond": ("分", "姚秦 鳩摩羅什 譯", "一卷。三十二分相傳為昭明太子所分，不是經文本身；分名取自後世註疏《金剛經會解了義》（CBETA 卍續藏 X25n0486）。大正藏本卷末另有附文咒語，不屬經文，未收；通行課誦本所附的真言也不在此。"),
+ "diamond": ("分", "姚秦 鳩摩羅什 譯", "一卷。三十二分相傳為昭明太子所分，不是經文本身；分名取自後世註疏《金剛經會解了義》（CBETA 卍續藏 X25n0486）。大正藏本卷末另附一段咒語，不屬經文，沒有收；通行課誦本所附的真言也沒有收。"),
  "pumen": ("遍", "鳩摩羅什・闍那崛多 譯", "取自法華經卷七（T262）。長行是姚秦 鳩摩羅什譯，其後的重頌（偈）是隋 闍那崛多譯，大正藏合為一品。"),
- "lotus": ("品", "姚秦 鳩摩羅什 譯", "七卷二十八品。含後人補入的提婆達多品與普門品重頌；不含明太祖御製序、弘傳序、附文、後序。陀羅尼品等咒語中的反切音注未收，只收咒字。"),
+ "lotus": ("品", "姚秦 鳩摩羅什 譯", "七卷二十八品。含後人補入的提婆達多品和普門品重頌；經前的明太祖序、弘傳序和經後的附文、後序都沒有收。陀羅尼品等咒語只收咒字，字旁標讀音的小字（反切）沒有收。"),
  "dizang": ("品", "唐 實叉難陀 譯", "上下二卷十三品。"),
  "jingxing": ("遍", "唐 實叉難陀 譯", "取自八十華嚴（T279）卷十四，通行課誦多用此本；六十華嚴的淨行品文字不同。"),
- "dhammapada": ("品", "吳 維祇難等 譯", "北傳《法句經》（T210），尊者法救撰集，維祇難等譯，上下二卷三十九品，與南傳 Dhammapada 的品次、偈數不同。各品開頭有解說的長行。不含序文。"),
+ "dhammapada": ("品", "吳 維祇難等 譯", "北傳《法句經》（T210），尊者法救撰集，維祇難等譯，上下二卷三十九品，和南傳 Dhammapada 的品次、偈數不同。各品開頭有解說的長行。不含序文。"),
 }
 S["pumen"]["segments"][0]["label"] = PUMEN_LABEL
 S["jingxing"]["segments"][0]["label"] = "淨行品第十一（八十華嚴卷十四）"
 for k, (u, bs, nt) in EXTRA.items():
     S[k]["unit"], S[k]["by_short"], S[k]["note"] = u, bs, nt
+S["pumen"]["by_shelf"] = "鳩摩羅什（長行）・闍那崛多（偈）"
 
 for k, v in S.items():
     n = sum(len(b["t"]) for s in v["segments"] for b in s["blocks"])
@@ -164,7 +165,24 @@ def cb_changes(fname, inside):
         if a is None or not inside(a): continue
         orig = [x for x in app if ln(x) == "rdg" and "wit.orig" in (x.get("wit") or "")]
         cb = text_of(lem[0]); tai = text_of(orig[0]) if orig else ""
-        res.append({"cbeta": cb, "taisho": tai.strip("\u3000") or "（無）"})
+        tai = tai.strip("\u3000")
+        if tai and any(0xF0000 <= ord(ch) for ch in tai): tai = "（大正藏用造字，無通用字）"
+        at = next((title_of(dv) for dv in anc_divs(a) if title_of(dv)), "")
+        res.append({"cbeta": cb, "taisho": tai or "（無）", "at": at, "ctx": ctx_after(a)})
+    return res
+SKIPCTX = {"note", "mulu", "head", "app", "rdg", "lem", "yin", "lb", "pb"}
+def ctx_after(a, n=6):
+    """錨點之後的前 n 個漢字（略過註、目錄、校勘），供使用者定位"""
+    buf = ""
+    for t in a.xpath("following::text()"):
+        par = t.getparent()
+        if any(ln(x) in SKIPCTX for x in [par] + list(par.iterancestors()) if not (t.is_tail and x is par)): continue
+        if any(ln(x) == "back" for x in par.iterancestors()): break
+        buf += "".join(re.findall(r"[\u3400-\u9fff\U00020000-\U0003ffff]", t))
+        if len(buf) >= n: break
+    return buf[:n]
+def _unused():
+    res = []
     return res
 def anc_divs(a):
     x, out = a.getparent(), []
