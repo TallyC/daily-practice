@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta id="themeColorMeta" name="theme-color" content="#F7F4EE" />
@@ -111,7 +111,7 @@
       border: none;
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 13px;
       cursor: pointer;
     }
 
@@ -149,8 +149,8 @@
     }
 
     .icon-btn {
-      width: 34px;
-      height: 34px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: none;
       background: transparent;
@@ -175,9 +175,10 @@
       border-radius: 3px;
       color: var(--cinnabar);
       font-family: var(--font-kaiti);
-      font-size: 12px;
+      font-size: 13px;
       letter-spacing: 0.12em;
-      padding: 3px 6px 3px 7px;
+      padding: 3px 10px 3px 11px;
+      min-height: 44px;
       line-height: 1.2;
       cursor: pointer;
       opacity: 0.85;
@@ -273,7 +274,8 @@
     .cat-tab {
       background: transparent;
       border: none;
-      padding: 2px 6px;
+      padding: 12px 10px;
+      min-height: 44px;
       font-family: var(--font-kaiti);
       font-size: calc(13px * var(--font-scale));
       letter-spacing: 0.16em;
@@ -346,6 +348,7 @@
     }
 
     .primary-btn {
+      min-height: 48px;
       background: var(--cinnabar);
       color: #F7F4EE;
       border: none;
@@ -455,7 +458,7 @@
 
     .modal-sub {
       margin: 0;
-      font-size: 12px;
+      font-size: 13px;
       color: var(--ink-muted);
       text-align: center;
     }
@@ -488,7 +491,7 @@
     }
 
     .dot-day {
-      font-size: 11px;
+      font-size: 13px;
       color: var(--ink-muted);
     }
 
@@ -525,7 +528,7 @@
       border-radius: 999px;
       padding: 7px 14px;
       font-family: var(--font-sans);
-      font-size: 12.5px;
+      font-size: 13px;
       cursor: pointer;
       transition: background-color 200ms ease;
     }
@@ -548,7 +551,7 @@
       color: var(--ink-primary);
     }
     .setting-sub {
-      font-size: 11.5px;
+      font-size: 13px;
       color: var(--ink-muted);
       margin-top: 2px;
     }
@@ -578,7 +581,7 @@
       border: 1px solid var(--ink-faint);
       border-radius: 8px;
       padding: 6px 10px;
-      font-size: 12px;
+      font-size: 13px;
       color: var(--ink-primary);
       font-family: var(--font-sans);
       outline: none;
@@ -600,7 +603,7 @@
     }
     .guide-p {
       margin: 0 0 6px;
-      font-size: 12.5px;
+      font-size: 13px;
       line-height: 1.7;
       color: var(--ink-muted);
     }
@@ -615,7 +618,7 @@
       flex-shrink: 0;
     }
     .version-tag {
-      font-size: 11px;
+      font-size: 13px;
       color: var(--ink-muted);
       opacity: 0.7;
     }
@@ -630,7 +633,7 @@
       color: var(--bg-paper);
       padding: 8px 16px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 13px;
       letter-spacing: 0.06em;
       opacity: 0;
       pointer-events: none;
@@ -641,6 +644,15 @@
       opacity: 0.92;
       transform: translateX(-50%) translateY(0);
     }
+
+    .home-note { margin: 8px 0 0; text-align: center; font-family: var(--font-sans); font-size: 13px; color: var(--ink-muted); }
+    .welcome { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(20,20,18,0.45); }
+    .welcome.show { display: flex; }
+    .welcome-card { max-width: 420px; width: 100%; background: var(--bg-paper); color: var(--ink-primary); border-radius: 8px; padding: 22px 20px 18px; font-family: var(--font-sans); font-size: 15px; line-height: 1.8; }
+    .welcome-card h3 { margin: 0 0 8px; font-family: var(--font-kaiti); font-weight: 500; font-size: 18px; letter-spacing: 0.1em; }
+    .welcome-card p { margin: 0 0 8px; }
+    .welcome-card button { width: 100%; min-height: 48px; margin-top: 8px; border: 0; border-radius: 6px; background: var(--cinnabar); color: #fffaf2; font: inherit; letter-spacing: 0.3em; cursor: pointer; }
+    @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
   </style>
 </head>
 <body>
@@ -689,6 +701,7 @@
       </div>
       <nav id="scriptureSwitcher" class="scripture-switcher" aria-label="選擇定課經書"></nav>
       <button id="startBtn" class="primary-btn" type="button">燃香展卷</button>
+      <p class="home-note">紀錄只存在本機，不上傳；不取代師長指導。</p>
     </footer>
   </main>
 
@@ -769,8 +782,18 @@
     </div>
 
     <div class="modal-footer">
-      <span class="version-tag">日課 v1.1.0</span>
+      <span class="version-tag">日課 v1.1.0・Tally.C</span>
       <button id="closeSealBtn" class="ghost-btn" type="button">合卷收起</button>
+    </div>
+  </div>
+
+  <div id="welcome" class="welcome" role="dialog" aria-modal="true" aria-label="使用說明">
+    <div class="welcome-card">
+      <h3>日課</h3>
+      <p>選一部經，按「燃香展卷」，就會前往你在「設定」裡填入的網址。</p>
+      <p>點過的經會收進「常誦」。紀錄只存在這支手機的瀏覽器，不上傳。</p>
+      <p>本工具不取代師長的指導。</p>
+      <button id="welcomeOk" type="button">知道了</button>
     </div>
   </div>
 
@@ -1135,7 +1158,7 @@
         playBellChime();
         if (state.autoDot !== false) markTodayCompleted();
         const targetUrl = getScriptureUrl(active);
-        if (targetUrl) {
+        if (/^https?:\/\//i.test(targetUrl)) {
           window.location.href = targetUrl;
         } else {
           openSealModal("settings");
@@ -1327,6 +1350,8 @@
         });
       }
 
+      const REDUCE_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
       function animate() {
         time += 0.016;
         smokeBreeze *= 0.96;
@@ -1350,7 +1375,7 @@
           ctx.stroke();
         }
 
-        requestAnimationFrame(animate);
+        if (!REDUCE_MOTION) requestAnimationFrame(animate);
       }
 
       async function checkForUpdate() {
@@ -1377,6 +1402,15 @@
         resizeCanvas();
         requestAnimationFrame(animate);
         checkForUpdate();
+        try {
+          if (!localStorage.getItem("daily_welcome_seen")) {
+            document.getElementById("welcome").classList.add("show");
+            document.getElementById("welcomeOk").onclick = () => {
+              document.getElementById("welcome").classList.remove("show");
+              try { localStorage.setItem("daily_welcome_seen", "1"); } catch (_) {}
+            };
+          }
+        } catch (_) {}
       });
     })();
   </script>
