@@ -5,8 +5,9 @@ from lxml import etree
 def ln(e):
     return etree.QName(e).localname if isinstance(e.tag, str) else ""
 
+CHANGES = []   # CBETA 改字（lem 屬 wit.cbeta）：[{cbeta, taisho}]
 SKIP = {"note", "rdg", "anchor", "lb", "pb", "mulu", "head", "byline", "title", "juan", "jhead",
-        "trailer", "docNumber", "milestone", "caesura", "fan", "zi", "yin", "app_skip"}
+        "trailer", "docNumber", "milestone", "caesura", "app_skip"}
 
 def inline(el, buf):
     """取一個元素內的文字（略過註、標題）。"""
@@ -18,11 +19,18 @@ def inline(el, buf):
             buf.append("　")
         elif n in SKIP or n == "":
             pass
+        elif n == "fan":                     # 反切：zi 是正文字，yin 是音注
+            for z in c:
+                if ln(z) == "zi": buf.append("".join(z.itertext()))
         elif n == "app":
             lem = [x for x in c if ln(x) == "lem"]
             if lem:
+                b0 = len(buf)
+                buf.append(lem[0].text or "")
                 inline(lem[0], buf)
-                if lem[0].text: pass
+                if "wit.cbeta" in (lem[0].get("wit") or ""):
+                    orig = [x for x in c if ln(x) == "rdg" and "wit.orig" in (x.get("wit") or "")]
+                    CHANGES.append({"cbeta": clean("".join(buf[b0:])), "taisho": clean("".join(orig[0].itertext())) if orig else ""})
         else:
             if c.text: buf.append(c.text)
             inline(c, buf)
@@ -56,8 +64,9 @@ def blocks(el, out):
                         buf = []
                         out.append(lg(x))
                     else:
-                        if ln(x) == "g": buf.append("".join(x.itertext()))
-                        elif ln(x) not in SKIP: buf.append(x.text or ""); inline(x, buf)
+                        tmpw = etree.Element("w"); tmpw.append(etree.fromstring(etree.tostring(x, with_tail=False)))
+                        inline(tmpw, buf)
+                        continue_tail = True
                     buf.append(x.tail or "")
                 t = clean("".join(buf))
                 if t: out.append({"t": t, "v": False})
