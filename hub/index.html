@@ -812,10 +812,10 @@
         { id: "pumen", cat: "sutra", short: "普門品", title: "觀世音菩薩普門品", stickRatio: 0.85, url: "" },
         { id: "jingxing", cat: "sutra", short: "淨行品", title: "華嚴經・淨行品", stickRatio: 0.80, url: "" },
         { id: "dhammapada", cat: "sutra", short: "法句經", title: "法句經・選誦", stickRatio: 0.74, url: "" },
-        { id: "surangama", cat: "sutra", short: "楞嚴經", title: "大佛頂首楞嚴經", stickRatio: 1.0, url: "" },
+        { id: "surangama", cat: "sutra", short: "楞嚴經", title: "大佛頂首楞嚴經", stickRatio: 1.0, url: "https://claude.ai/artifact/WZALmk6RvRNjMAvRtH4nry" },
         { id: "ksitigarbha", cat: "sutra", short: "地藏經", title: "地藏菩薩本願經", stickRatio: 1.0, url: "" },
         { id: "lotus", cat: "sutra", short: "法華經", title: "妙法蓮華經", stickRatio: 1.0, url: "" },
-        { id: "amitabha", cat: "sutra", short: "阿彌陀經", title: "佛說阿彌陀經", stickRatio: 0.76, url: "" }
+        { id: "amitabha", cat: "sutra", short: "阿彌陀經", title: "佛說阿彌陀經", stickRatio: 0.76, url: "https://claude.ai/artifact/BrADZDMDbnHyUik6zdCvYD" }
       ];
 
       const FONT_SCALES = [0.92, 1.0, 1.12];
@@ -1159,7 +1159,13 @@
         if (state.autoDot !== false) markTodayCompleted();
         const targetUrl = getScriptureUrl(active);
         if (/^https?:\/\//i.test(targetUrl)) {
-          window.location.href = targetUrl;
+          if (window.top === window) {
+            window.location.href = targetUrl;
+          } else {
+            const a = document.createElement("a");
+            a.href = targetUrl; a.target = "_blank"; a.rel = "noopener noreferrer";
+            document.body.appendChild(a); a.click(); a.remove();
+          }
         } else {
           openSealModal("settings");
           showToast(`請為《${active.short}》填入定課連結`);
